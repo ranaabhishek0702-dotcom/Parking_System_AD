@@ -64,7 +64,7 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30  animate-fadeIn">
-      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border p-5 shadow-none space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-md bg-surface rounded-t-xl border-t border-surface-border p-5 shadow-none space-y-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-2">

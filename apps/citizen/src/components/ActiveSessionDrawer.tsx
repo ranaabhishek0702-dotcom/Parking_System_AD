@@ -101,7 +101,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0E1626] border-t-2 border-brand-saffron rounded-t-3xl shadow-none transition-all">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface border-t-2 border-brand-saffron rounded-t-xl shadow-none transition-all">
       <div className="max-w-md mx-auto p-4 space-y-3">
         {/* Minimized Header Pill */}
         <div className="flex items-center justify-between cursor-pointer" onClick={() => setIsExpanded(!isExpanded)}>

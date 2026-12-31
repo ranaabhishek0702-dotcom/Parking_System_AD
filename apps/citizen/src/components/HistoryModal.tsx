@@ -19,7 +19,7 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink/30 animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-5 shadow-none space-y-4 max-h-[85vh] flex flex-col">
+      <div className="w-full max-w-sm bg-surface rounded-xl border border-surface-border p-5 shadow-none space-y-4 max-h-[85vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-2">

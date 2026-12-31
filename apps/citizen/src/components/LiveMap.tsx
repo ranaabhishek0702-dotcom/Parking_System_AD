@@ -43,28 +43,24 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
   };
 
   return (
-    <div className="relative w-full h-[280px] xs:h-[320px] bg-[#090D17] overflow-hidden select-none border-b border-surface-border">
+    <div className="relative w-full h-[280px] xs:h-[320px] bg-surface-sunken overflow-hidden select-none border-b border-surface-border">
       {/* Decorative Grid Lines / Road Network */}
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1E293B" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#090D17" stopOpacity="0.9" />
-          </radialGradient>
           <linearGradient id="ringRoadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E3DFD3" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#1E293B" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="#C9C4B4" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#DCD8CB" stopOpacity="0.6" />
           </linearGradient>
         </defs>
 
         {/* Backdrop Ambient Light */}
-        <rect width="1000" height="800" fill="url(#mapGlow)" />
+        <rect width="1000" height="800" fill="#FBFAF6" />
 
         {/* Delhi Ring Road & Arterial Highways */}
         <path
           d="M 150,700 Q 300,550 500,450 T 850,250"
           fill="none"
-          stroke="#1E293B"
+          stroke="#E0DBCD"
           strokeWidth="14"
           strokeLinecap="round"
         />
@@ -83,7 +79,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
           rx="220"
           ry="180"
           fill="none"
-          stroke="#1E293B"
+          stroke="#E0DBCD"
           strokeWidth="10"
         />
         <ellipse
@@ -100,20 +96,20 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
         <path
           d="M 680,50 Q 640,250 670,450 T 720,780"
           fill="none"
-          stroke="#0284C7"
+          stroke="#BFCEC9"
           strokeOpacity="0.3"
           strokeWidth="18"
           strokeLinecap="round"
         />
 
         {/* Landmark Accents */}
-        <text x="540" y="380" fill="#C9C4B4" fontSize="14" fontWeight="bold">
+        <text x="540" y="380" fill="#8A8F86" fontSize="14" fontWeight="bold">
           🏛️ Central Secretariat
         </text>
-        <text x="700" y="240" fill="#C9C4B4" fontSize="14" fontWeight="bold">
+        <text x="700" y="240" fill="#8A8F86" fontSize="14" fontWeight="bold">
           🚩 Red Fort (लाल किला)
         </text>
-        <text x="500" y="580" fill="#C9C4B4" fontSize="14" fontWeight="bold">
+        <text x="500" y="580" fill="#8A8F86" fontSize="14" fontWeight="bold">
           🏥 AIIMS Trauma
         </text>
       </svg>
@@ -129,9 +125,9 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
           const isSurging = zone.currentRatePerHour > 30;
 
           // Color classification
-          let statusColor = '#10B981'; // Green
-          if (isFull) statusColor = '#EF4444'; // Red
-          else if (zone.occupancyRate > 0.75) statusColor = '#F59E0B'; // Amber
+          let statusColor = '#1E4D39'; // available
+          if (isFull) statusColor = '#A6402D'; // full
+          else if (zone.occupancyRate > 0.75) statusColor = '#B4791F'; // busy
 
           return (
             <div
@@ -152,7 +148,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
                 <div
                   className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black shadow-none border transition-all ${
                     isSelected
-                      ? 'bg-brand text-white border-white shadow-none'
+                      ? 'bg-brand text-white border-brand shadow-none'
                       : isSurging
                       ? 'bg-surface-card text-brand-saffron border-brand-saffron/60'
                       : 'bg-surface-card text-emerald-400 border-surface-border group-hover:border-slate-400'
@@ -171,7 +167,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
                   className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-none text-center truncate max-w-[100px] ${
                     isSelected
                       ? 'bg-brand-saffron text-ink'
-                      : 'bg-canvas/90 text-slate-300 border border-slate-700'
+                      : 'bg-surface text-ink-soft border border-hair'
                   }`}
                 >
                   {lang === 'hi' ? zone.hindiName.split(' ')[0] : zone.name.split(' ')[0]} (

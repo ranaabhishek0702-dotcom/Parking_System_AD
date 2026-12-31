@@ -98,7 +98,7 @@ export const TabsNav: React.FC<TabsNavProps> = ({ currentTab, onTabChange, userR
   return (
     <nav
       aria-label="Admin Navigation Tabs"
-      className="border-b border-slate-800 bg-canvas/70 px-4 sm:px-6 lg:px-8 overflow-x-auto scrollbar-none"
+      className="border-b border-hair bg-canvas/80 px-4 sm:px-6 lg:px-8 overflow-x-auto scrollbar-none"
     >
       <div className="flex space-x-1 sm:space-x-2 py-2">
         {visibleTabs.map((tab) => {
@@ -111,20 +111,20 @@ export const TabsNav: React.FC<TabsNavProps> = ({ currentTab, onTabChange, userR
               id={`tab-btn-${tab.key}`}
               data-tab={tab.key}
               onClick={() => onTabChange(tab.key)}
-              className={`flex items-center space-x-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
+              className={`flex items-center space-x-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-brand/30 ${
                 isActive
-                  ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40 shadow-none'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
+                  ? 'bg-brand-soft text-brand border-brand-line shadow-none'
+                  : 'text-ink-muted hover:text-ink hover:bg-surface-muted border border-transparent'
               }`}
             >
-              <Icon className={`h-4 w-4 ${isActive ? 'text-blue-400' : 'text-slate-500'}`} />
+              <Icon className={`h-4 w-4 ${isActive ? 'text-brand' : 'text-ink-faint'}`} />
               <span>{tab.label}</span>
               {tab.badge && (
                 <span
                   className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
                     isActive
-                      ? 'bg-blue-500/30 text-blue-200'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-brand/10 text-brand'
+                      : 'bg-surface-sunken text-ink-muted'
                   }`}
                 >
                   {tab.badge}

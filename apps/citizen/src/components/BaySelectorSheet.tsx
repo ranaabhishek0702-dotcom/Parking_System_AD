@@ -30,7 +30,7 @@ export function BaySelectorSheet({ isOpen, onClose, onSelectBay }: BaySelectorSh
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30  transition-all animate-fadeIn">
-      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border max-h-[85vh] flex flex-col shadow-none">
+      <div className="w-full max-w-md bg-surface rounded-t-xl border-t border-surface-border max-h-[85vh] flex flex-col shadow-none">
         {/* Grab Handle & Header */}
         <div className="p-4 border-b border-surface-border flex items-center justify-between">
           <div>

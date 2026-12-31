@@ -197,7 +197,7 @@ export default function CitizenAppPage() {
       </main>
 
       {/* Floating Action Bar / Violation Quick Report */}
-      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-3 bg-surface-muted z-30 pointer-events-none flex flex-col gap-2">
+      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-3 bg-surface border-t border-hair z-30 pointer-events-none flex flex-col gap-2">
         <div className="pointer-events-auto flex items-center justify-between gap-2">
           <button
             onClick={() => setReportModalOpen(true)}

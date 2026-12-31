@@ -33,7 +33,7 @@ export function NotificationDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-3 bg-ink/30  animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-4 shadow-none space-y-3 mt-12 max-h-[80vh] flex flex-col">
+      <div className="w-full max-w-sm bg-surface rounded-xl border border-surface-border p-4 shadow-none space-y-3 mt-12 max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-2.5">
           <div className="flex items-center gap-2">
