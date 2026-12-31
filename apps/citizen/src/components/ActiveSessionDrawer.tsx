@@ -101,7 +101,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0E1626] border-t-2 border-brand-saffron rounded-t-3xl shadow-2xl transition-all">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0E1626] border-t-2 border-brand-saffron rounded-t-3xl shadow-none transition-all">
       <div className="max-w-md mx-auto p-4 space-y-3">
         {/* Minimized Header Pill */}
         <div className="flex items-center justify-between cursor-pointer" onClick={() => setIsExpanded(!isExpanded)}>
@@ -115,12 +115,12 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
                   : 'bg-amber-500/20 text-amber-400 border-amber-500/30'
               }`}
             >
-              <Clock className="w-4 h-4 animate-pulse" />
+              <Clock className="w-4 h-4 animate-none" />
             </span>
 
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-black text-white text-sm">
+                <span className="font-black text-ink text-sm">
                   {activeReservation.bayNumber}
                 </span>
                 <span
@@ -141,7 +141,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
             </div>
           </div>
 
-          <button className="p-1 text-slate-400 hover:text-white">
+          <button className="p-1 text-slate-400 hover:text-ink">
             {isExpanded ? <ChevronDown className="w-5 h-5" /> : <ChevronUp className="w-5 h-5" />}
           </button>
         </div>
@@ -150,17 +150,17 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
         {isExpanded && (
           <div className="pt-2 border-t border-surface-border space-y-3 animate-fadeIn">
             {/* QR Code Container for Check-in */}
-            <div className="p-4 rounded-2xl bg-white text-black flex flex-col items-center justify-center text-center space-y-2 shadow-inner">
+            <div className="p-4 rounded-lg bg-white text-ink flex flex-col items-center justify-center text-center space-y-2 shadow-inner">
               <div className="text-xs font-black tracking-wider text-slate-800">
                 {t.checkInQR}
               </div>
 
               {/* High Contrast Rendered QR Code Pattern */}
-              <div className="w-36 h-36 bg-slate-100 rounded-xl border-2 border-slate-900 p-2 flex flex-col items-center justify-center shadow-md">
+              <div className="w-36 h-36 bg-slate-100 rounded-xl border-2 border-slate-900 p-2 flex flex-col items-center justify-center shadow-none">
                 <QrCode className="w-28 h-28 text-slate-950" />
               </div>
 
-              <div className="font-mono text-xs font-black tracking-widest text-slate-900 bg-slate-200 px-3 py-1 rounded-md">
+              <div className="font-mono text-xs font-black tracking-widest text-ink bg-slate-200 px-3 py-1 rounded-md">
                 {activeReservation.qrToken || 'PS-DELHI-QR'}
               </div>
 
@@ -174,7 +174,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
               <button
                 onClick={handleCheckIn}
                 disabled={isCheckingIn}
-                className="w-full min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-black text-xs flex items-center justify-center gap-2 shadow-glow-emerald hover:opacity-95 transition-all"
+                className="w-full min-h-[44px] py-2.5 rounded-xl bg-brand text-white font-black text-xs flex items-center justify-center gap-2 shadow-none hover:opacity-95 transition-all"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isCheckingIn ? 'Verifying Spot...' : t.tapToCheckIn}</span>

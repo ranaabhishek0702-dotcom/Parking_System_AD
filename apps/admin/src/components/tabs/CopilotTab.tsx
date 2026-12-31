@@ -130,11 +130,11 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
 
   if (DEMO_MODE) {
     return (
-      <div className="glass-panel rounded-2xl p-6 border border-slate-800 space-y-3">
+      <div className="glass-panel rounded-lg p-6 border border-slate-800 space-y-3">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
           AI copilot
         </span>
-        <h2 className="text-xl font-bold text-white">Not available on the hosted demo</h2>
+        <h2 className="text-xl font-bold text-ink">Not available on the hosted demo</h2>
         <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
           The copilot answers by querying the Realtime Database and Firestore, and it needs the
           Firebase emulator running on your machine. This deployed copy has no backend, so the
@@ -154,12 +154,12 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
   return (
     <div className="space-y-6">
       {/* 1. Header with Status & Rate Limit */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
             Municipal Operations AI
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Server-Side AI Copilot
           </h2>
           <p className="text-xs text-slate-400">
@@ -173,13 +173,13 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
             <span>Anti-Hallucination Guardrails Active</span>
           </div>
           <div className="rounded-lg bg-slate-900 border border-slate-700/80 px-3 py-1.5 text-slate-300 font-mono">
-            Quota: <span className="text-white font-bold">{rateLimitRemaining}</span> / 20 req/min
+            Quota: <span className="text-ink font-bold">{rateLimitRemaining}</span> / 20 req/min
           </div>
         </div>
       </div>
 
       {/* 2. Main Chat Box */}
-      <div className="glass-panel rounded-2xl border border-slate-800 flex flex-col h-[580px] overflow-hidden">
+      <div className="glass-panel rounded-lg border border-slate-800 flex flex-col h-[580px] overflow-hidden">
         {/* Messages Stream */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {messages.map((m) => (
@@ -188,14 +188,14 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
               className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
             >
               <div
-                className={`max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed space-y-2 ${
+                className={`max-w-[85%] rounded-lg p-4 text-xs leading-relaxed space-y-2 ${
                   m.sender === 'user'
-                    ? 'bg-blue-600 text-white rounded-br-none shadow-lg shadow-blue-600/20'
-                    : 'bg-slate-900/90 text-slate-200 border border-slate-800 rounded-bl-none shadow-xl'
+                    ? 'bg-blue-600 text-white rounded-br-none shadow-none shadow-blue-600/20'
+                    : 'bg-slate-900/90 text-slate-200 border border-slate-800 rounded-bl-none shadow-none'
                 }`}
               >
                 {/* Header Info */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-1 mb-1 gap-4">
+                <div className="flex items-center justify-between border-b border-hair pb-1 mb-1 gap-4">
                   <div className="flex items-center space-x-1.5 font-bold">
                     {m.sender === 'user' ? (
                       <>
@@ -205,12 +205,12 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
                     ) : (
                       <>
                         <Bot className="h-3.5 w-3.5 text-blue-400" />
-                        <span className="text-white">ParkSense AI Copilot</span>
+                        <span className="text-ink">ParkSense AI Copilot</span>
                       </>
                     )}
                   </div>
                   <div className="flex items-center space-x-2 text-[10px] opacity-75">
-                    {m.model && <span className="font-mono bg-black/30 px-1.5 py-0.5 rounded">{m.model}</span>}
+                    {m.model && <span className="font-mono bg-ink/30 px-1.5 py-0.5 rounded">{m.model}</span>}
                     <span>{m.timestamp}</span>
                   </div>
                 </div>
@@ -254,7 +254,7 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
             <button
               key={idx}
               onClick={() => handleSendQuery(p)}
-              className="rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-500/40 px-3 py-1.5 text-[11px] text-slate-300 hover:text-white transition-colors whitespace-nowrap flex items-center space-x-1.5 flex-shrink-0"
+              className="rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-500/40 px-3 py-1.5 text-[11px] text-slate-300 hover:text-ink transition-colors whitespace-nowrap flex items-center space-x-1.5 flex-shrink-0"
             >
               <Sparkles className="h-3 w-3 text-blue-400" />
               <span>{p}</span>
@@ -272,12 +272,12 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleSendQuery();
             }}
-            className="flex-1 bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex-1 bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-2.5 text-xs text-ink placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
           <button
             onClick={() => handleSendQuery()}
             disabled={loading || !inputQuery.trim()}
-            className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-4 py-2.5 text-xs font-bold transition-colors flex items-center space-x-1.5 shadow-lg shadow-blue-600/20"
+            className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-4 py-2.5 text-xs font-bold transition-colors flex items-center space-x-1.5 shadow-none shadow-blue-600/20"
           >
             <Send className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Dispatch</span>

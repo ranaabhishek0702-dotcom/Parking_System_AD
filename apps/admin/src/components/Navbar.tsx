@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { BrandLockup } from './BrandMark';
 import {
   Shield,
   Activity,
@@ -95,36 +96,26 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md select-none">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-canvas/95 select-none">
       <div className={`flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8 ${isDesktop ? 'pl-20 sm:pl-20' : ''}`}>
         {/* Left: Brand */}
         <div className="flex items-center space-x-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-lg shadow-blue-500/20">
-            <Car className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-lg font-bold tracking-tight text-white">ParkSense</span>
-              <span className="rounded-md bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-400 border border-blue-500/20">
-                Municipal Command
-              </span>
-              {isDesktop && (
-                <span className="inline-flex items-center space-x-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-500/20">
-                  <span>🖥️ ICCC Desktop</span>
-                </span>
-              )}
-            </div>
-            <p className="text-[11px] text-slate-400 hidden sm:block">
-              Smart Street Parking Automation • Delhi NCR Fleet
-            </p>
-          </div>
+          <BrandLockup />
+          <span className="hidden sm:inline-flex items-center rounded border border-hair px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+            Municipal Command
+          </span>
+          {isDesktop && (
+            <span className="hidden sm:inline-flex items-center rounded border border-hair px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+              ICCC Desktop
+            </span>
+          )}
         </div>
 
         {/* Center: Live Telemetry Pulse & Status */}
         <div className="hidden md:flex items-center space-x-4">
           <div className="flex items-center space-x-2 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs">
             <span className="relative flex h-2 w-2">
-              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${isLive && !isDemo ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`} />
+              <span className={`absolute inline-flex h-full w-full animate-none rounded-full ${isLive && !isDemo ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`} />
               <span className={`relative inline-flex h-2 w-2 rounded-full ${isLive && !isDemo ? 'bg-emerald-500' : 'bg-amber-500'}`} />
             </span>
             <span className="text-slate-300 font-medium">
@@ -137,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {activeViolationsCount > 0 && (
-            <div className="flex items-center space-x-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-400 animate-pulse">
+            <div className="flex items-center space-x-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-400 animate-none">
               <BadgeAlert className="h-3.5 w-3.5" />
               <span>{activeViolationsCount} Violations Pending</span>
             </div>
@@ -149,19 +140,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={handleOpenCitizen}
             title="Launch Citizen Mobile App Simulator"
-            className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 hover:text-white rounded-lg text-xs font-medium transition shadow-sm"
+            className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 hover:text-ink rounded-lg text-xs font-medium transition shadow-none"
           >
             <span>📱 Citizen Mobile</span>
           </button>
 
           <div className="relative">
             <label htmlFor="role-select" className="sr-only">Switch Role</label>
-            <div className="flex items-center space-x-2 bg-slate-900/90 border border-slate-700/80 rounded-lg p-1.5 shadow-sm">
-              <div className={`h-7 w-7 rounded-md ${persona.avatarBg} flex items-center justify-center text-white text-xs font-bold`}>
+            <div className="flex items-center space-x-2 bg-slate-900/90 border border-slate-700/80 rounded-lg p-1.5 shadow-none">
+              <div className={`h-7 w-7 rounded-md ${persona.avatarBg} flex items-center justify-center text-ink text-xs font-bold`}>
                 {persona.name.charAt(0)}
               </div>
               <div className="hidden sm:block text-left pr-2">
-                <div className="text-xs font-semibold text-white leading-tight">{persona.name}</div>
+                <div className="text-xs font-semibold text-ink leading-tight">{persona.name}</div>
                 <div className="text-[10px] text-slate-400 leading-tight">{persona.title}</div>
               </div>
               <select

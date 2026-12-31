@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Park Sense">
+  <rect x="26" y="46" width="460" height="460" rx="96" fill="#1E4D39"/>
+  <path fill="#F7F5EF" fill-rule="evenodd" d="M150 190h127a76 76 0 0 1 0 152H205v52h-55zm55 44v64h68a32 32 0 0 0 0-64z"/>
+  <circle cx="452.6" cy="46" r="40" fill="#E8A33B"/>
+</svg>

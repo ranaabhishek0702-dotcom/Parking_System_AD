@@ -90,8 +90,8 @@ export function HoldCountdownModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/75 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-3xl border border-surface-border p-5 shadow-2xl space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink/30 animate-fadeIn">
+      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-5 shadow-none space-y-4">
         {/* Header & Close */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -99,7 +99,7 @@ export function HoldCountdownModal({
               <Lock className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-base font-black text-white">{t.holdSpot}</h2>
+              <h2 className="text-base font-black text-ink">{t.holdSpot}</h2>
               <p className="text-[11px] text-slate-400 font-medium">
                 {bay.bayNumber} • {lang === 'hi' ? selectedZone.hindiName : selectedZone.name}
               </p>
@@ -108,18 +108,18 @@ export function HoldCountdownModal({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* 10-Minute Hold Countdown Banner */}
-        <div className="p-3 rounded-2xl bg-gradient-to-r from-brand-saffron/15 to-amber-500/10 border border-brand-saffron/40 flex items-center justify-between shadow-glow-saffron">
+        <div className="p-3 rounded-lg bg-brand-soft border border-brand-saffron/40 flex items-center justify-between shadow-none">
           <div className="flex items-center gap-2.5">
-            <Clock className="w-5 h-5 text-brand-saffron animate-pulse" />
+            <Clock className="w-5 h-5 text-brand-saffron animate-none" />
             <div>
-              <div className="text-[11px] font-bold text-white leading-tight">
+              <div className="text-[11px] font-bold text-ink leading-tight">
                 {t.holdExpiresIn}
               </div>
               <div className="text-[10px] text-brand-saffron/80 font-medium">
@@ -128,7 +128,7 @@ export function HoldCountdownModal({
             </div>
           </div>
 
-          <div className="text-xl font-black text-brand-saffron font-mono tracking-wider bg-black/40 px-2.5 py-1 rounded-xl border border-brand-saffron/30">
+          <div className="text-xl font-black text-brand-saffron font-mono tracking-wider bg-ink/30 px-2.5 py-1 rounded-xl border border-brand-saffron/30">
             {formattedTime}
           </div>
         </div>
@@ -153,7 +153,7 @@ export function HoldCountdownModal({
               value={vehicleNumber}
               onChange={(e) => setVehicleNumber(e.target.value.toUpperCase())}
               placeholder="DL 01 AB 1234"
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-surface-card border border-surface-border text-white font-mono font-bold text-sm tracking-wider uppercase focus:border-brand-saffron focus:outline-none"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-surface-card border border-surface-border text-ink font-mono font-bold text-sm tracking-wider uppercase focus:border-brand-saffron focus:outline-none"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
               IND
@@ -174,7 +174,7 @@ export function HoldCountdownModal({
                 onClick={() => setDurationHours(hrs)}
                 className={`min-h-[44px] py-1.5 rounded-xl text-xs font-bold border transition-all ${
                   durationHours === hrs
-                    ? 'bg-brand-saffron text-black border-brand-saffron font-black shadow-md'
+                    ? 'bg-brand-saffron text-ink border-brand-saffron font-black shadow-none'
                     : 'bg-surface-card text-slate-300 border-surface-border hover:border-slate-500'
                 }`}
               >
@@ -189,7 +189,7 @@ export function HoldCountdownModal({
           <span className="text-slate-400 font-medium">
             Total ({durationHours} hr{durationHours > 1 ? 's' : ''} @ {formatCurrency(baseRate)}/hr)
           </span>
-          <span className="text-lg font-black text-white">{formatCurrency(totalAmount)}</span>
+          <span className="text-lg font-black text-ink">{formatCurrency(totalAmount)}</span>
         </div>
 
         {/* Error message if conflict */}
@@ -204,7 +204,7 @@ export function HoldCountdownModal({
         <button
           onClick={handleHoldAndProceed}
           disabled={isLoading}
-          className="w-full min-h-[48px] py-2.5 rounded-xl bg-gradient-to-r from-brand-saffron via-amber-500 to-amber-600 text-black font-black text-sm flex items-center justify-center gap-2 shadow-glow-saffron hover:opacity-95 transition-all"
+          className="w-full min-h-[48px] py-2.5 rounded-xl bg-brand text-white font-black text-sm flex items-center justify-center gap-2 shadow-none hover:opacity-95 transition-all"
         >
           {isLoading ? (
             <span className="flex items-center gap-2">

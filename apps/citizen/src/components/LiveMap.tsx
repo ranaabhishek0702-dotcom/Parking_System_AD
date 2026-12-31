@@ -52,7 +52,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
             <stop offset="100%" stopColor="#090D17" stopOpacity="0.9" />
           </radialGradient>
           <linearGradient id="ringRoadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#334155" stopOpacity="0.7" />
+            <stop offset="0%" stopColor="#E3DFD3" stopOpacity="0.7" />
             <stop offset="100%" stopColor="#1E293B" stopOpacity="0.4" />
           </linearGradient>
         </defs>
@@ -71,7 +71,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
         <path
           d="M 150,700 Q 300,550 500,450 T 850,250"
           fill="none"
-          stroke="#334155"
+          stroke="#E3DFD3"
           strokeWidth="3"
           strokeDasharray="6 4"
         />
@@ -92,7 +92,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
           rx="220"
           ry="180"
           fill="none"
-          stroke="#334155"
+          stroke="#E3DFD3"
           strokeWidth="2"
         />
 
@@ -107,13 +107,13 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
         />
 
         {/* Landmark Accents */}
-        <text x="540" y="380" fill="#475569" fontSize="14" fontWeight="bold">
+        <text x="540" y="380" fill="#C9C4B4" fontSize="14" fontWeight="bold">
           🏛️ Central Secretariat
         </text>
-        <text x="700" y="240" fill="#475569" fontSize="14" fontWeight="bold">
+        <text x="700" y="240" fill="#C9C4B4" fontSize="14" fontWeight="bold">
           🚩 Red Fort (लाल किला)
         </text>
-        <text x="500" y="580" fill="#475569" fontSize="14" fontWeight="bold">
+        <text x="500" y="580" fill="#C9C4B4" fontSize="14" fontWeight="bold">
           🏥 AIIMS Trauma
         </text>
       </svg>
@@ -150,9 +150,9 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
               >
                 {/* Dynamic Price Pin Pill */}
                 <div
-                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black shadow-lg border transition-all ${
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black shadow-none border transition-all ${
                     isSelected
-                      ? 'bg-gradient-to-r from-brand-saffron to-amber-500 text-black border-white shadow-glow-saffron'
+                      ? 'bg-brand text-white border-white shadow-none'
                       : isSurging
                       ? 'bg-surface-card text-brand-saffron border-brand-saffron/60'
                       : 'bg-surface-card text-emerald-400 border-surface-border group-hover:border-slate-400'
@@ -168,10 +168,10 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
 
                 {/* Subtitle / Availability Badge */}
                 <div
-                  className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-sm text-center truncate max-w-[100px] ${
+                  className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-none text-center truncate max-w-[100px] ${
                     isSelected
-                      ? 'bg-brand-saffron text-black'
-                      : 'bg-[#0B111E]/90 text-slate-300 border border-slate-700'
+                      ? 'bg-brand-saffron text-ink'
+                      : 'bg-canvas/90 text-slate-300 border border-slate-700'
                   }`}
                 >
                   {lang === 'hi' ? zone.hindiName.split(' ')[0] : zone.name.split(' ')[0]} (
@@ -192,14 +192,14 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
 
       {/* Floating GPS Reticle & Mode Indicator */}
       <div className="absolute top-2 left-2 z-30 flex items-center gap-1.5">
-        <div className="px-2 py-1 rounded-md bg-[#0B111E]/80 backdrop-blur border border-surface-border text-[10px] font-bold text-slate-300 flex items-center gap-1">
-          <Navigation className="w-3 h-3 text-brand-saffron animate-pulse" />
+        <div className="px-2 py-1 rounded-md bg-canvas/80 border border-surface-border text-[10px] font-bold text-slate-300 flex items-center gap-1">
+          <Navigation className="w-3 h-3 text-brand-saffron animate-none" />
           <span>Delhi NCR Live Vector Feed</span>
         </div>
       </div>
 
       {/* Map Legend */}
-      <div className="absolute bottom-2 right-2 z-30 flex items-center gap-2 bg-[#0B111E]/90 backdrop-blur px-2.5 py-1 rounded-lg border border-surface-border text-[10px] font-semibold text-slate-300">
+      <div className="absolute bottom-2 right-2 z-30 flex items-center gap-2 bg-canvas/90 px-2.5 py-1 rounded-lg border border-surface-border text-[10px] font-semibold text-slate-300">
         <span className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           &gt;25% Free

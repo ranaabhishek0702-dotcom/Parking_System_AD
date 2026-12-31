@@ -36,7 +36,7 @@ export function VehicleFilterBar() {
   ];
 
   return (
-    <div className="px-3 py-2 bg-[#0B111E]/80 backdrop-blur-md border-b border-surface-border">
+    <div className="px-3 py-2 bg-canvas/80 border-b border-surface-border">
       <div className="max-w-md mx-auto">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {options.map((opt) => {
@@ -47,13 +47,13 @@ export function VehicleFilterBar() {
                 onClick={() => setSelectedVehicle(opt.id)}
                 className={`flex-shrink-0 min-h-[44px] px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all border ${
                   isSelected
-                    ? 'bg-gradient-to-r from-brand-saffron/20 to-amber-500/10 text-white border-brand-saffron shadow-glow-saffron'
-                    : 'bg-surface-card text-slate-300 border-surface-border hover:bg-surface-hover hover:text-white'
+                    ? 'bg-brand-soft text-brand border-brand-saffron shadow-none'
+                    : 'bg-surface-card text-slate-300 border-surface-border hover:bg-surface-hover hover:text-ink'
                 }`}
               >
                 <div
                   className={`p-1 rounded-lg ${
-                    isSelected ? 'bg-brand-saffron text-black' : 'bg-surface-hover text-slate-400'
+                    isSelected ? 'bg-brand-saffron text-ink' : 'bg-surface-hover text-slate-400'
                   }`}
                 >
                   {opt.icon}

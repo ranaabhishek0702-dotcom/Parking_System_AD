@@ -3,25 +3,165 @@
 @tailwind utilities;
 
 :root {
-  --background: #090d16;
-  --foreground: #f8fafc;
+  --canvas: #f5f4ef;
+  --surface: #ffffff;
+  --surface-muted: #fbfaf6;
+  --surface-sunken: #f1efe7;
+  --hair: #e3dfd3;
+  --ink: #16211b;
+  --ink-soft: #38463d;
+  --muted: #6b7268;
+  --brand: #1e4d39;
+  --brand-hover: #163a2b;
+  --brand-soft: #eaf0ea;
+  --accent: #e8a33b;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  min-height: 100vh;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    color: var(--ink);
+    background: var(--canvas);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: #d9e4db;
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  /* Figures read as figures: tabular numerals everywhere a number is shown. */
+  table, .tabular-figures {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #dcd8cb;
+    border-radius: 8px;
+    border: 2px solid var(--canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9c4b4;
+  }
 }
 
-/* Glassmorphism Cards */
-.glass-panel {
-  background: rgba(17, 24, 39, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+@layer components {
+  /* Quiet surface used throughout the dashboard. */
+  .glass-panel {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .glass-dropdown {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(22, 33, 27, 0.08);
+  }
+
+  .rule {
+    border-top: 1px solid var(--hair);
+  }
+
+  /* Section label: small, quiet, uppercase, no colour. */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Data table used for operational lists. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hair);
+    background: var(--surface-muted);
+  }
+
+  .data-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--hair);
+    color: var(--ink-soft);
+  }
+
+  .data-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data-table tbody tr:hover td {
+    background: var(--surface-muted);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
 }
 
-.glow-blue {
-  box-shadow: 0 0 25px -5px rgba(59, 130, 246, 0.4);
+@layer utilities {
+  .glow-blue {
+    box-shadow: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

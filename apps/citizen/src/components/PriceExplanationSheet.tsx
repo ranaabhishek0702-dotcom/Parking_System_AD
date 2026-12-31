@@ -63,8 +63,8 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
   const cheapestSlot = forecastHours.find((f) => f.isCheapest) || forecastHours[1];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm animate-fadeIn">
-      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30  animate-fadeIn">
+      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border p-5 shadow-none space-y-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
               <Sparkles className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-base font-black text-white">{t.whyThisPrice}</h2>
+              <h2 className="text-base font-black text-ink">{t.whyThisPrice}</h2>
               <p className="text-[11px] text-slate-400 font-medium">
                 {lang === 'hi' ? zone.hindiName : zone.name}
               </p>
@@ -81,17 +81,17 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Current Dynamic Breakdown */}
-        <div className="p-4 rounded-2xl bg-surface-card border border-surface-border space-y-2.5 text-xs">
+        <div className="p-4 rounded-lg bg-surface-card border border-surface-border space-y-2.5 text-xs">
           <div className="flex justify-between items-center text-slate-300">
             <span>Base Civic Tariff ({selectedVehicle.replace('_', ' ')})</span>
-            <span className="font-bold text-white">{formatCurrency(baseRate)}</span>
+            <span className="font-bold text-ink">{formatCurrency(baseRate)}</span>
           </div>
 
           <div className="flex justify-between items-center text-slate-300">
@@ -123,22 +123,22 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
             </div>
           )}
 
-          <div className="pt-2 border-t border-slate-700 flex justify-between items-center text-sm font-black text-white">
+          <div className="pt-2 border-t border-slate-700 flex justify-between items-center text-sm font-black text-ink">
             <span>Effective Rate Now</span>
             <span className="text-base text-brand-saffron">{formatCurrency(currentPrice)}/hr</span>
           </div>
         </div>
 
         {/* "Best Time to Arrive" Forecast Uplift */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-teal-950/30 to-slate-900 border border-emerald-500/40 space-y-3">
+        <div className="p-4 rounded-lg bg-brand-soft border border-emerald-500/40 space-y-3">
           <div className="flex items-center gap-2 text-emerald-300 text-xs font-black">
             <Clock className="w-4 h-4 text-emerald-400" />
             <span>{t.bestTimeToArrive}</span>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-black/40 border border-emerald-500/30 text-[11px] text-slate-200 leading-relaxed">
+          <div className="p-2.5 rounded-xl bg-ink/30 border border-emerald-500/30 text-[11px] text-slate-200 leading-relaxed">
             💡 <strong className="text-emerald-400">Arrive around {cheapestSlot.label}:</strong> Rate drops to{' '}
-            <strong className="text-white">{formatCurrency(cheapestSlot.rate)}/hr</strong> ({cheapestSlot.occupancy} occupancy). Save up to{' '}
+            <strong className="text-ink">{formatCurrency(cheapestSlot.rate)}/hr</strong> ({cheapestSlot.occupancy} occupancy). Save up to{' '}
             <strong className="text-emerald-400">35%</strong> compared to peak hours!
           </div>
 
@@ -154,7 +154,7 @@ export function PriceExplanationSheet({ isOpen, zone, onClose }: PriceExplanatio
                 }`}
               >
                 <span className="text-[9px] truncate">{f.label}</span>
-                <span className="text-[11px] font-bold text-white mt-1">
+                <span className="text-[11px] font-bold text-ink mt-1">
                   {formatCurrency(f.rate)}
                 </span>
                 <span className="text-[8px] text-slate-400 mt-0.5">{f.occupancy}</span>

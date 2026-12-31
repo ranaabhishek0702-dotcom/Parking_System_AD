@@ -176,12 +176,12 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
   return (
     <div className="space-y-6">
       {/* 1. Top Header */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
             Simulator Mission Control
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Real-Time Urban Sensor Telemetry Controller
           </h2>
           <p className="text-xs text-slate-400">
@@ -194,7 +194,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
         {/* Live Simulator Status Badge */}
         <div className="flex items-center space-x-2">
           <div className="flex items-center space-x-2 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-3.5 py-1.5 text-xs text-emerald-300">
-            <Radio className="h-3.5 w-3.5 animate-pulse text-emerald-400" />
+            <Radio className="h-3.5 w-3.5 animate-none text-emerald-400" />
             <span>{isDemo ? 'Simulator running in your browser' : 'Simulator Connected via RTDB'}</span>
           </div>
         </div>
@@ -208,8 +208,8 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
       )}
 
       {/* 2. Simulation Speed & Velocity Controls */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2 mb-2">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
+        <h3 className="text-base font-bold text-ink flex items-center space-x-2 mb-2">
           <Zap className="h-4 w-4 text-amber-400" />
           <span>Telemetry Velocity (Speed Multiplier)</span>
         </h3>
@@ -225,12 +225,12 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             onClick={() => handleUpdateSpeed('1x')}
             className={`rounded-xl p-4 border text-left transition-all ${
               currentSpeed === '1x'
-                ? 'border-blue-500 bg-blue-600/20 shadow-lg shadow-blue-500/20'
+                ? 'border-blue-500 bg-blue-600/20 shadow-none shadow-blue-500/20'
                 : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-lg font-black text-white">1x Speed</span>
+              <span className="text-lg font-black text-ink">1x Speed</span>
               <span className="text-[10px] font-bold text-slate-400 font-mono">{isDemo ? `${DEMO_TICK_MS['1x']}ms / tick` : '2.5s / event'}</span>
             </div>
             <div className="text-xs text-slate-300 font-medium">Real-Time Reality</div>
@@ -244,7 +244,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             onClick={() => handleUpdateSpeed('10x')}
             className={`rounded-xl p-4 border text-left transition-all ${
               currentSpeed === '10x'
-                ? 'border-blue-500 bg-blue-600/20 shadow-lg shadow-blue-500/20'
+                ? 'border-blue-500 bg-blue-600/20 shadow-none shadow-blue-500/20'
                 : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
             }`}
           >
@@ -252,7 +252,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
               <span className="text-lg font-black text-blue-400">10x Speed</span>
               <span className="text-[10px] font-bold text-blue-300 font-mono">{isDemo ? `${DEMO_TICK_MS['10x']}ms / tick` : '350ms / event'}</span>
             </div>
-            <div className="text-xs text-white font-medium">Urban Rush (Recommended)</div>
+            <div className="text-xs text-ink font-medium">Urban Rush (Recommended)</div>
             <p className="text-[11px] text-slate-400 mt-1">
               Dynamic live action where turnover and occupancy shifts are clearly visible.
             </p>
@@ -263,7 +263,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             onClick={() => handleUpdateSpeed('60x')}
             className={`rounded-xl p-4 border text-left transition-all ${
               currentSpeed === '60x'
-                ? 'border-purple-500 bg-purple-600/20 shadow-lg shadow-purple-500/20'
+                ? 'border-purple-500 bg-purple-600/20 shadow-none shadow-purple-500/20'
                 : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
             }`}
           >
@@ -271,7 +271,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
               <span className="text-lg font-black text-purple-400">60x Speed</span>
               <span className="text-[10px] font-bold text-purple-300 font-mono">{isDemo ? `${DEMO_TICK_MS['60x']}ms / tick` : '60ms / event'}</span>
             </div>
-            <div className="text-xs text-white font-medium">High-Velocity Stress Test</div>
+            <div className="text-xs text-ink font-medium">High-Velocity Stress Test</div>
             <p className="text-[11px] text-slate-400 mt-1">
               Simulates hours of city life in minutes; stress-tests pricing algorithms.
             </p>
@@ -280,8 +280,8 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
       </div>
 
       {/* 3. Scenario Preset Selector */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2 mb-2">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
+        <h3 className="text-base font-bold text-ink flex items-center space-x-2 mb-2">
           <Sparkles className="h-4 w-4 text-purple-400" />
           <span>Urban Surge & Disaster Scenarios</span>
         </h3>
@@ -298,14 +298,14 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
                 onClick={() => handleUpdateScenario(sc.id)}
                 className={`rounded-xl p-3.5 border text-left transition-all ${
                   isSelected
-                    ? 'border-purple-500 bg-purple-950/30 ring-2 ring-purple-500/30 shadow-lg'
+                    ? 'border-purple-500 bg-purple-950/30 ring-2 ring-purple-500/30 shadow-none'
                     : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center space-x-2">
                     <span className="text-lg">{sc.emoji}</span>
-                    <span className="font-bold text-white text-xs">{sc.name}</span>
+                    <span className="font-bold text-ink text-xs">{sc.name}</span>
                   </div>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${sc.tagColor}`}>
                     {sc.multiplier}
@@ -326,10 +326,10 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
 
       {/* 4. Seed Control & PRNG Reproducibility */}
       {!isDemo && (
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <RotateCcw className="h-4 w-4 text-blue-400" />
               <span>Reproducible PRNG Seed</span>
             </h3>
@@ -343,7 +343,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
               type="text"
               value={currentSeed}
               onChange={(e) => setCurrentSeed(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-56"
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-ink focus:outline-none focus:ring-1 focus:ring-blue-500 w-56"
             />
             <button
               onClick={handleApplySeed}

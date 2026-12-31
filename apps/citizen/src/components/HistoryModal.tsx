@@ -18,8 +18,8 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/75 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-3xl border border-surface-border p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink/30 animate-fadeIn">
+      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-5 shadow-none space-y-4 max-h-[85vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-2">
@@ -27,7 +27,7 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
               <FileText className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-base font-black text-white">{t.history}</h2>
+              <h2 className="text-base font-black text-ink">{t.history}</h2>
               <p className="text-[11px] text-slate-400 font-medium">
                 Past Reservations & Invoices
               </p>
@@ -36,7 +36,7 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
@@ -62,11 +62,11 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
               return (
                 <div
                   key={item.reservationId}
-                  className="p-3 bg-surface-card rounded-2xl border border-surface-border hover:border-slate-600 transition-all space-y-2"
+                  className="p-3 bg-surface-card rounded-lg border border-surface-border hover:border-slate-600 transition-all space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-white block">{item.zoneName}</span>
+                      <span className="text-xs font-bold text-ink block">{item.zoneName}</span>
                       <span className="text-[10px] text-slate-400">Bay {item.bayNumber} • {item.vehicleNumber}</span>
                     </div>
 
@@ -86,10 +86,10 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
                   <div className="flex items-center justify-between pt-1 border-t border-surface-border/60 text-xs">
                     <span className="text-slate-400 text-[11px]">{dateStr}</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-white">{formatCurrency(item.estimatedAmount)}</span>
+                      <span className="font-extrabold text-ink">{formatCurrency(item.estimatedAmount)}</span>
                       <button
                         onClick={() => onViewReceipt(item)}
-                        className="px-2 py-1 rounded-lg bg-surface-hover text-brand-saffron text-[10px] font-bold hover:bg-brand-saffron hover:text-black transition-all"
+                        className="px-2 py-1 rounded-lg bg-surface-hover text-brand-saffron text-[10px] font-bold hover:bg-brand-saffron hover:text-ink transition-all"
                       >
                         Receipt
                       </button>

@@ -29,13 +29,13 @@ export function BaySelectorSheet({ isOpen, onClose, onSelectBay }: BaySelectorSh
   const availableCount = filteredBays.filter((b) => b.status === 'available').length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm transition-all animate-fadeIn">
-      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border max-h-[85vh] flex flex-col shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30  transition-all animate-fadeIn">
+      <div className="w-full max-w-md bg-[#0D1526] rounded-t-3xl border-t border-surface-border max-h-[85vh] flex flex-col shadow-none">
         {/* Grab Handle & Header */}
         <div className="p-4 border-b border-surface-border flex items-center justify-between">
           <div>
             <div className="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-2" />
-            <h2 className="text-base font-black text-white">
+            <h2 className="text-base font-black text-ink">
               {lang === 'hi' ? selectedZone.hindiName : selectedZone.name}
             </h2>
             <div className="text-xs font-semibold text-emerald-400">
@@ -45,7 +45,7 @@ export function BaySelectorSheet({ isOpen, onClose, onSelectBay }: BaySelectorSh
 
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-2 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
@@ -86,7 +86,7 @@ export function BaySelectorSheet({ isOpen, onClose, onSelectBay }: BaySelectorSh
                   onClick={() => onSelectBay(bay)}
                   className={`min-h-[58px] p-2 rounded-xl flex flex-col items-center justify-center gap-1 border transition-all ${
                     isAvail
-                      ? 'bg-emerald-950/20 border-emerald-500/50 hover:border-emerald-400 hover:scale-105 active:scale-95 shadow-sm'
+                      ? 'bg-emerald-950/20 border-emerald-500/50 hover:border-emerald-400 hover:scale-105 active:scale-95 shadow-none'
                       : isRes
                       ? 'bg-amber-950/20 border-amber-500/30 text-amber-400/60 cursor-not-allowed opacity-80'
                       : 'bg-red-950/20 border-red-500/30 text-red-400/60 cursor-not-allowed opacity-70'
@@ -94,7 +94,7 @@ export function BaySelectorSheet({ isOpen, onClose, onSelectBay }: BaySelectorSh
                 >
                   <span
                     className={`text-xs font-black tracking-tight ${
-                      isAvail ? 'text-white' : 'text-slate-400'
+                      isAvail ? 'text-ink' : 'text-slate-400'
                     }`}
                   >
                     {bay.bayNumber}

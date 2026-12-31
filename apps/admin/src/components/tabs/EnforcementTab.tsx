@@ -224,12 +224,12 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
   return (
     <div className="space-y-6">
       {/* 1. Top Header & Automated Scanner Trigger */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
             Enforcement & Traffic Command
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Smart Enforcement Feed, e-Challan & Geofence Control
           </h2>
           <p className="text-xs text-slate-400">
@@ -241,7 +241,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
           <button
             onClick={handleRunScan}
             disabled={isScanning}
-            className="flex items-center space-x-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white px-3.5 py-2 text-xs font-bold transition-colors shadow-lg shadow-rose-600/20"
+            className="flex items-center space-x-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white px-3.5 py-2 text-xs font-bold transition-colors shadow-none shadow-rose-600/20"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isScanning ? 'animate-spin' : ''}`} />
             <span>{isScanning ? 'Reconciling...' : 'Run Automated Scan'}</span>
@@ -259,10 +259,10 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
       {/* 2. Live Violations Feed & Officer Queue */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Live Violation Feed (8 cols) */}
-        <div className="lg:col-span-8 glass-panel rounded-2xl p-5 border border-slate-800">
+        <div className="lg:col-span-8 glass-panel rounded-lg p-5 border border-slate-800">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <ShieldAlert className="h-4 w-4 text-rose-400" />
                 <span>Live Infraction Feed</span>
               </h3>
@@ -277,8 +277,8 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                   onClick={() => setFilterType(f)}
                   className={`px-2.5 py-1 rounded-md font-medium capitalize transition-colors ${
                     filterType === f
-                      ? 'bg-rose-600 text-white'
-                      : 'bg-slate-900 text-slate-400 hover:text-white'
+                      ? 'bg-rose-600 text-ink'
+                      : 'bg-slate-900 text-slate-400 hover:text-ink'
                   }`}
                 >
                   {f.replace('_', ' ')}
@@ -309,7 +309,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                     >
                       {v.type.replace('_', ' ')}
                     </span>
-                    <span className="font-mono font-bold text-white text-sm">
+                    <span className="font-mono font-bold text-ink text-sm">
                       {v.vehicleNumber}
                     </span>
                     <span className="text-[10px] text-slate-400 uppercase">({v.vehicleType})</span>
@@ -389,9 +389,9 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
         {/* Right Column: Geofenced No-Parking Editor & Squad Queue (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
           {/* Geofence Zone Editor */}
-          <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+          <div className="glass-panel rounded-lg p-5 border border-slate-800">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-rose-400" />
                 <span>Geofenced No-Parking Zones</span>
               </h3>
@@ -407,7 +407,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                   className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-xs"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-white">{np.name}</span>
+                    <span className="font-bold text-ink">{np.name}</span>
                     <button
                       onClick={() =>
                         setNoParkingZones((prev) =>
@@ -453,8 +453,8 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
           </div>
 
           {/* Municipal Enforcement Squad Roster */}
-          <div className="glass-panel rounded-2xl p-5 border border-slate-800">
-            <h3 className="text-base font-bold text-white flex items-center space-x-2 mb-3">
+          <div className="glass-panel rounded-lg p-5 border border-slate-800">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2 mb-3">
               <UserCheck className="h-4 w-4 text-blue-400" />
               <span>On-Duty Traffic Squads</span>
             </h3>
@@ -462,7 +462,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
                 <div>
-                  <div className="font-bold text-white">Sub-Inspector Rajesh Kumar</div>
+                  <div className="font-bold text-ink">Sub-Inspector Rajesh Kumar</div>
                   <div className="text-[10px] text-slate-400">Badge DTP-8841 • Connaught Place</div>
                 </div>
                 <span className="rounded bg-blue-500/20 text-blue-300 px-2 py-0.5 text-[10px] font-bold">
@@ -472,7 +472,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
 
               <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
                 <div>
-                  <div className="font-bold text-white">Inspector Meena Sharma</div>
+                  <div className="font-bold text-ink">Inspector Meena Sharma</div>
                   <div className="text-[10px] text-slate-400">Badge DTP-7219 • AIIMS Perimeter</div>
                 </div>
                 <span className="rounded bg-rose-500/20 text-rose-300 px-2 py-0.5 text-[10px] font-bold">
@@ -482,7 +482,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
 
               <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800">
                 <div>
-                  <div className="font-bold text-white">Head Constable Vikram Singh</div>
+                  <div className="font-bold text-ink">Head Constable Vikram Singh</div>
                   <div className="text-[10px] text-slate-400">Badge NDMC-4402 • Karol Bagh</div>
                 </div>
                 <span className="rounded bg-emerald-500/20 text-emerald-300 px-2 py-0.5 text-[10px] font-bold">
@@ -496,16 +496,16 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
 
       {/* 3. Official e-Challan Modal Presentation */}
       {activeModalChallan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl text-xs space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/30 p-4 ">
+          <div className="w-full max-w-md rounded-lg border border-slate-700 bg-slate-900 p-6 shadow-none text-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center space-x-2">
                 <ShieldAlert className="h-5 w-5 text-rose-500" />
-                <span className="text-base font-bold text-white">Demo e-Challan Record</span>
+                <span className="text-base font-bold text-ink">Demo e-Challan Record</span>
               </div>
               <button
                 onClick={() => setActiveModalChallan(null)}
-                className="text-slate-400 hover:text-white font-bold"
+                className="text-slate-400 hover:text-ink font-bold"
               >
                 ✕
               </button>
@@ -514,7 +514,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
             <div className="space-y-2 border border-slate-800 rounded-xl p-3 bg-slate-950/60 font-mono text-[11px]">
               <div>
                 <span className="text-slate-500">Challan ID:</span>{' '}
-                <strong className="text-white">{activeModalChallan.challanId}</strong>
+                <strong className="text-ink">{activeModalChallan.challanId}</strong>
               </div>
               <div>
                 <span className="text-slate-500">Vehicle Number:</span>{' '}

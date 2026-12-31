@@ -84,7 +84,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">City Occupancy</span>
             <div
-              className={`h-2.5 w-2.5 rounded-full animate-ping ${
+              className={`h-2.5 w-2.5 rounded-full animate-none ${
                 cityOccupancyRate > 80
                   ? 'bg-rose-500'
                   : cityOccupancyRate > 60
@@ -94,7 +94,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             />
           </div>
           <div className="mt-2 flex items-baseline space-x-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
               {cityOccupancyRate}%
             </span>
             <span className="text-xs text-slate-400">
@@ -125,7 +125,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             <IndianRupee className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
               ₹{estimatedRevenueToday.toLocaleString('en-IN')}
             </span>
           </div>
@@ -143,7 +143,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             <Clock className="h-4 w-4 text-blue-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
               47
             </span>
             <span className="text-sm font-semibold text-slate-400">mins</span>
@@ -161,7 +161,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             <RotateCcw className="h-4 w-4 text-purple-400" />
           </div>
           <div className="mt-2 flex items-baseline space-x-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
               4.6x
             </span>
             <span className="text-xs text-slate-400">vehicles/bay</span>
@@ -194,10 +194,10 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
       {/* 2. Interactive Mission Control Map & Zone Inspector Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Interactive Vector Heatmap (7 cols) */}
-        <div className="lg:col-span-7 glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col">
+        <div className="lg:col-span-7 glass-panel rounded-lg p-5 border border-slate-800 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-bold text-white flex items-center space-x-2">
+              <h2 className="text-base font-bold text-ink flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-blue-400" />
                 <span>Delhi NCR Municipal Sensor Heatmap</span>
               </h2>
@@ -223,13 +223,13 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
           </div>
 
           {/* SVG Map Canvas */}
-          <div className="relative flex-1 min-h-[380px] rounded-xl bg-gradient-to-b from-[#060a12] to-[#0c1424] border border-slate-800/80 p-4 overflow-hidden flex items-center justify-center">
+          <div className="relative flex-1 min-h-[380px] rounded-xl bg-surface-muted border border-slate-800/80 p-4 overflow-hidden flex items-center justify-center">
             {/* Subtle Grid Background */}
             <div
               className="absolute inset-0 opacity-15"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle, #3b82f6 1px, transparent 1px)',
+                  'radial-gradient(circle, #1E4D39 1px, transparent 1px)',
                 backgroundSize: '24px 24px'
               }}
             />
@@ -237,15 +237,15 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             {/* Stylized Delhi Metro Ring Roads */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               {/* Outer Ring Road */}
-              <ellipse cx="50%" cy="50%" rx="44%" ry="40%" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeDasharray="4 4" />
+              <ellipse cx="50%" cy="50%" rx="44%" ry="40%" fill="none" stroke="#E3DFD3" strokeWidth="1.5" strokeDasharray="4 4" />
               {/* Inner Ring Road */}
-              <ellipse cx="50%" cy="50%" rx="28%" ry="25%" fill="none" stroke="#334155" strokeWidth="1.5" />
+              <ellipse cx="50%" cy="50%" rx="28%" ry="25%" fill="none" stroke="#E3DFD3" strokeWidth="1.5" />
               {/* Connaught Place Radial Roads */}
-              <line x1="50%" y1="50%" x2="20%" y2="20%" stroke="#1e293b" strokeWidth="1" />
-              <line x1="50%" y1="50%" x2="80%" y2="20%" stroke="#1e293b" strokeWidth="1" />
-              <line x1="50%" y1="50%" x2="20%" y2="80%" stroke="#1e293b" strokeWidth="1" />
-              <line x1="50%" y1="50%" x2="80%" y2="80%" stroke="#1e293b" strokeWidth="1" />
-              <line x1="50%" y1="50%" x2="50%" y2="92%" stroke="#1e293b" strokeWidth="1" />
+              <line x1="50%" y1="50%" x2="20%" y2="20%" stroke="#E3DFD3" strokeWidth="1" />
+              <line x1="50%" y1="50%" x2="80%" y2="20%" stroke="#E3DFD3" strokeWidth="1" />
+              <line x1="50%" y1="50%" x2="20%" y2="80%" stroke="#E3DFD3" strokeWidth="1" />
+              <line x1="50%" y1="50%" x2="80%" y2="80%" stroke="#E3DFD3" strokeWidth="1" />
+              <line x1="50%" y1="50%" x2="50%" y2="92%" stroke="#E3DFD3" strokeWidth="1" />
             </svg>
 
             {/* Zone Markers on Map */}
@@ -279,7 +279,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                     className={`absolute z-10 flex flex-col items-center group transition-transform duration-200 hover:scale-110 focus:outline-none`}
                   >
                     <div
-                      className={`h-11 w-11 rounded-2xl border-2 flex items-center justify-center font-bold text-xs backdrop-blur-md transition-all ${colorClass} ${glowClass} ${
+                      className={`h-11 w-11 rounded-lg border-2 flex items-center justify-center font-bold text-xs transition-all ${colorClass} ${glowClass} ${
                         isSelected ? 'ring-4 ring-blue-500 scale-110' : ''
                       }`}
                     >
@@ -287,7 +287,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                     </div>
 
                     {/* Zone Mini-Tag */}
-                    <div className="mt-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700 text-[10px] font-semibold text-slate-200 whitespace-nowrap shadow-md group-hover:border-blue-400 transition-colors">
+                    <div className="mt-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700 text-[10px] font-semibold text-slate-200 whitespace-nowrap shadow-none group-hover:border-blue-400 transition-colors">
                       {z.name.split(' (')[0]}
                       <span className="ml-1 text-blue-400">₹{z.currentRatePerHour}/h</span>
                     </div>
@@ -307,20 +307,20 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
         </div>
 
         {/* Right Column: Zone Inspector Drill-Down (5 cols) */}
-        <div className="lg:col-span-5 glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between">
+        <div className="lg:col-span-5 glass-panel rounded-lg p-5 border border-slate-800 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400">
                   Zone Drill-Down
                 </span>
-                <h3 className="text-lg font-bold text-white mt-0.5">{selectedZone?.name}</h3>
+                <h3 className="text-lg font-bold text-ink mt-0.5">{selectedZone?.name}</h3>
                 <span className="text-xs text-slate-400 capitalize">
                   {selectedZone?.type} Zone • ID: <code>{selectedZone?.id}</code>
                 </span>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-black text-white">
+                <div className="text-2xl font-black text-ink">
                   ₹{selectedZone?.currentRatePerHour}
                   <span className="text-xs font-normal text-slate-400">/hr</span>
                 </div>
@@ -335,7 +335,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span className="text-slate-300">Live Occupancy</span>
-                  <span className="text-white">
+                  <span className="text-ink">
                     {Math.round((selectedZone?.occupancyRate || 0) * 100)}%
                   </span>
                 </div>
@@ -443,10 +443,10 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
       </div>
 
       {/* 3. Zone Roster Summary Table */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-base font-bold text-white">All Municipal Parking Zones (Delhi NCR)</h3>
+            <h3 className="text-base font-bold text-ink">All Municipal Parking Zones (Delhi NCR)</h3>
             <p className="text-xs text-slate-400">Live operational status across all 9 monitored rings</p>
           </div>
           <div className="relative w-full sm:w-64">
@@ -456,7 +456,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
               placeholder="Filter zones by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700/80 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full bg-slate-900 border border-slate-700/80 rounded-lg pl-9 pr-3 py-1.5 text-xs text-ink placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
           </div>
         </div>
@@ -485,7 +485,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                       selectedZoneId === z.id ? 'bg-blue-950/20' : ''
                     }`}
                   >
-                    <td className="py-3 px-3 font-semibold text-white">
+                    <td className="py-3 px-3 font-semibold text-ink">
                       <div className="flex items-center space-x-2">
                         <span
                           className={`h-2 w-2 rounded-full ${
@@ -518,7 +518,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                     <td className="py-3 px-3 text-slate-300 font-mono">
                       <span className="text-emerald-400 font-bold">{z.availableBays}</span> / {z.totalBays}
                     </td>
-                    <td className="py-3 px-3 font-bold text-white">
+                    <td className="py-3 px-3 font-bold text-ink">
                       ₹{z.currentRatePerHour}/hr
                     </td>
                     <td className="py-3 px-3 font-semibold text-emerald-400">

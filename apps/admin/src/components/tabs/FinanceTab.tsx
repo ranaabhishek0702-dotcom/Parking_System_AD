@@ -184,12 +184,12 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
   return (
     <div className="space-y-6">
       {/* 1. Header with Export Actions */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
             Municipal Finance Division
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Revenue Analytics, Settlement Ledger & Leakage Control
           </h2>
           <p className="text-xs text-slate-400">
@@ -220,7 +220,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-4 border border-slate-800">
           <span className="text-xs text-slate-400">Gross Collection (Today)</span>
-          <div className="text-2xl font-black text-white mt-1">₹32,950</div>
+          <div className="text-2xl font-black text-ink mt-1">₹32,950</div>
           <span className="text-[11px] text-emerald-400 flex items-center mt-1">
             <ArrowUpRight className="h-3 w-3 mr-0.5" />
             +18.4% vs Fixed Tariff Baseline
@@ -237,7 +237,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
 
         <div className="glass-panel rounded-xl p-4 border border-slate-800">
           <span className="text-xs text-slate-400">Channel Split</span>
-          <div className="text-base font-bold text-white mt-1">UPI: 74% • FASTag: 22%</div>
+          <div className="text-base font-bold text-ink mt-1">UPI: 74% • FASTag: 22%</div>
           <span className="text-[11px] text-slate-400 mt-1 block">Cards/Netbanking: 4%</span>
         </div>
 
@@ -253,10 +253,10 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       {/* 3. Revenue Breakdown Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Hourly Revenue Curve: Projected vs Actual (7 cols) */}
-        <div className="lg:col-span-7 glass-panel rounded-2xl p-5 border border-slate-800">
+        <div className="lg:col-span-7 glass-panel rounded-lg p-5 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <TrendingUp className="h-4 w-4 text-emerald-400" />
                 <span>Projected vs. Actual Revenue (Today)</span>
               </h3>
@@ -281,33 +281,33 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
               <AreaChart data={hourlyRevenueData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="actualRevGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#1E4D39" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#1E4D39" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="hour" stroke="#64748b" tick={{ fontSize: 11 }} />
-                <YAxis stroke="#64748b" tick={{ fontSize: 11 }} tickFormatter={(v) => `₹${v}`} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD3" />
+                <XAxis dataKey="hour" stroke="#8A8F86" tick={{ fontSize: 11 }} />
+                <YAxis stroke="#8A8F86" tick={{ fontSize: 11 }} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#E3DFD3',
                     borderRadius: '8px',
                     fontSize: '11px'
                   }}
                 />
-                <Area type="monotone" dataKey="actual" stroke="#10b981" strokeWidth={2.5} fill="url(#actualRevGrad)" />
-                <Area type="monotone" dataKey="projected" stroke="#64748b" strokeWidth={1.5} strokeDasharray="4 4" fill="transparent" />
+                <Area type="monotone" dataKey="actual" stroke="#1E4D39" strokeWidth={2.5} fill="url(#actualRevGrad)" />
+                <Area type="monotone" dataKey="projected" stroke="#8A8F86" strokeWidth={1.5} strokeDasharray="4 4" fill="transparent" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Revenue by Zone Bar Ranking (5 cols) */}
-        <div className="lg:col-span-5 glass-panel rounded-2xl p-5 border border-slate-800">
+        <div className="lg:col-span-5 glass-panel rounded-lg p-5 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <Building className="h-4 w-4 text-blue-400" />
                 <span>Revenue by Zone (Today)</span>
               </h3>
@@ -322,18 +322,18 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
                 layout="vertical"
                 margin={{ top: 5, right: 15, left: 35, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis type="number" stroke="#64748b" tick={{ fontSize: 10 }} tickFormatter={(v) => `₹${v}`} />
-                <YAxis dataKey="name" type="category" stroke="#64748b" tick={{ fontSize: 10 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD3" />
+                <XAxis type="number" stroke="#8A8F86" tick={{ fontSize: 10 }} tickFormatter={(v) => `₹${v}`} />
+                <YAxis dataKey="name" type="category" stroke="#8A8F86" tick={{ fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#E3DFD3',
                     borderRadius: '8px',
                     fontSize: '11px'
                   }}
                 />
-                <Bar dataKey="revenue" fill="#3b82f6" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="revenue" fill="#1E4D39" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -341,10 +341,10 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       </div>
 
       {/* 4. Municipal Settlement Ledger Table */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <CreditCard className="h-4 w-4 text-emerald-400" />
               <span>Real-Time Settlement Ledger</span>
             </h3>
@@ -372,14 +372,14 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
             <tbody className="divide-y divide-slate-800/60 font-mono">
               {transactions.map((t) => (
                 <tr key={t.id} className="hover:bg-slate-800/40">
-                  <td className="py-2.5 px-3 font-bold text-white">{t.id}</td>
+                  <td className="py-2.5 px-3 font-bold text-ink">{t.id}</td>
                   <td className="py-2.5 px-3 text-slate-400">{t.time}</td>
                   <td className="py-2.5 px-3 text-slate-200 font-sans">{t.zone}</td>
                   <td className="py-2.5 px-3 text-slate-300">
                     {t.plate} <span className="text-[10px] text-slate-500 uppercase">({t.type})</span>
                   </td>
                   <td className="py-2.5 px-3 text-blue-300 font-sans">{t.method}</td>
-                  <td className="py-2.5 px-3 font-bold text-white">₹{t.amount}</td>
+                  <td className="py-2.5 px-3 font-bold text-ink">₹{t.amount}</td>
                   <td className="py-2.5 px-3 font-bold text-emerald-400">₹{t.muniShare}</td>
                   <td className="py-2.5 px-3 text-right">
                     <span className="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
@@ -394,8 +394,8 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       </div>
 
       {/* 5. Revenue Leakage Report Card */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2 mb-3">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
+        <h3 className="text-base font-bold text-ink flex items-center space-x-2 mb-3">
           <ShieldAlert className="h-4 w-4 text-amber-400" />
           <span>Revenue Leakage & Curb Recovery Report</span>
         </h3>

@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
   }, [currentRole]);
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-canvas text-slate-100 flex flex-col antialiased selection:bg-blue-600 selection:text-white">
       {/* 1. Global Command Navbar */}
       <Navbar
         currentRole={currentRole}
@@ -360,7 +360,7 @@ export default function AdminDashboardPage() {
       </main>
 
       {/* 4. Municipal Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#060a12] py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+      <footer className="border-t border-slate-800/80 bg-surface-muted py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
             <span className="font-semibold text-slate-400">ParkSense India</span>

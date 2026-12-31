@@ -94,10 +94,10 @@ export default function CitizenAppPage() {
   }, [zones, searchQuery, sortMode, selectedVehicle]);
 
   return (
-    <div className="min-h-screen bg-[#0B111E] text-slate-100 flex flex-col max-w-md mx-auto relative shadow-2xl pb-24 border-x border-surface-border/50">
+    <div className="min-h-screen bg-canvas text-slate-100 flex flex-col max-w-md mx-auto relative shadow-none pb-24 border-x border-surface-border/50">
       {/* Offline Alert Banner */}
       {!isOnline && (
-        <div className="bg-amber-600 px-3 py-1.5 text-center text-xs font-bold text-black flex items-center justify-center gap-1.5 animate-pulse">
+        <div className="bg-amber-600 px-3 py-1.5 text-center text-xs font-bold text-ink flex items-center justify-center gap-1.5 animate-none">
           <AlertTriangle className="w-4 h-4" />
           <span>Offline mode active. Showing cached map and bays.</span>
         </div>
@@ -143,8 +143,8 @@ export default function CitizenAppPage() {
 
         {/* Live Map Overlay Label */}
         <div className="absolute top-2 left-2 z-10 pointer-events-none">
-          <span className="px-2 py-0.5 rounded-full bg-[#0B111E]/80 backdrop-blur-md border border-surface-border text-[10px] font-bold text-emerald-400 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+          <span className="px-2 py-0.5 rounded-full bg-canvas/80 border border-surface-border text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-none" />
             {isDemo ? 'Simulated' : 'RTDB Live'}
           </span>
         </div>
@@ -158,7 +158,7 @@ export default function CitizenAppPage() {
             <span>
               {lang === 'hi' ? 'सक्रिय स्ट्रीट-पार्किंग ज़ोन' : 'Active Street Parking Zones'}
             </span>
-            <span className="px-1.5 py-0.2 rounded bg-surface-card text-white text-[10px]">
+            <span className="px-1.5 py-0.2 rounded bg-surface-card text-ink text-[10px]">
               {filteredAndSortedZones.length}
             </span>
           </h2>
@@ -173,7 +173,7 @@ export default function CitizenAppPage() {
         </div>
 
         {filteredAndSortedZones.length === 0 ? (
-          <div className="p-8 text-center bg-surface-card rounded-2xl border border-surface-border text-slate-400 text-xs font-medium space-y-2">
+          <div className="p-8 text-center bg-surface-card rounded-lg border border-surface-border text-slate-400 text-xs font-medium space-y-2">
             <MapPin className="w-8 h-8 text-slate-600 mx-auto" />
             <p>No zones found matching "{searchQuery}".</p>
             <p className="text-[11px] text-slate-500">Try searching for Connaught Place, Karol Bagh, or Khan Market.</p>
@@ -197,11 +197,11 @@ export default function CitizenAppPage() {
       </main>
 
       {/* Floating Action Bar / Violation Quick Report */}
-      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-3 bg-gradient-to-t from-[#0B111E] via-[#0B111E]/95 to-transparent z-30 pointer-events-none flex flex-col gap-2">
+      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-3 bg-surface-muted z-30 pointer-events-none flex flex-col gap-2">
         <div className="pointer-events-auto flex items-center justify-between gap-2">
           <button
             onClick={() => setReportModalOpen(true)}
-            className="flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-surface-card/90 hover:bg-surface-card border border-surface-border shadow-lg backdrop-blur-md flex items-center justify-center gap-2 text-xs font-bold text-slate-200 transition-all hover:border-brand-saffron/40 active:scale-95"
+            className="flex-1 min-h-[46px] px-3 py-2 rounded-lg bg-surface-card/90 hover:bg-surface-card border border-surface-border shadow-none flex items-center justify-center gap-2 text-xs font-bold text-slate-200 transition-all hover:border-brand-saffron/40 active:scale-95"
           >
             <ShieldAlert className="w-4 h-4 text-brand-saffron" />
             <span>{lang === 'hi' ? 'अवैध पार्किंग रिपोर्ट करें' : 'Report Illegal Parking'}</span>
@@ -214,7 +214,7 @@ export default function CitizenAppPage() {
                   setPaymentModalOpen(true);
                 }
               }}
-              className="min-h-[46px] px-4 py-2 rounded-2xl bg-brand-saffron hover:bg-orange-600 text-black font-extrabold text-xs shadow-glow-saffron flex items-center gap-1.5 transition-all active:scale-95 animate-pulse"
+              className="min-h-[46px] px-4 py-2 rounded-lg bg-brand-saffron hover:bg-orange-600 text-ink font-extrabold text-xs shadow-none flex items-center gap-1.5 transition-all active:scale-95 animate-none"
             >
               <span>{activeReservation.status === 'hold' ? 'Pay Now' : 'Active Session'}</span>
             </button>

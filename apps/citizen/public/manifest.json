@@ -6,8 +6,8 @@
   "id": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B111E",
-  "theme_color": "#0B111E",
+  "background_color": "#F5F4EF",
+  "theme_color": "#1E4D39",
   "categories": ["navigation", "travel", "utilities"],
   "lang": "en-IN",
   "icons": [

@@ -148,12 +148,12 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
   return (
     <div className="space-y-6">
       {/* Top Header & Controls */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
             Predictive Intelligence
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Holt-Winters Diurnal Occupancy Forecasting
           </h2>
           <p className="text-xs text-slate-400">
@@ -183,8 +183,8 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               onClick={() => setHorizon('24h')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 horizon === '24h'
-                  ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-purple-600 text-ink shadow-none'
+                  : 'text-slate-400 hover:text-ink'
               }`}
             >
               24-Hour Horizon
@@ -193,8 +193,8 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               onClick={() => setHorizon('7d')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 horizon === '7d'
-                  ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-purple-600 text-ink shadow-none'
+                  : 'text-slate-400 hover:text-ink'
               }`}
             >
               7-Day Week
@@ -204,10 +204,10 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
       </div>
 
       {/* Main Forecast Chart & Confidence Bands */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 pb-3 border-b border-slate-800/80 gap-2">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <TrendingUp className="h-4 w-4 text-purple-400" />
               <span>
                 {zone?.name} — {horizon === '24h' ? '24h Hourly Projection' : '7-Day Weekly Lookahead'}
@@ -243,15 +243,15 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
             >
               <defs>
                 <linearGradient id="bandGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#a855f7" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#a855f7" stopOpacity={0.05} />
+                  <stop offset="5%" stopColor="#6B7268" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#6B7268" stopOpacity={0.05} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="hour" stroke="#64748b" tick={{ fontSize: 11 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD3" />
+              <XAxis dataKey="hour" stroke="#8A8F86" tick={{ fontSize: 11 }} />
               <YAxis
                 domain={[0, 100]}
-                stroke="#64748b"
+                stroke="#8A8F86"
                 tick={{ fontSize: 11 }}
                 tickFormatter={(v) => `${v}%`}
               />
@@ -260,8 +260,8 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
                   if (active && payload && payload.length) {
                     const data = payload[0].payload;
                     return (
-                      <div className="rounded-xl border border-slate-700 bg-slate-900/95 p-3 shadow-xl backdrop-blur-md text-xs space-y-1">
-                        <div className="font-bold text-white border-b border-slate-800 pb-1 mb-1">
+                      <div className="rounded-xl border border-slate-700 bg-slate-900/95 p-3 shadow-none text-xs space-y-1">
+                        <div className="font-bold text-ink border-b border-slate-800 pb-1 mb-1">
                           Hour: {label}
                         </div>
                         <div className="text-purple-400 font-semibold">
@@ -296,7 +296,7 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               <Line
                 type="monotone"
                 dataKey="baseline"
-                stroke="#64748b"
+                stroke="#8A8F86"
                 strokeWidth={1.5}
                 strokeDasharray="4 4"
                 dot={false}
@@ -305,13 +305,13 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               <Line
                 type="monotone"
                 dataKey="predicted"
-                stroke="#a855f7"
+                stroke="#6B7268"
                 strokeWidth={3}
-                dot={{ r: 3, fill: '#a855f7' }}
+                dot={{ r: 3, fill: '#6B7268' }}
                 activeDot={{ r: 6, stroke: '#ffffff', strokeWidth: 2 }}
               />
               <ReferenceLine y={85} stroke="#f43f5e" strokeDasharray="3 3" label={{ value: 'Surge Threshold (85%)', fill: '#f43f5e', fontSize: 10, position: 'insideTopRight' }} />
-              <ReferenceLine y={50} stroke="#10b981" strokeDasharray="3 3" label={{ value: 'Off-Peak Floor (50%)', fill: '#10b981', fontSize: 10, position: 'insideBottomRight' }} />
+              <ReferenceLine y={50} stroke="#1E4D39" strokeDasharray="3 3" label={{ value: 'Off-Peak Floor (50%)', fill: '#1E4D39', fontSize: 10, position: 'insideBottomRight' }} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -327,7 +327,7 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
             </div>
             <div className="mt-2 flex items-baseline space-x-2">
-              <span className="text-3xl font-extrabold text-white">
+              <span className="text-3xl font-extrabold text-ink">
                 {forecastData?.backtestMape || 20.4}%
               </span>
               <span className="text-xs text-emerald-400 font-semibold">Honest Verification</span>
@@ -376,7 +376,7 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               <span>Event Uplift Calendar</span>
               <Sparkles className="h-4 w-4 text-amber-400" />
             </div>
-            <div className="mt-2 text-sm font-bold text-white">
+            <div className="mt-2 text-sm font-bold text-ink">
               Indian Urban Cultural & Match Modifiers
             </div>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-300">

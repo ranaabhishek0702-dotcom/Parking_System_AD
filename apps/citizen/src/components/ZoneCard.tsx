@@ -38,12 +38,12 @@ export function ZoneCard({ zone, onOpenBaySelector, onOpenPriceExplainer }: Zone
   const isFull = freeBays === 0;
 
   return (
-    <div className="p-3.5 bg-surface-card rounded-2xl border border-surface-border shadow-glow-card space-y-3 transition-all hover:border-slate-600">
+    <div className="p-3.5 bg-surface-card rounded-lg border border-surface-border shadow-none space-y-3 transition-all hover:border-slate-600">
       {/* Top Title & Tag */}
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">
-            <h2 className="font-bold text-white text-base tracking-tight leading-snug">
+            <h2 className="font-bold text-ink text-base tracking-tight leading-snug">
               {lang === 'hi' ? zone.hindiName : zone.name}
             </h2>
           </div>
@@ -54,7 +54,7 @@ export function ZoneCard({ zone, onOpenBaySelector, onOpenPriceExplainer }: Zone
 
         {/* Dynamic Hourly Price Badge */}
         <div className="flex flex-col items-end">
-          <div className="flex items-baseline gap-0.5 text-lg font-black text-white">
+          <div className="flex items-baseline gap-0.5 text-lg font-black text-ink">
             <span className="text-brand-saffron">{formatCurrency(effectiveRate)}</span>
             <span className="text-[11px] font-semibold text-slate-400">{t.perHour}</span>
           </div>
@@ -117,10 +117,10 @@ export function ZoneCard({ zone, onOpenBaySelector, onOpenPriceExplainer }: Zone
         <button
           onClick={onOpenBaySelector}
           disabled={isFull}
-          className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md transition-all ${
+          className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-none transition-all ${
             isFull
               ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
-              : 'bg-gradient-to-r from-brand-saffron via-amber-500 to-amber-600 text-black hover:opacity-95 shadow-glow-saffron'
+              : 'bg-brand text-white hover:opacity-95 shadow-none'
           }`}
         >
           <span>{t.holdSpot}</span>

@@ -23,12 +23,12 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
   return (
     <div className="space-y-6">
       {/* 1. Top Header */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
             Civic & Environmental ESG Dashboard
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Decarbonization, Cruising Reduction & Economic Uplift
           </h2>
           <p className="text-xs text-slate-400">
@@ -53,7 +53,7 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
               <span>Cruising Time Saved</span>
               <Clock className="h-4 w-4 text-blue-400" />
             </div>
-            <div className="mt-2 text-3xl font-extrabold text-white">32,450</div>
+            <div className="mt-2 text-3xl font-extrabold text-ink">32,450</div>
             <span className="text-xs font-semibold text-blue-400">driver minutes saved / mo</span>
             <p className="mt-2 text-xs text-slate-400">
               Down from 12.4 mins unguided search to 2.1 mins direct bay guidance.
@@ -120,10 +120,10 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
       </div>
 
       {/* 3. Transparent Formulas & Assumptions Deep-Dive */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <FileSpreadsheet className="h-4 w-4 text-blue-400" />
               <span>Transparent Mathematical Formulas & Empirical Assumptions</span>
             </h3>

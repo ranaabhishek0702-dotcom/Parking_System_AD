@@ -33,8 +33,8 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/75 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-3xl border border-surface-border p-5 shadow-2xl space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink/30 animate-fadeIn">
+      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-5 shadow-none space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
               <Wallet className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-base font-black text-white">{t.wallet}</h2>
+              <h2 className="text-base font-black text-ink">{t.wallet}</h2>
               <p className="text-[11px] text-slate-400 font-medium">
                 ParkSense Fast-Pay Citizen Balance
               </p>
@@ -51,14 +51,14 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Balance Card */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-teal-950/30 to-surface-card border border-emerald-500/30 flex items-center justify-between">
+        <div className="p-4 rounded-lg bg-brand-soft border border-emerald-500/30 flex items-center justify-between">
           <div>
             <div className="text-xs text-slate-400 font-medium">{t.walletBalance}</div>
             <div className="text-2xl font-black text-emerald-400">
@@ -82,7 +82,7 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
                 onClick={() => setTopUpAmount(amt)}
                 className={`min-h-[44px] py-1.5 rounded-xl text-xs font-bold border transition-all ${
                   topUpAmount === amt
-                    ? 'bg-emerald-500 text-black border-emerald-400 font-black shadow-md'
+                    ? 'bg-emerald-500 text-white border-emerald-400 font-black shadow-none'
                     : 'bg-surface-card text-slate-300 border-surface-border hover:border-slate-500'
                 }`}
               >
@@ -103,7 +103,7 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
         <button
           onClick={handleTopUp}
           disabled={isProcessing}
-          className="w-full min-h-[48px] py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-black text-sm flex items-center justify-center gap-2 shadow-glow-emerald transition-all"
+          className="w-full min-h-[48px] py-2.5 rounded-xl bg-brand hover: hover: text-white font-black text-sm flex items-center justify-center gap-2 shadow-none transition-all"
         >
           {isProcessing ? (
             <span className="flex items-center gap-2">

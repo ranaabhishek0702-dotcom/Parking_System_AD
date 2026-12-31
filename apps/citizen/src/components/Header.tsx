@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { BrandMark } from './BrandMark';
 import { useI18n } from '../lib/i18n';
 import { useApp } from '../context/AppContext';
 import {
@@ -32,25 +33,21 @@ export function Header({
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0B111E]/95 backdrop-blur-md border-b border-surface-border px-3 py-2.5 transition-all">
+    <header className="sticky top-0 z-40 bg-canvas/95 border-b border-surface-border px-3 py-2.5 transition-all">
       <div className="max-w-md mx-auto flex items-center justify-between gap-2">
         {/* Brand */}
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-saffron via-amber-500 to-emerald-400 p-0.5 shadow-glow-saffron flex items-center justify-center">
-            <div className="w-full h-full bg-[#0B111E] rounded-[10px] flex items-center justify-center font-black text-brand-saffron text-base tracking-tighter">
-              P<span className="text-emerald-400">S</span>
-            </div>
-          </div>
+          <BrandMark className="h-8 w-8" />
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-white text-base tracking-tight leading-none">
-                {t.appName}
+              <span className="font-semibold text-ink text-[15px] tracking-tight leading-none">
+                Park Sense
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-saffron/20 text-brand-saffron border border-brand-saffron/30">
-                DEMO
+              <span className="text-[9px] uppercase font-semibold tracking-[0.08em] px-1 py-0.5 rounded border border-hair text-ink-muted">
+                Demo
               </span>
             </div>
-            <div className="text-[10px] text-slate-400 font-medium truncate max-w-[150px]">
+            <div className="text-[10px] text-ink-muted mt-0.5 truncate max-w-[150px]">
               {t.smartCityBadge}
             </div>
           </div>
@@ -84,7 +81,7 @@ export function Header({
           {/* History Icon */}
           <button
             onClick={onOpenHistory}
-            className="p-1.5 rounded-lg bg-surface-card border border-surface-border text-slate-300 hover:text-white transition-all"
+            className="p-1.5 rounded-lg bg-surface-card border border-surface-border text-slate-300 hover:text-ink transition-all"
             title={t.history}
           >
             <FileText className="w-4 h-4 text-slate-300" />
@@ -93,12 +90,12 @@ export function Header({
           {/* Notification Bell with Badge */}
           <button
             onClick={onOpenNotifications}
-            className="relative p-1.5 rounded-lg bg-surface-card border border-surface-border text-slate-300 hover:text-white transition-all"
+            className="relative p-1.5 rounded-lg bg-surface-card border border-surface-border text-slate-300 hover:text-ink transition-all"
             title="Notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-brand-saffron text-[#0B111E] font-extrabold text-[10px] rounded-full flex items-center justify-center animate-pulse">
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-brand-saffron text-ink font-extrabold text-[10px] rounded-full flex items-center justify-center animate-none">
                 {unreadCount}
               </span>
             )}
@@ -107,7 +104,7 @@ export function Header({
           {/* Language Toggle (EN / हिंदी) */}
           <button
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-            className="px-2 py-1 rounded-lg bg-gradient-to-r from-surface-card to-surface-hover border border-surface-border text-xs font-bold text-brand-saffron hover:border-brand-saffron transition-all flex items-center gap-1"
+            className="px-2 py-1 rounded-lg bg-surface-hover border border-surface-border text-xs font-bold text-brand-saffron hover:border-brand-saffron transition-all flex items-center gap-1"
           >
             <Globe className="w-3 h-3 text-slate-400" />
             <span>{lang === 'en' ? 'हिंदी' : 'EN'}</span>

@@ -268,12 +268,12 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
   return (
     <div className="space-y-6">
       {/* 1. Header */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
             Control Center
           </span>
-          <h2 className="text-xl font-bold text-white mt-0.5">
+          <h2 className="text-xl font-bold text-ink mt-0.5">
             Dynamic Pricing Guardrails & What-If Simulator
           </h2>
           <p className="text-xs text-slate-400">
@@ -285,10 +285,10 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
       {/* 2. Top Grid: Pricing Rules Table & Engine Suggestions Queue */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Per-Zone Guardrails Rules (7 cols) */}
-        <div className="lg:col-span-7 glass-panel rounded-2xl p-5 border border-slate-800">
+        <div className="lg:col-span-7 glass-panel rounded-lg p-5 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <Shield className="h-4 w-4 text-emerald-400" />
                 <span>Municipal Tariff Guardrails</span>
               </h3>
@@ -323,7 +323,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
 
                   return (
                     <tr key={z.id} className="hover:bg-slate-800/40">
-                      <td className="py-2.5 px-3 font-semibold text-white">
+                      <td className="py-2.5 px-3 font-semibold text-ink">
                         <div className="flex items-center space-x-1.5">
                           <span>{z.name.split(' (')[0]}</span>
                           {rule.equityCapped && (
@@ -339,7 +339,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
                             type="number"
                             value={editFloor}
                             onChange={(e) => setEditFloor(Number(e.target.value))}
-                            className="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white"
+                            className="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-ink"
                           />
                         ) : (
                           <span className="font-mono text-emerald-400">₹{rule.floorPrice}</span>
@@ -351,7 +351,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
                             type="number"
                             value={editCap}
                             onChange={(e) => setEditCap(Number(e.target.value))}
-                            className="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white"
+                            className="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-ink"
                           />
                         ) : (
                           <span className="font-mono text-rose-400">₹{rule.capPrice}</span>
@@ -401,10 +401,10 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
         </div>
 
         {/* Right: Engine Suggestions & Approvals (5 cols) */}
-        <div className="lg:col-span-5 glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between">
+        <div className="lg:col-span-5 glass-panel rounded-lg p-5 border border-slate-800 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-white flex items-center space-x-2">
+              <h3 className="text-base font-bold text-ink flex items-center space-x-2">
                 <Zap className="h-4 w-4 text-amber-400" />
                 <span>Engine Suggestions Queue</span>
               </h3>
@@ -426,12 +426,12 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-ink">
                       {zones[s.zoneId]?.name.split(' (')[0] || s.zoneId}
                     </span>
                     <div className="flex items-center space-x-2 font-mono">
                       <span className="text-slate-400 line-through">₹{s.currentRate}</span>
-                      <span className="text-white font-bold">➔</span>
+                      <span className="text-ink font-bold">➔</span>
                       <span className="text-amber-400 font-bold text-sm">₹{s.suggestedRate}/hr</span>
                     </div>
                   </div>
@@ -440,7 +440,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-800/80">
                     <span className="text-[10px] text-slate-400">
-                      Live Occupancy: <strong className="text-white">{s.occupancy}%</strong>
+                      Live Occupancy: <strong className="text-ink">{s.occupancy}%</strong>
                     </span>
 
                     {s.status === 'pending' ? (
@@ -483,10 +483,10 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
       </div>
 
       {/* 3. "What-If" Elasticity Simulator Card */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <Sparkles className="h-4 w-4 text-blue-400" />
               <span>What-If Policy & Tariff Elasticity Simulator</span>
             </h3>
@@ -501,7 +501,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
             <select
               value={whatIfZoneId}
               onChange={(e) => setWhatIfZoneId(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-blue-500"
             >
               {Object.values(zones).map((z) => (
                 <option key={z.id} value={z.id}>
@@ -544,7 +544,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
                 <span className="text-[10px] text-slate-400 uppercase font-semibold">
                   Current Tariff
                 </span>
-                <div className="text-xl font-bold text-white mt-1">₹{currentRate}/hr</div>
+                <div className="text-xl font-bold text-ink mt-1">₹{currentRate}/hr</div>
                 <span className="text-[10px] text-slate-400">{currentOcc}% Occupied</span>
               </div>
               <div className="bg-slate-900/60 border border-blue-500/30 rounded-xl p-3">
@@ -562,7 +562,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
             <div className="border border-slate-800 rounded-xl p-3.5 bg-slate-950/40 space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-400">Elasticity Coefficient (ε):</span>
-                <span className="font-mono font-bold text-white">{elasticity} (Inelastic)</span>
+                <span className="font-mono font-bold text-ink">{elasticity} (Inelastic)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Projected Hourly Rev:</span>
@@ -585,20 +585,20 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={whatIfChartData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="metric" stroke="#64748b" tick={{ fontSize: 11 }} />
-                  <YAxis stroke="#64748b" tick={{ fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD3" />
+                  <XAxis dataKey="metric" stroke="#8A8F86" tick={{ fontSize: 11 }} />
+                  <YAxis stroke="#8A8F86" tick={{ fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#0f172a',
-                      borderColor: '#334155',
+                      backgroundColor: '#FFFFFF',
+                      borderColor: '#E3DFD3',
                       borderRadius: '8px',
                       fontSize: '11px'
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: '11px' }} />
-                  <Bar dataKey="Current" fill="#64748b" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Projected" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Current" fill="#8A8F86" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Projected" fill="#1E4D39" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -612,10 +612,10 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
       </div>
 
       {/* 4. Explainable Price History Audit Feed */}
-      <div className="glass-panel rounded-2xl p-5 border border-slate-800">
+      <div className="glass-panel rounded-lg p-5 border border-slate-800">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center space-x-2">
+            <h3 className="text-base font-bold text-ink flex items-center space-x-2">
               <History className="h-4 w-4 text-purple-400" />
               <span>Transparent Price History & Decision Audit</span>
             </h3>
@@ -633,7 +633,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
               className="flex flex-col sm:flex-row sm:items-center justify-between rounded-xl bg-slate-900/60 border border-slate-800 p-3 text-xs gap-2"
             >
               <div className="flex items-center space-x-3">
-                <span className="font-bold text-white w-36">
+                <span className="font-bold text-ink w-36">
                   {zones[item.zoneId]?.name.split(' (')[0] || item.zoneId}
                 </span>
                 <div className="flex items-center space-x-1.5 font-mono">

@@ -8,22 +8,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#090d16',
-        card: '#111827',
-        border: '#1f2937',
-        primary: {
-          DEFAULT: '#3b82f6',
-          hover: '#2563eb'
+        canvas: '#F5F4EF',
+        surface: { DEFAULT: '#FFFFFF', muted: '#FBFAF6', sunken: '#F1EFE7' },
+        hair: '#E3DFD3',
+        ink: { DEFAULT: '#16211B', soft: '#38463D', muted: '#6B7268', faint: '#8A8F86' },
+        brand: { DEFAULT: '#1E4D39', hover: '#163A2B', soft: '#EAF0EA', line: '#C9D6CC' },
+        accent: { DEFAULT: '#E8A33B', ink: '#8A5A12', soft: '#FBF1DF' },
+        positive: { DEFAULT: '#1E4D39', soft: '#EAF0EA' },
+        caution: { DEFAULT: '#B4791F', soft: '#FBF1DF' },
+        critical: { DEFAULT: '#A6402D', soft: '#F8EAE6' },
+        // Legacy names kept so existing markup keeps working, repointed to the new palette.
+        background: '#F5F4EF',
+        card: '#FFFFFF',
+        border: '#E3DFD3',
+        primary: { DEFAULT: '#1E4D39', hover: '#163A2B' },
+        slate: {
+          50: '#16211B', 100: '#16211B', 200: '#243029', 300: '#38463D', 400: '#6B7268',
+          500: '#8A8F86', 600: '#A3A79C', 700: '#C9C4B4', 800: '#E3DFD3', 900: '#FFFFFF', 950: '#FBFAF6',
         },
-        emerald: {
-          400: '#34d399',
-          500: '#10b981'
+        gray: {
+          50: '#16211B', 100: '#16211B', 200: '#243029', 300: '#38463D', 400: '#6B7268',
+          500: '#8A8F86', 600: '#A3A79C', 700: '#C9C4B4', 800: '#E3DFD3', 900: '#FFFFFF', 950: '#FBFAF6',
         },
-        amber: {
-          400: '#fbbf24',
-          500: '#f59e0b'
-        }
-      }
+        blue: { 300: '#2E6B4F', 400: '#1E4D39', 500: '#1E4D39', 600: '#1E4D39', 700: '#163A2B', 950: '#0F2A1E' },
+        indigo: { 400: '#1E4D39', 500: '#1E4D39', 600: '#163A2B' },
+        emerald: { 300: '#2E6B4F', 400: '#1E4D39', 500: '#2E6B4F', 600: '#1E4D39' },
+        amber: { 300: '#8A5A12', 400: '#B4791F', 500: '#E8A33B', 600: '#C98526' },
+        rose: { 300: '#8E3A28', 400: '#A6402D', 500: '#B4442F', 600: '#8E3A28' },
+        red: { 300: '#8E3A28', 400: '#A6402D', 500: '#B4442F', 600: '#8E3A28' },
+        purple: { 300: '#5A665C', 400: '#4A5A50', 500: '#3B4A41', 600: '#2C3A32' },
+        violet: { 400: '#4A5A50', 500: '#3B4A41' },
+        cyan: { 400: '#2E6B4F', 500: '#1E4D39' },
+        sky: { 400: '#2E6B4F', 500: '#1E4D39' },
+        teal: { 400: '#2E6B4F', 500: '#1E4D39' },
+      },
+      borderRadius: { xl: '10px', '2xl': '12px', '3xl': '14px' },
+      boxShadow: {
+        none: 'none',
+        card: '0 1px 2px rgba(22, 33, 27, 0.04)',
+        'glow-blue': 'none', 'glow-saffron': 'none', 'glow-emerald': 'none', 'glow-card': 'none',
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      },
     },
   },
   plugins: [],

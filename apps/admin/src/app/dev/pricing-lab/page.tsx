@@ -176,7 +176,7 @@ export default function PricingLabPage() {
   }, [zone, activeDataPoint, whatIfDeltaPercent]);
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 p-6 md:p-10">
+    <div className="min-h-screen bg-canvas text-slate-100 p-6 md:p-10">
       {/* Header */}
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
@@ -186,11 +186,11 @@ export default function PricingLabPage() {
                 Dynamic Pricing Engine
               </span>
               <span className="flex items-center gap-1.5 text-xs text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-none" />
                 Pricing Engine Live
               </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">
+            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mt-1">
               ParkSense Dynamic Pricing & Forecast Lab
             </h1>
             <p className="text-sm text-slate-400 mt-0.5">
@@ -204,7 +204,7 @@ export default function PricingLabPage() {
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${
                 enableProactive
                   ? 'bg-blue-600/20 border-blue-500 text-blue-300'
-                  : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-white'
+                  : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-ink'
               }`}
             >
               <Zap className={`w-3.5 h-3.5 ${enableProactive ? 'text-blue-400' : ''}`} />
@@ -273,7 +273,7 @@ export default function PricingLabPage() {
         <div className="glass-panel p-6 rounded-xl border border-slate-800">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-base font-semibold text-white flex items-center gap-2">
+              <h2 className="text-base font-semibold text-ink flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-emerald-400" />
                 24-Hour Real-Time Occupancy & Dynamic Tariff Trajectory
               </h2>
@@ -313,15 +313,15 @@ export default function PricingLabPage() {
                   y1={70}
                   y2={85}
                   yAxisId="left"
-                  fill="#10b981"
+                  fill="#1E4D39"
                   fillOpacity={0.08}
-                  label={{ value: 'Target Band (70-85%)', fill: '#10b981', fontSize: 11, position: 'insideTopLeft' }}
+                  label={{ value: 'Target Band (70-85%)', fill: '#1E4D39', fontSize: 11, position: 'insideTopLeft' }}
                 />
 
-                <XAxis dataKey="hour" stroke="#475569" fontSize={11} tickLine={false} />
+                <XAxis dataKey="hour" stroke="#C9C4B4" fontSize={11} tickLine={false} />
                 <YAxis
                   yAxisId="left"
-                  stroke="#475569"
+                  stroke="#C9C4B4"
                   fontSize={11}
                   domain={[0, 100]}
                   unit="%"
@@ -330,7 +330,7 @@ export default function PricingLabPage() {
                 <YAxis
                   yAxisId="right"
                   orientation="right"
-                  stroke="#fbbf24"
+                  stroke="#B4791F"
                   fontSize={11}
                   domain={[0, Math.max(80, zone.baseRate * 2.5)]}
                   unit="₹"
@@ -341,8 +341,8 @@ export default function PricingLabPage() {
                     if (active && payload && payload.length) {
                       const d = payload[0].payload;
                       return (
-                        <div className="bg-slate-900/95 border border-slate-700 p-3 rounded-lg shadow-xl text-xs space-y-1">
-                          <div className="font-bold text-white border-b border-slate-800 pb-1">
+                        <div className="bg-slate-900/95 border border-slate-700 p-3 rounded-lg shadow-none text-xs space-y-1">
+                          <div className="font-bold text-ink border-b border-slate-800 pb-1">
                             Time: {label}
                           </div>
                           <div className="text-blue-400">Current Occupancy: {d.currentOccupancy}%</div>
@@ -369,7 +369,7 @@ export default function PricingLabPage() {
                   type="monotone"
                   dataKey="upper80"
                   stroke="none"
-                  fill="#8b5cf6"
+                  fill="#6B7268"
                   fillOpacity={0.12}
                 />
                 <Area
@@ -377,14 +377,14 @@ export default function PricingLabPage() {
                   type="monotone"
                   dataKey="lower80"
                   stroke="none"
-                  fill="#090d16"
+                  fill="#FFFFFF"
                   fillOpacity={1.0}
                 />
                 <Line
                   yAxisId="left"
                   type="monotone"
                   dataKey="currentOccupancy"
-                  stroke="#3b82f6"
+                  stroke="#1E4D39"
                   strokeWidth={2.5}
                   dot={false}
                 />
@@ -392,7 +392,7 @@ export default function PricingLabPage() {
                   yAxisId="left"
                   type="monotone"
                   dataKey="forecastOccupancy"
-                  stroke="#a855f7"
+                  stroke="#6B7268"
                   strokeWidth={2}
                   strokeDasharray="4 4"
                   dot={false}
@@ -401,9 +401,9 @@ export default function PricingLabPage() {
                   yAxisId="right"
                   type="stepAfter"
                   dataKey="effectiveRate"
-                  stroke="#f59e0b"
+                  stroke="#B4791F"
                   strokeWidth={3}
-                  dot={{ r: 3, fill: '#f59e0b' }}
+                  dot={{ r: 3, fill: '#B4791F' }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -415,7 +415,7 @@ export default function PricingLabPage() {
           {/* Explainability Audit Record */}
           <div className="glass-panel p-5 rounded-xl border border-slate-800 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-400" />
                 Explainability Audit at {activeDataPoint.hour}
               </h3>
@@ -423,11 +423,11 @@ export default function PricingLabPage() {
             </div>
 
             <div className="p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 text-xs space-y-2">
-              <div className="font-semibold text-white">Dynamic Tariff Calculation:</div>
+              <div className="font-semibold text-ink">Dynamic Tariff Calculation:</div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-300">
                 <div className="bg-slate-800/40 p-2 rounded">
                   <span className="text-slate-500 block">Base Rate</span>
-                  <span className="font-bold text-white">₹{activeDataPoint.baseRate}/hr</span>
+                  <span className="font-bold text-ink">₹{activeDataPoint.baseRate}/hr</span>
                 </div>
                 <div className="bg-slate-800/40 p-2 rounded">
                   <span className="text-slate-500 block">Demand Mult</span>
@@ -445,7 +445,7 @@ export default function PricingLabPage() {
 
               <div className="pt-2 border-t border-slate-800/80">
                 <div className="text-[11px] text-slate-400 font-medium">Algorithmic Reason:</div>
-                <div className="text-xs text-slate-200 mt-1 italic bg-black/30 p-2 rounded border border-slate-800">
+                <div className="text-xs text-slate-200 mt-1 italic bg-ink/30 p-2 rounded border border-slate-800">
                   &ldquo;{activeDataPoint.humanReason}&rdquo;
                 </div>
               </div>
@@ -462,7 +462,7 @@ export default function PricingLabPage() {
           {/* What-If Policy Simulator */}
           <div className="glass-panel p-5 rounded-xl border border-slate-800 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-emerald-400" />
                 What-If Policy Simulator (Econometric Elasticity)
               </h3>
@@ -493,7 +493,7 @@ export default function PricingLabPage() {
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
                   <div className="text-[11px] text-slate-400">Projected Occupancy</div>
-                  <div className="text-base font-bold text-white mt-0.5">
+                  <div className="text-base font-bold text-ink mt-0.5">
                     {Math.round(whatIfResult.projectedOccupancy.projected * 100)}%
                   </div>
                   <div className="text-[10px] text-slate-500">

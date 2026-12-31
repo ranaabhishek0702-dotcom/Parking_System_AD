@@ -32,20 +32,20 @@ export function NotificationDrawer({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-3 bg-black/70 backdrop-blur-sm animate-fadeIn">
-      <div className="w-full max-w-sm bg-[#0E1626] rounded-3xl border border-surface-border p-4 shadow-2xl space-y-3 mt-12 max-h-[80vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-3 bg-ink/30  animate-fadeIn">
+      <div className="w-full max-w-sm bg-[#0E1626] rounded-xl border border-surface-border p-4 shadow-none space-y-3 mt-12 max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-surface-border pb-2.5">
           <div className="flex items-center gap-2">
             <span className="p-1.5 rounded-xl bg-brand-saffron/20 text-brand-saffron border border-brand-saffron/30">
               <Bell className="w-4 h-4" />
             </span>
-            <h2 className="text-sm font-black text-white">Notifications & Alerts</h2>
+            <h2 className="text-sm font-black text-ink">Notifications & Alerts</h2>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-white border border-surface-border"
+            className="p-1.5 rounded-full bg-surface-card text-slate-400 hover:text-ink border border-surface-border"
           >
             <X className="w-4 h-4" />
           </button>
@@ -66,7 +66,7 @@ export function NotificationDrawer({
               return (
                 <div
                   key={n.id}
-                  className={`p-3 rounded-2xl border transition-all space-y-2 ${
+                  className={`p-3 rounded-lg border transition-all space-y-2 ${
                     isHold
                       ? 'bg-amber-950/30 border-amber-500/40'
                       : isExpiry
@@ -83,14 +83,14 @@ export function NotificationDrawer({
                       ) : (
                         <TrendingDown className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                       )}
-                      <h4 className="text-xs font-bold text-white">
+                      <h4 className="text-xs font-bold text-ink">
                         {lang === 'hi' ? n.hindiTitle : n.title}
                       </h4>
                     </div>
 
                     <button
                       onClick={() => dismissNotification(n.id)}
-                      className="text-slate-400 hover:text-white p-1"
+                      className="text-slate-400 hover:text-ink p-1"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -108,7 +108,7 @@ export function NotificationDrawer({
                           onClose();
                           onPayNow();
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black text-[10px]"
+                        className="px-2.5 py-1 rounded-lg bg-amber-500 text-ink font-black text-[10px]"
                       >
                         Complete Payment
                       </button>

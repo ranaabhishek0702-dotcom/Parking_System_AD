@@ -98,7 +98,7 @@ export const TabsNav: React.FC<TabsNavProps> = ({ currentTab, onTabChange, userR
   return (
     <nav
       aria-label="Admin Navigation Tabs"
-      className="border-b border-slate-800 bg-[#090d16]/70 px-4 sm:px-6 lg:px-8 overflow-x-auto scrollbar-none"
+      className="border-b border-slate-800 bg-canvas/70 px-4 sm:px-6 lg:px-8 overflow-x-auto scrollbar-none"
     >
       <div className="flex space-x-1 sm:space-x-2 py-2">
         {visibleTabs.map((tab) => {
@@ -113,7 +113,7 @@ export const TabsNav: React.FC<TabsNavProps> = ({ currentTab, onTabChange, userR
               onClick={() => onTabChange(tab.key)}
               className={`flex items-center space-x-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
                 isActive
-                  ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40 shadow-sm'
+                  ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40 shadow-none'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
               }`}
             >

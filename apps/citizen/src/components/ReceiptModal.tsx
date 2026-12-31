@@ -34,8 +34,8 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
   const totalPaid = baseCharge + Math.round(cgst + sgst);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-sm bg-white text-slate-900 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink/30 animate-fadeIn">
+      <div className="w-full max-w-sm bg-white text-ink rounded-xl p-5 shadow-none space-y-4 max-h-[90vh] overflow-y-auto">
         {/* Modal Controls (Hidden in Print) */}
         <div className="flex items-center justify-between border-b pb-3 print:hidden">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
@@ -89,17 +89,17 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
         <div className="space-y-2 text-xs border-y py-3 border-slate-200">
           <div className="flex justify-between">
             <span className="text-slate-500">Vehicle Registration:</span>
-            <span className="font-mono font-black text-slate-900">
+            <span className="font-mono font-black text-ink">
               {activeReservation.vehicleNumber}
             </span>
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Bay / Slot:</span>
-            <span className="font-bold text-slate-900">{activeReservation.bayNumber}</span>
+            <span className="font-bold text-ink">{activeReservation.bayNumber}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Zone / Corridor:</span>
-            <span className="font-bold text-slate-900 text-right truncate max-w-[180px]">
+            <span className="font-bold text-ink text-right truncate max-w-[180px]">
               {activeReservation.zoneName}
             </span>
           </div>
@@ -141,9 +141,9 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
         </div>
 
         {/* QR Code Verification Footer */}
-        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between gap-3">
           <div className="w-16 h-16 bg-white p-1 rounded-lg border border-slate-300 flex items-center justify-center">
-            <QrCode className="w-14 h-14 text-slate-900" />
+            <QrCode className="w-14 h-14 text-ink" />
           </div>
 
           <div className="text-[10px] text-slate-600 leading-tight space-y-1">

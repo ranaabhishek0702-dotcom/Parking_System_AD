@@ -3,12 +3,12 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'ParkSense | Smart Street Parking',
+  title: 'Park Sense | Street Parking',
   description: 'Real-time street parking booking with dynamic pricing and a simulated UPI payment sheet.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'black-translucent',
+    statusBarStyle: 'default',
     title: 'ParkSense',
   },
   icons: {
@@ -23,7 +23,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
-  themeColor: '#0B111E',
+  themeColor: '#F5F4EF',
 };
 
 export default function RootLayout({
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -41,7 +41,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#0B111E] text-slate-100 antialiased selection:bg-brand-saffron selection:text-white min-h-screen">
+      <body className="bg-canvas text-slate-100 antialiased selection:bg-brand-saffron selection:text-ink min-h-screen">
         <Providers>{children}</Providers>
       </body>
     </html>
