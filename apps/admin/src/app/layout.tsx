@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'ParkSense Command & Control | Smart Street-Parking Platform',
-  description: 'MoHUA Municipal Street-Parking Automation Command Center & Dynamic Pricing Lab',
+  description: 'Municipal street-parking operations dashboard and dynamic pricing lab',
 };
 
 export default function RootLayout({

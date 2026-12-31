@@ -83,7 +83,7 @@ export function PaymentModal({ isOpen, onClose, onSuccess }: PaymentModalProps) 
           <div>
             <h2 className="text-base font-black text-white">Razorpay Secure Checkout</h2>
             <p className="text-[11px] text-slate-400 font-medium">
-              MoHUA Municipal Gateway • Test Mode
+              Simulated gateway • Test Mode
             </p>
           </div>
 

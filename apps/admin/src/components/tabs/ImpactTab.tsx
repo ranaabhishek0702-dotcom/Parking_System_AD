@@ -32,14 +32,14 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
             Decarbonization, Cruising Reduction & Economic Uplift
           </h2>
           <p className="text-xs text-slate-400">
-            Empirical urban sustainability metrics with transparent formulas, citations, and baseline assumptions
+            Modelled estimates worked from the assumptions listed below. This is a model, not a measured pilot.
           </p>
         </div>
 
         <div className="flex items-center space-x-2">
           <span className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-400 flex items-center space-x-1">
             <Award className="h-3.5 w-3.5" />
-            <span>MoHUA Smart Cities Mission Compliant</span>
+            <span>Modelled, not measured</span>
           </span>
         </div>
       </div>
@@ -128,7 +128,7 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
               <span>Transparent Mathematical Formulas & Empirical Assumptions</span>
             </h3>
             <p className="text-xs text-slate-400">
-              Strictly derived from MoHUA National Urban Transport Policy and TERI energy emission models
+              Every figure below comes from the assumptions on this card, not from a measured deployment
             </p>
           </div>
         </div>
@@ -144,13 +144,13 @@ export const ImpactTab: React.FC<ImpactTabProps> = ({ zones }) => {
             </div>
             <ul className="space-y-1 text-slate-300 text-[11px]">
               <li>
-                • <code>N_sessions</code> = Total completed parking sessions (3,150 / mo)
+                • <code>N_sessions</code> = 3,150 sessions / mo (assumed, not measured)
               </li>
               <li>
-                • <code>T_unguided</code> = 12.4 minutes (MoHUA urban downtown search baseline)
+                • <code>T_unguided</code> = 12.4 minutes (assumed downtown search time, not measured here)
               </li>
               <li>
-                • <code>T_guided</code> = 2.1 minutes (ParkSense direct in-app navigation)
+                • <code>T_guided</code> = 2.1 minutes (assumed with direct in-app bay guidance)
               </li>
               <li>
                 • <strong>Net Saved:</strong> 10.3 minutes per parking session

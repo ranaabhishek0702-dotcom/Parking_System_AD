@@ -194,7 +194,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
       newRate: 18,
       time: '45 mins ago',
       reason: 'Equity protection rule: Rate strictly locked <= ₹30 cap to guarantee patient affordability.',
-      actor: 'MoHUA Policy Guardrail'
+      actor: 'Pricing Policy Guardrail'
     }
   ]);
 

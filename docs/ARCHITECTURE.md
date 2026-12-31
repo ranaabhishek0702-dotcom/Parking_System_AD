@@ -1,7 +1,7 @@
 # ParkSense System Architecture
 
-## Mission & MoHUA Context
-ParkSense is built as a state-of-the-art street parking automation platform for Indian municipal corporations, under the Ministry of Housing and Urban Affairs (MoHUA) Smart Cities mission.
+## What this is
+ParkSense is a street parking management platform for Indian cities, built as a working local demo. It is not commissioned by, affiliated with or submitted to any ministry or municipal body; it is one person's project that happens to model how a municipal parking cell might work.
 
 Indian street parking has unique challenges:
 1. High density of two-wheelers alongside cars and commercial rickshaws/autos.
@@ -12,7 +12,7 @@ Indian street parking has unique challenges:
 ParkSense tackles this with:
 - **Zero-latency real-time state synchronization**: Dual-database architecture using Firestore for durable transactions and Realtime Database for sub-second reactive counters.
 - **Hardware-agnostic ingestion**: Works with surface geomagnetic sensors, pole-mounted ultrasonics, and ANPR vision cameras.
-- **AI-driven dynamic pricing and enforcement**: Predictive demand forecasting and automated violation detection.
+- **Pricing and enforcement**: Holt-Winters demand forecasting, a tariff engine with guardrails, and automated violation detection.
 - **Accessible Citizen PWA**: Lightweight, bilingual (English & Hindi), UPI-native (Razorpay), with turn-by-turn bay navigation.
 - **Municipal Command Dashboard**: Zone heatmaps, custom tariff rules, and enforcement officer dispatch.
 
@@ -25,10 +25,10 @@ ParkSense tackles this with:
 |                                 PARKSENSE SYSTEM                                  |
 +-----------------------------------------------------------------------------------+
 |  CITIZEN PWA (Next.js 15)  |  MUNICIPAL ADMIN (Next.js 15) |  HARDWARE / SIMULATOR  |
-|  - Realtime Bay Locator    |  - Live MapLibre Heatmap      |  - 330+ Delhi NCR Bays|
-|  - Razorpay UPI Payments   |  - Dynamic Surge Multipliers  |  - Diurnal Peak Curves|
-|  - English / Hindi i18n    |  - Enforcement Dispatch       |  - Speed (1x/10x/60x) |
-|  - Turn-by-Turn Nav        |  - Gemini 2.5 AI Forecasting  |  - Scenario Presets   |
+|  - Schematic zone map      |  - Live zone map + tickers    |  - 358 simulated bays |
+|  - Simulated UPI sheet     |  - Dynamic surge multipliers  |  - Diurnal peak curves|
+|  - English / Hindi i18n    |  - Enforcement queue          |  - Speed (1x/10x/60x) |
+|  - Bay list + price sheet  |  - Copilot over data tools    |  - Scenario presets   |
 +----------------------------+-------------------------------+-----------------------+
                                         |
                                         v

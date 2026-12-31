@@ -16,6 +16,7 @@ import {
   Layers
 } from 'lucide-react';
 import { AdminRole } from '../Navbar';
+import { DEMO_MODE } from '../../lib/demoMode';
 
 interface ChatMessage {
   id: string;
@@ -36,7 +37,7 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
     {
       id: 'welcome-01',
       sender: 'assistant',
-      text: `### 🤖 Welcome to ParkSense MoHUA Mission Copilot\nI am your municipal operational assistant. I execute server-side function calls against real Firestore and Realtime Database telemetry to answer your questions.\n\n**Core Guarantees:**\n- 🔒 **Zero Hallucination:** Every number is derived from live sensors, Holt-Winters forecasts, or elasticity models.\n- 📋 **Audited Execution:** All queries are recorded in the immutable Firestore audit ledger.\n- 📚 **Data Citations:** Exact database sources and timestamps are cited below each answer.\n\nAsk me about underused zones, tariff elasticity simulations, citywide collections, or active enforcement violations.`,
+      text: `### 🤖 Welcome to the ParkSense Operations Copilot\nI am your municipal operational assistant. I execute server-side function calls against real Firestore and Realtime Database telemetry to answer your questions.\n\n**Core Guarantees:**\n- 🔒 **Zero Hallucination:** Every number is derived from live sensors, Holt-Winters forecasts, or elasticity models.\n- 📋 **Audited Execution:** All queries are recorded in the immutable Firestore audit ledger.\n- 📚 **Data Citations:** Exact database sources and timestamps are cited below each answer.\n\nAsk me about underused zones, tariff elasticity simulations, citywide collections, or active enforcement violations.`,
       timestamp: 'Just now',
       toolsInvoked: [],
       model: 'gemini-1.5-flash'
@@ -127,16 +128,39 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
     'Show me active enforcement violations and unpaid parking cases.'
   ];
 
+  if (DEMO_MODE) {
+    return (
+      <div className="glass-panel rounded-2xl p-6 border border-slate-800 space-y-3">
+        <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+          AI copilot
+        </span>
+        <h2 className="text-xl font-bold text-white">Not available on the hosted demo</h2>
+        <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+          The copilot answers by querying the Realtime Database and Firestore, and it needs the
+          Firebase emulator running on your machine. This deployed copy has no backend, so the
+          tab would only ever return errors. Everything else on the dashboard is driven by the
+          in-browser simulation.
+        </p>
+        <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
+          Run <code className="text-slate-200">npm run demo</code> in the repository and open{' '}
+          <code className="text-slate-200">localhost:3001?tab=copilot</code>. Without a
+          <code className="text-slate-200"> GEMINI_API_KEY</code> it still answers, using five
+          local data tools and a deterministic template instead of a language model.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* 1. Header with Status & Rate Limit */}
       <div className="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-            Mission Command AI
+            Municipal Operations AI
           </span>
           <h2 className="text-xl font-bold text-white mt-0.5">
-            MoHUA Server-Side AI Copilot
+            Server-Side AI Copilot
           </h2>
           <p className="text-xs text-slate-400">
             Powered by Gemini with structured function calling into real municipal databases
@@ -181,7 +205,7 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
                     ) : (
                       <>
                         <Bot className="h-3.5 w-3.5 text-blue-400" />
-                        <span className="text-white">MoHUA AI Copilot</span>
+                        <span className="text-white">ParkSense AI Copilot</span>
                       </>
                     )}
                   </div>

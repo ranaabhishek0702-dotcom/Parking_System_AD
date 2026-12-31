@@ -361,7 +361,7 @@ export async function POST(req: NextRequest) {
     if (geminiApiKey) {
       try {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`;
-        const systemPrompt = `You are the official AI Mission Copilot for "ParkSense" (Ministry of Housing and Urban Affairs smart parking platform).
+        const systemPrompt = `You are the operations copilot for "ParkSense", a street-parking management platform for Indian cities.
 Your task is to provide concise, authoritative, data-backed operational advice to municipal commissioners, zone managers, and enforcement directors.
 CRITICAL MANDATES:
 1. NEVER fabricate or hallucinate any statistics, revenue numbers, or occupancy rates.

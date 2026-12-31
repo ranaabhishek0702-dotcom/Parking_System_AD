@@ -131,7 +131,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       'Vehicle Type',
       'Payment Gateway',
       'Gross Tariff (INR)',
-      'MoHUA Municipal Fund (85%)',
+      'Municipal Fund (85%)',
       'Platform Operations (15%)',
       'Settlement Status'
     ];
@@ -150,7 +150,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
     ]);
 
     const rawCsv = [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
-    const filename = `ParkSense_MoHUA_Settlement_Ledger_${new Date().toISOString().slice(0, 10)}.csv`;
+    const filename = `ParkSense_Settlement_Ledger_${new Date().toISOString().slice(0, 10)}.csv`;
 
     if (typeof window !== 'undefined' && window.parksenseDesktop?.saveFile) {
       window.parksenseDesktop.saveFile({
@@ -228,10 +228,10 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
         </div>
 
         <div className="glass-panel rounded-xl p-4 border border-slate-800">
-          <span className="text-xs text-slate-400">MoHUA Municipal Fund (85%)</span>
+          <span className="text-xs text-slate-400">Municipal Fund (85%)</span>
           <div className="text-2xl font-black text-emerald-400 mt-1">₹28,007</div>
           <span className="text-[11px] text-slate-400 mt-1 block">
-            Direct treasury settlement via RBI PFMS
+            Illustrative split of simulated collections
           </span>
         </div>
 
@@ -423,8 +423,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
             <span className="text-slate-400">e-Challan Net Recovery:</span>
             <div className="text-lg font-bold text-emerald-400 mt-1">₹3,500 recovered today</div>
             <p className="text-[11px] text-slate-500 mt-1">
-              7 legal challans issued via Vahan / MoHUA gateway, transforming unauthorized curbs into
-              net civic revenue.
+              7 simulated challans in this demo data. Nothing is filed with Vahan or Parivahan.
             </p>
           </div>
         </div>

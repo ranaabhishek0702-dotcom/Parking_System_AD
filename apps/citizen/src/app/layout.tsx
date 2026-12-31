@@ -3,8 +3,8 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'ParkSense | Smart Street Parking (MoHUA)',
-  description: 'Ministry of Housing and Urban Affairs real-time street parking booking, dynamic pricing & UPI fast-pay platform.',
+  title: 'ParkSense | Smart Street Parking',
+  description: 'Real-time street parking booking with dynamic pricing and a simulated UPI payment sheet.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

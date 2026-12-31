@@ -25,7 +25,7 @@ export interface ViolationRecord {
   legalNotice?: {
     section: string;
     jurisdiction: string;
-    digitalSignature: string;
+    recordHash: string;
     issuedAt: number;
   };
   notes?: string;
@@ -192,7 +192,7 @@ export const detectViolationsScheduled = onSchedule(
 );
 
 /**
- * Cloud Function: 1-Click e-Challan Issuance with MoHUA Digital Signature
+ * Cloud Function: 1-Click e-Challan Issuance (SHA-256 hash of the record; not a legal signature)
  */
 export const issueChallan = onRequest(
   { cors: true, region: 'us-central1' },
@@ -219,11 +219,11 @@ export const issueChallan = onRequest(
 
       const viol = violSnap.data() as ViolationRecord;
       const now = Date.now();
-      const challanId = `DL-MOHUA-2026-CH-${Math.floor(100000 + Math.random() * 900000)}`;
+      const challanId = `PS-DEMO-CH-${Math.floor(100000 + Math.random() * 900000)}`;
 
-      // Generate SHA-256 digital signature hash
-      const sigData = `${challanId}:${viol.vehicleNumber}:${viol.fineAmount}:${now}:${officerId}`;
-      const digitalSignature = createHash('sha256').update(sigData).digest('hex');
+      // SHA-256 hash of the record fields: a fingerprint, not a signature
+      const hashInput = `${challanId}:${viol.vehicleNumber}:${viol.fineAmount}:${now}:${officerId}`;
+      const recordHash = createHash('sha256').update(hashInput).digest('hex');
 
       const legalSection =
         viol.type === 'overstay'
@@ -238,10 +238,10 @@ export const issueChallan = onRequest(
         legalNotice: {
           section: legalSection,
           jurisdiction: 'Delhi Traffic Police & Municipal Corporation Smart Enforcement Wing',
-          digitalSignature,
+          recordHash,
           issuedAt: now,
           issuingOfficerId: officerId,
-          vahanSyncStatus: 'SYNCED_WITH_PARIVAHAN'
+          vahanSyncStatus: 'NOT_SUBMITTED'
         },
         notes: officerNotes || viol.notes,
         updatedAt: now
@@ -253,9 +253,9 @@ export const issueChallan = onRequest(
       res.status(200).json({
         success: true,
         challanId,
-        digitalSignature,
+        recordHash,
         legalSection,
-        message: 'e-Challan legally generated, cryptographically signed, and synced to Parivahan Vahan gateway.'
+        message: 'Demo challan record created. Nothing was filed with Parivahan or Vahan.'
       });
     } catch (err: any) {
       console.error('Error issuing e-challan:', err);

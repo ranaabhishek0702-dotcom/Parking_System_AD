@@ -64,7 +64,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
         {/* Official Header */}
         <div className="text-center space-y-1">
           <div className="text-[10px] uppercase tracking-widest font-extrabold text-slate-500">
-            Government of NCT Delhi • MoHUA
+            Municipal Parking Cell • Simulated receipt
           </div>
           <h2 className="text-base font-black text-slate-950 tracking-tight leading-tight">
             MUNICIPAL CORPORATION SMART PARKING RECEIPT
@@ -147,7 +147,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
           </div>
 
           <div className="text-[10px] text-slate-600 leading-tight space-y-1">
-            <div className="font-bold text-slate-800">Digitally Verified by MoHUA</div>
+            <div className="font-bold text-slate-800">Simulated receipt — not a payment record</div>
             <div>Scannable by municipal traffic marshals for instant parking validation.</div>
           </div>
         </div>

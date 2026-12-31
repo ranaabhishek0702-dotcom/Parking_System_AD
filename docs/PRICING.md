@@ -3,11 +3,11 @@
 ## 1. Executive Summary & Policy Objective
 
 In high-density Indian urban centers (e.g., Delhi NCR, Bengaluru, Mumbai), static flat-rate parking causes two acute market failures:
-1. **Chronic Under-Pricing during Peak Hours**: Street bays in commercial corridors (Karol Bagh, Connaught Place) fill to 100% capacity within minutes. Drivers cruise around the block for 15–25 minutes looking for a spot, causing 30% of downtown traffic congestion, vehicular idling emissions, and chaotic double-parking.
-2. **Space Under-Utilization during Off-Peak Hours**: High off-peak rates discourage short-errand parking and delivery vehicles, driving informal encroachment.
+1. **Chronic under-pricing during peak hours**: Street bays in commercial corridors (Karol Bagh, Connaught Place) fill up quickly. Drivers cruise the block looking for a spot, which adds congestion and idling emissions. The cruising-time and congestion-share figures this project uses are assumptions, not measurements; see PITCH.md section 3.
+2. **Space under-utilisation during off-peak hours**: A flat rate set for the peak discourages short errands off-peak, so bays sit empty while curbside space is informally taken.
 
 ### Policy Goal: The 70% – 85% Target Occupancy Band
-ParkSense implements dynamic demand-responsive pricing inspired by Donald Shoup’s High Cost of Free Parking principles, tailored for the Ministry of Housing and Urban Affairs (MoHUA) Smart Automation mandate:
+ParkSense implements dynamic demand-responsive pricing inspired by Donald Shoup’s *The High Cost of Free Parking*, aimed at the band a municipal parking cell usually wants:
 $$\text{Target Band} = [70\%, 85\%] \quad (\text{Midpoint } O_{\text{target}} = 77.5\%)$$
 When occupancy is kept in this sweet spot, **there are always 1 to 2 vacant bays per street block**, eliminating cruising traffic while generating sustainable municipal revenue.
 

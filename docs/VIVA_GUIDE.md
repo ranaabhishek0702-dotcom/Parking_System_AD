@@ -1,5 +1,5 @@
 # 🎓 ParkSense — Comprehensive Technical & Code-Oriented Viva Guide
-> **Target Audience:** External Examiners, Technical Evaluation Panels, University Viva-Voce Boards, MoHUA Hackathon Judges  
+> **Target Audience:** External examiners, technical evaluation panels, university viva-voce boards  
 > **Project Scope:** Smart City Street-Parking Automation, Real-Time IoT Telemetry, Dynamic Congestion Pricing, Distributed ACID Concurrency & Municipal ICCC Command Center  
 > **Authors/Maintainers:** ParkSense Engineering Team
 
@@ -50,7 +50,7 @@ Examiners love asking this. **Do not say "just to use two databases." Give the e
 ```
                        [ Physical Sensor / Ingestion Gateway ]
                                          │
-                                         ▼ HTTPS / HMAC
+                                         ▼ HTTPS (no signature check today)
                               Cloud Function: ingestEvent
                                          │
                      ┌───────────────────┴───────────────────┐
@@ -272,16 +272,16 @@ Every 3 minutes, `detectViolationsScheduled` reconciles sensor telemetry against
 3. **Violation Type 1 (`unauthorized_parking`):** Bay has been occupied for $\ge 2$ minutes with no permit or reservation record. Fine: **₹500**.
 4. **Violation Type 2 (`overstay`):** Bay has an active reservation, but current time exceeds `reservation.endTime + gracePeriodMinutes (5 mins)`. Fine: **₹1,000**.
 
-### MoHUA Legal e-Challan Issuance (`issueChallan`):
-When an enforcement officer clicks "Issue e-Challan" in the Command Center:
+### e-Challan Issuance (`issueChallan`) — a record, not a legal document
+When an enforcement officer clicks "Issue e-Challan" in the Command Center, the function writes a violation record plus a hash of its own fields:
 ```typescript
 // functions/src/violationDetector.ts (Lines 224-226)
-const challanId = `DL-MOHUA-2026-CH-${Math.floor(100000 + Math.random() * 900000)}`;
-const sigData = `${challanId}:${viol.vehicleNumber}:${viol.fineAmount}:${now}:${officerId}`;
-const digitalSignature = createHash('sha256').update(sigData).digest('hex');
+const challanId = `PS-DEMO-CH-${Math.floor(100000 + Math.random() * 900000)}`;
+const hashInput = `${challanId}:${viol.vehicleNumber}:${viol.fineAmount}:${now}:${officerId}`;
+const recordHash = createHash('sha256').update(hashInput).digest('hex');
 ```
-- **Legal Jurisdiction:** Motor Vehicles (Amendment) Act 2019 — Section 177 / 179 (Obstruction & Unauthorized Parking) and Delhi Municipal Corporation Act — Section 322.
-- **Tamper-Proof:** The SHA-256 signature guarantees that the challan payload cannot be altered after issuance.
+- **Not a legal challan.** The record is not filed with Parivahan, Vahan or any court, and no statute gives this hash legal effect. A real challan would go through the municipal process that already exists.
+- **What the hash does:** it fingerprints the fields it was computed over, so a later reader can tell whether they changed. It is not a signature: there is no key, no signer identity and nothing to verify it against. Say "hash", not "digital signature", if you are asked.
 
 ---
 
@@ -351,7 +351,7 @@ The simulator listens live to `simulation_control` in RTDB. When an evaluator sl
 
 ### 1. Citizen PWA (`apps/citizen`):
 - **Framework:** Next.js 15 App Router, React 19, Tailwind CSS.
-- **Mapping:** OpenStreetMap vector tiles powered by **MapLibre GL** (avoids expensive Google Maps API licensing costs).
+- **Mapping:** a schematic SVG zone map with a fixed lat/lng projection. No tile server, no MapLibre, no navigation.
 - **Internationalization (i18n):** Native bilingual support (English + Hindi) stored in user context.
 - **PWA Capabilities:** Configured manifest, offline Service Worker caching (`apps/citizen/public/sw.js`), mobile viewport safe-areas.
 
@@ -390,7 +390,7 @@ The simulator listens live to `simulation_control` in RTDB. When an evaluator sl
 > **Answer:** "We apply Exponential Moving Average (EMA) smoothing with factor $\alpha = 0.35$ (`packages/shared/src/pricing/engine.ts`). Additionally, we enforce an algorithmic clamp (`MAX_INTERVAL_SURGE_CLAMP`) ensuring that the tariff can never change by more than $\pm 25\%$ in a single 15-minute interval."
 
 ### Q7: "What happens if a sensor's battery dies or it goes offline?"
-> **Answer:** "Every sensor payload includes voltage telemetry. In `ingestEvent.ts`, we convert voltage (3.0V–4.2V) into a battery percentage. If it drops below 15%, the sensor is automatically tagged as `low_battery`. Furthermore, if no heartbeat is received within 30 minutes, our health monitor marks the sensor as `offline`, alerts the zone manager in the Admin Dashboard, and falls back to historical zone averages for pricing calculations."
+> **Answer:** "That path is designed but not built. The schema has room for voltage and heartbeat fields and there is no health monitor that acts on them, because there are no real sensors: the simulator is the only telemetry source. If a real gateway were added, the pricing engine already tolerates missing occupancy by falling back to the last value it had."
 
 ### Q8: "How do you ensure idempotency in IoT event ingestion?"
 > **Answer:** "Sensors or LoRa gateways generate a deterministic `idempotencyKey` formatted as `{sensorId}_{timestamp}_{eventType}`. In `ingestEvent.ts`, before creating an event document, we query Firestore for this key. If found, the function immediately returns HTTP 200 with status `duplicate`, preventing double-counting of vehicle entry or exit events caused by network re-transmissions."
@@ -399,7 +399,7 @@ The simulator listens live to `simulation_control` in RTDB. When an evaluator sl
 > **Answer:** "Our automated violation engine (`functions/src/violationDetector.ts`) runs every 3 minutes. It checks occupied bays against active reservations. If a vehicle occupies a bay for $\ge 2$ minutes without an active reservation or hold, an `unauthorized_parking` violation is recorded. If an ANPR camera is present, the OCR plate is logged; otherwise, a traffic warden is dispatched to the coordinates. When validated, a cryptographically signed e-Challan is issued under Section 177 of the Motor Vehicles Act."
 
 ### Q10: "Can an attacker tamper with an issued e-Challan?"
-> **Answer:** "No. In `issueChallan`, we generate a SHA-256 digital signature of `${challanId}:${vehicleNumber}:${fineAmount}:${timestamp}:${officerId}`. This signature is stored on the immutable Firestore `/violations` record. Any post-hoc alteration of the fine amount or vehicle number would invalidate the hash verification against the municipal key."
+> **Answer:** "Partly, and it is worth being exact. `issueChallan` stores a SHA-256 hash of `${challanId}:${vehicleNumber}:${fineAmount}:${timestamp}:${officerId}` on the violation record. Anyone can recompute that hash over the current fields and see whether it still matches, so a quiet edit is detectable. But there is no secret key and no signer identity, so it is a checksum, not a signature: someone who can write the record could also recompute the hash. Firestore rules stop a citizen from writing `/violations`; they do not make the record immutable to an admin."
 
 ### Q11: "How do your Firestore Security Rules protect citizen privacy?"
 > **Answer:** "In `firestore.rules`, we enforce that citizens can only read and write reservations and payments where `resource.data.userId == request.auth.uid`. A citizen attempting to read another driver's payment record or reservation history will receive a Firebase permission denied error. Furthermore, financial payment documents have `allow delete: if false;`, making transaction records immutable."
@@ -407,11 +407,11 @@ The simulator listens live to `simulation_control` in RTDB. When an evaluator sl
 ### Q12: "How does the AI Copilot avoid hallucinating false parking data?"
 > **Answer:** "The Copilot (`apps/admin/src/app/api/copilot/route.ts`) utilizes Gemini 1.5 Flash with strict function/tool calling schemas (`getZoneStats`, `getForecast`, `simulateWhatIf`). Gemini is instructed as a pure analytical copilot and cannot answer factual questions about parking availability without invoking these tools. The tools query the live local database endpoints directly and pass the verified JSON back to Gemini with data citations."
 
-### Q13: "Why use MapLibre GL instead of Google Maps in the Citizen PWA?"
-> **Answer:** "Google Maps JavaScript API charges significant per-load fees ($7 per 1,000 loads), which creates an unsustainable fiscal burden for municipal corporations serving millions of citizens. MapLibre GL is an open-source, hardware-accelerated vector map engine that renders OpenStreetMap tiles with zero licensing fees, custom vector styling, and smooth 60fps pan/zoom on low-cost mobile hardware."
+### Q13: "Why is the map a drawing instead of a real basemap?"
+> **Answer:** "Because a basemap was not worth the dependency yet. The zone map is a schematic SVG with a fixed lat/lng to viewport projection, in `apps/citizen/src/components/LiveMap.tsx` and the admin overview. There is no MapLibre, no tile server and no turn-by-turn navigation. If you are asked why not Google Maps: per-load pricing is the usual objection, and the honest answer is that a schematic map carries the information this demo needs."
 
 ### Q14: "How does the system calculate CO2 emissions and cruising time saved?"
-> **Answer:** "We use empirical benchmarks from the MoHUA National Urban Transport Policy and TERI (The Energy and Resources Institute). Unguided cruising in Indian commercial centers takes an average of 12.4 minutes. With ParkSense direct bay navigation, cruising time is reduced to 2.1 minutes (10.3 minutes saved per session). Multiplying saved idling time by standard internal combustion idling consumption (0.6 L/hr) and petrol emissions (2.31 kg CO2/L) yields our ESG impact metrics displayed in the Impact Tab."
+> **Answer:** "It is arithmetic on assumptions, and the Impact tab prints them. Sessions per month (3,150), search time without guidance (12.4 min), search time with bay guidance (2.1 min), idling burn (0.9 L/hr) and the petrol CO2 factor (2.31 kg/L) are all inputs. Nothing here is measured from a deployment, and none of those figures come from a ministry or a research institute: they are values the model adopts so the arithmetic can be followed. Change an input and the output changes."
 
 ### Q15: "What is the role of Electron in a web-based ecosystem?"
 > **Answer:** "While citizens access ParkSense via a mobile PWA, municipal traffic control rooms operate 24/7 on multi-monitor Integrated Command & Control Centre (ICCC) consoles. The Electron desktop app provides native OS capabilities: framed and frameless desktop layouts, system tray indicators displaying city occupancy, `Cmd+Shift+M` multi-window companion emulation, and direct native file dialogs for exporting audited CSV/PDF settlement ledgers."
@@ -458,12 +458,12 @@ const demandMultiplier = 1.0 + 0.6 * g(currDelta) + 0.4 * g(foreDelta);
 const smoothedRate = alpha * rawCalculatedRate + (1 - alpha) * previousEffectiveRate;
 ```
 
-### Snippet 3: Digital e-Challan SHA-256 Signature
+### Snippet 3: e-Challan record hash (not a signature)
 ```typescript
-const challanId = `DL-MOHUA-2026-CH-${Math.floor(100000 + Math.random() * 900000)}`;
-const sigPayload = `${challanId}:${vehicleNumber}:${fineAmount}:${now}:${officerId}`;
-const digitalSignature = crypto.createHash('sha256').update(sigPayload).digest('hex');
+const challanId = `PS-DEMO-CH-${Math.floor(100000 + Math.random() * 900000)}`;
+const hashInput = `${challanId}:${vehicleNumber}:${fineAmount}:${now}:${officerId}`;
+const recordHash = crypto.createHash('sha256').update(hashInput).digest('hex');
 ```
 
 ---
-*Created for the ParkSense MoHUA Smart Cities Submission & University Technical Evaluation.*
+*Written for a university technical evaluation. Nothing in this project was submitted to a ministry.*

@@ -13,6 +13,7 @@ import { SimulationTab } from '../components/tabs/SimulationTab';
 import { CopilotTab } from '../components/tabs/CopilotTab';
 import { rtdb } from '../lib/firebase';
 import { ref, onValue } from 'firebase/database';
+import { DEMO_MODE, DEMO_TICK_MS, getDemoControl, stepDemoViolations, stepDemoZones } from '../lib/demoSim';
 
 // Initial baseline zones map for Delhi NCR
 const INITIAL_ZONES: Record<string, ZoneStatus> = {
@@ -141,6 +142,7 @@ export default function AdminDashboardPage() {
   const [zones, setZones] = useState<Record<string, ZoneStatus>>(INITIAL_ZONES);
   const [activeViolationsCount, setActiveViolationsCount] = useState<number>(4);
   const [isLiveTelemetry, setIsLiveTelemetry] = useState<boolean>(false);
+  const [isDemo, setIsDemo] = useState<boolean>(false);
   const [selectedZoneTarget, setSelectedZoneTarget] = useState<string>('delhi-cp-inner');
 
   // Parse URL search params for direct tab/role deep-linking
@@ -194,8 +196,32 @@ export default function AdminDashboardPage() {
     }
   }, [activeViolationsCount]);
 
+  // Hosted demo: run the simulator in the browser instead of waiting on a backend
+  useEffect(() => {
+    if (!DEMO_MODE) return;
+    setIsDemo(true);
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+
+    const tick = () => {
+      if (stopped) return;
+      setZones((prev) => stepDemoZones(prev));
+      setActiveViolationsCount((prev) => stepDemoViolations(prev));
+      timer = setTimeout(tick, DEMO_TICK_MS[getDemoControl().speed] ?? 350);
+    };
+
+    tick();
+    return () => {
+      stopped = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
   // Listen to RTDB live_zones for real-time telemetry updates
   useEffect(() => {
+    if (DEMO_MODE) return;
+
     const liveZonesRef = ref(rtdb, 'live_zones');
     const unsubscribe = onValue(
       liveZonesRef,
@@ -277,8 +303,18 @@ export default function AdminDashboardPage() {
         currentRole={currentRole}
         onRoleChange={setCurrentRole}
         isLive={isLiveTelemetry}
+        isDemo={isDemo}
         activeViolationsCount={activeViolationsCount}
       />
+
+      {/* Demo disclosure: the hosted copy has no backend */}
+      {isDemo && (
+        <div className="border-b border-amber-500/20 bg-amber-500/5 px-4 py-1.5 text-center text-[11px] text-amber-300/90">
+          Simulation mode: these bays, prices and violations are generated in your
+          browser, not live city data. The real app reads sensor telemetry from the
+          Firebase backend.
+        </div>
+      )}
 
       {/* 2. Primary Tabs Navigation Bar with Role Access Control */}
       <TabsNav
@@ -329,12 +365,14 @@ export default function AdminDashboardPage() {
           <div className="flex items-center space-x-2">
             <span className="font-semibold text-slate-400">ParkSense India</span>
             <span>•</span>
-            <span>Ministry of Housing and Urban Affairs (MoHUA) Smart Automation</span>
+            <span>{isDemo ? 'Simulated demo — numbers are generated in your browser' : 'Municipal street-parking operations'}</span>
           </div>
           <div className="flex items-center space-x-4 text-[11px]">
             <span>Keyboard: Press [1–8] to switch tabs</span>
             <span>•</span>
-            <span className="text-emerald-400 font-mono">Sensors: 358 Bays Synced</span>
+            <span className={isDemo ? 'text-amber-400 font-mono' : 'text-emerald-400 font-mono'}>
+              {isDemo ? 'Sensors: 358 Bays Simulated' : 'Sensors: 358 Bays Synced'}
+            </span>
           </div>
         </div>
       </footer>

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "ParkSense Smart City Integrated Command & Control Centre (ICCC) Desktop App",
   "main": "dist/main.js",
-  "author": "ParkSense Team (MoHUA)",
+  "author": "Abhishek Rana",
   "license": "MIT",
   "scripts": {
     "build": "tsc",

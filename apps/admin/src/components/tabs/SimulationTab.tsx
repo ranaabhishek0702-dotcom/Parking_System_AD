@@ -16,6 +16,15 @@ import {
 } from 'lucide-react';
 import { rtdb } from '../../lib/firebase';
 import { ref, onValue, set, update } from 'firebase/database';
+import {
+  DEMO_MODE,
+  DEMO_TICK_MS,
+  getDemoControl,
+  setDemoControl,
+  subscribeDemoControl,
+  type DemoScenario,
+  type DemoSpeed
+} from '../../lib/demoSim';
 
 interface SimulationTabProps {
   // Optional callbacks
@@ -32,9 +41,22 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
     updatedAt: Date.now()
   });
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const isDemo = DEMO_MODE;
 
-  // Listen to RTDB simulation_state
+  // Listen to RTDB simulation_state, or to the in-browser simulation on the demo build
   useEffect(() => {
+    if (DEMO_MODE) {
+      const current = getDemoControl();
+      setCurrentSpeed(current.speed);
+      setCurrentScenario(current.scenario);
+      setCurrentSeed(current.seed);
+      return subscribeDemoControl((c) => {
+        setCurrentSpeed(c.speed);
+        setCurrentScenario(c.scenario);
+        setCurrentSeed(c.seed);
+      });
+    }
+
     const stateRef = ref(rtdb, 'simulation_state');
     const unsubscribe = onValue(stateRef, (snapshot) => {
       const val = snapshot.val();
@@ -51,6 +73,12 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
 
   const handleUpdateSpeed = async (speed: '1x' | '10x' | '60x') => {
     setCurrentSpeed(speed);
+    if (DEMO_MODE) {
+      setDemoControl({ speed: speed as DemoSpeed });
+      setStatusMessage(`Speed set to ${speed}. The simulation in this tab is now ticking every ${DEMO_TICK_MS[speed as DemoSpeed]}ms.`);
+      setTimeout(() => setStatusMessage(null), 4000);
+      return;
+    }
     try {
       await update(ref(rtdb, 'simulation_control'), {
         speed,
@@ -65,6 +93,12 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
 
   const handleUpdateScenario = async (scenario: string) => {
     setCurrentScenario(scenario);
+    if (DEMO_MODE) {
+      setDemoControl({ scenario: scenario as DemoScenario });
+      setStatusMessage(`Scenario shifted to "${scenario}". Demand is re-weighted on the next tick.`);
+      setTimeout(() => setStatusMessage(null), 4000);
+      return;
+    }
     try {
       await update(ref(rtdb, 'simulation_control'), {
         scenario,
@@ -78,6 +112,12 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
   };
 
   const handleApplySeed = async () => {
+    if (DEMO_MODE) {
+      setDemoControl({ seed: currentSeed });
+      setStatusMessage('Seed noted. The browser simulation is not seeded, so this only affects the local simulator.');
+      setTimeout(() => setStatusMessage(null), 4000);
+      return;
+    }
     try {
       await update(ref(rtdb, 'simulation_control'), {
         seed: currentSeed,
@@ -145,7 +185,9 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             Real-Time Urban Sensor Telemetry Controller
           </h2>
           <p className="text-xs text-slate-400">
-            Control telemetry tick velocity, inject synthetic urban surge scenarios, and govern PRNG reproducibility
+            {isDemo
+              ? 'Drive the simulation running in this tab: tick velocity and urban surge scenarios both take effect on the next tick'
+              : 'Control telemetry tick velocity, inject synthetic urban surge scenarios, and govern PRNG reproducibility'}
           </p>
         </div>
 
@@ -153,7 +195,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
         <div className="flex items-center space-x-2">
           <div className="flex items-center space-x-2 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-3.5 py-1.5 text-xs text-emerald-300">
             <Radio className="h-3.5 w-3.5 animate-pulse text-emerald-400" />
-            <span>Simulator Connected via RTDB</span>
+            <span>{isDemo ? 'Simulator running in your browser' : 'Simulator Connected via RTDB'}</span>
           </div>
         </div>
       </div>
@@ -172,7 +214,9 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
           <span>Telemetry Velocity (Speed Multiplier)</span>
         </h3>
         <p className="text-xs text-slate-400 mb-4">
-          Adjust the event dispatch rate across 358 smart bays and 9 municipal zones in real time
+          {isDemo
+            ? 'Adjust how fast the 358 simulated bays across 9 zones change'
+            : 'Adjust the event dispatch rate across 358 smart bays and 9 municipal zones in real time'}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -187,7 +231,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
           >
             <div className="flex items-center justify-between mb-1">
               <span className="text-lg font-black text-white">1x Speed</span>
-              <span className="text-[10px] font-bold text-slate-400 font-mono">2.5s / event</span>
+              <span className="text-[10px] font-bold text-slate-400 font-mono">{isDemo ? `${DEMO_TICK_MS['1x']}ms / tick` : '2.5s / event'}</span>
             </div>
             <div className="text-xs text-slate-300 font-medium">Real-Time Reality</div>
             <p className="text-[11px] text-slate-400 mt-1">
@@ -206,7 +250,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
           >
             <div className="flex items-center justify-between mb-1">
               <span className="text-lg font-black text-blue-400">10x Speed</span>
-              <span className="text-[10px] font-bold text-blue-300 font-mono">350ms / event</span>
+              <span className="text-[10px] font-bold text-blue-300 font-mono">{isDemo ? `${DEMO_TICK_MS['10x']}ms / tick` : '350ms / event'}</span>
             </div>
             <div className="text-xs text-white font-medium">Urban Rush (Recommended)</div>
             <p className="text-[11px] text-slate-400 mt-1">
@@ -225,7 +269,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
           >
             <div className="flex items-center justify-between mb-1">
               <span className="text-lg font-black text-purple-400">60x Speed</span>
-              <span className="text-[10px] font-bold text-purple-300 font-mono">60ms / event</span>
+              <span className="text-[10px] font-bold text-purple-300 font-mono">{isDemo ? `${DEMO_TICK_MS['60x']}ms / tick` : '60ms / event'}</span>
             </div>
             <div className="text-xs text-white font-medium">High-Velocity Stress Test</div>
             <p className="text-[11px] text-slate-400 mt-1">
@@ -281,6 +325,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
       </div>
 
       {/* 4. Seed Control & PRNG Reproducibility */}
+      {!isDemo && (
       <div className="glass-panel rounded-2xl p-5 border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -309,6 +354,15 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
           </div>
         </div>
       </div>
+      )}
+
+      {isDemo && (
+        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-[11px] text-slate-400">
+          Reproducible PRNG seeding belongs to the local simulator
+          (<code className="text-slate-300">npm run simulate</code>). The simulation in this
+          deployed demo is not seeded, so every reload starts a fresh run.
+        </div>
+      )}
     </div>
   );
 };

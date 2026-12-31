@@ -76,7 +76,7 @@ body {
   }
 }
 
-/* Print styles for MoHUA Parking Tax Invoice */
+/* Print styles for the parking receipt */
 @media print {
   body {
     background: white !important;

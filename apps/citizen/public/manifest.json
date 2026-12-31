@@ -1,7 +1,7 @@
 {
   "name": "ParkSense | स्मार्ट पार्किंग",
   "short_name": "ParkSense",
-  "description": "Real-Time Smart Street-Parking Platform for Indian Cities (MoHUA)",
+  "description": "Real-time street-parking platform for Indian cities — simulated demo",
   "start_url": "/",
   "id": "/",
   "display": "standalone",

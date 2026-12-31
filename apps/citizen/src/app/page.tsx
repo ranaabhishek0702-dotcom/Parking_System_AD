@@ -18,7 +18,8 @@ import { ReportViolationModal } from '../components/ReportViolationModal';
 import { NotificationDrawer } from '../components/NotificationDrawer';
 import { WalletModal } from '../components/WalletModal';
 import { HistoryModal } from '../components/HistoryModal';
-import { ShieldAlert, AlertTriangle, Layers, Navigation, Sparkles, MapPin } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, Layers, Navigation, Sparkles, MapPin, FlaskConical } from 'lucide-react';
+import { DEMO_MODE } from '../lib/demoSim';
 
 export default function CitizenAppPage() {
   const { lang, t, formatCurrency } = useI18n();
@@ -45,6 +46,10 @@ export default function CitizenAppPage() {
   const [walletModalOpen, setWalletModalOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
+
+  // The hosted copy runs the simulation in the browser; say so once, plainly.
+  const [isDemo, setIsDemo] = useState(false);
+  React.useEffect(() => setIsDemo(DEMO_MODE), []);
 
   // Compute effective price by vehicle
   const getVehicleRate = (baseRate: number) => {
@@ -106,6 +111,17 @@ export default function CitizenAppPage() {
         onOpenHistory={() => setHistoryModalOpen(true)}
       />
 
+      {isDemo && (
+        <div className="bg-amber-500/10 border-b border-amber-500/20 px-3 py-1.5 text-[10px] leading-snug text-amber-300/90 flex items-start gap-1.5">
+          <FlaskConical className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+          <span>
+            {lang === 'hi'
+              ? 'सिमुलेशन डेमो: ये ज़ोन, बे और किराए आपके ब्राउज़र में बन रहे हैं, लाइव सिटी डेटा नहीं।'
+              : 'Simulated demo: these zones, bays and fares are generated in your browser, not live city data.'}
+          </span>
+        </div>
+      )}
+
       {/* Vehicle Type Selector Bar (2W is default) */}
       <VehicleFilterBar />
 
@@ -129,7 +145,7 @@ export default function CitizenAppPage() {
         <div className="absolute top-2 left-2 z-10 pointer-events-none">
           <span className="px-2 py-0.5 rounded-full bg-[#0B111E]/80 backdrop-blur-md border border-surface-border text-[10px] font-bold text-emerald-400 flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-            RTDB Live
+            {isDemo ? 'Simulated' : 'RTDB Live'}
           </span>
         </div>
       </div>

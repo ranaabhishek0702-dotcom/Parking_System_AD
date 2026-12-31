@@ -100,14 +100,14 @@ X-ParkSense-Signature: sha256=3c9b7e...
 | `idempotencyKey`| `string` | Yes | Unique composite key ensuring exactly-once processing |
 | `vehicleMetadata`| `object`| No | Vehicle type (`car`, `two_wheeler`, `ev`) and detected license plate |
 | `telemetry` | `object`| No | Battery level, RSSI, operating temperature |
-| `signature` | `string` | Optional | HMAC-SHA256 signature for authentication |
+| `signature` | `string` | Optional | Accepted by the schema and **ignored** by `ingestEvent`. No HMAC or API-key check is implemented. |
 
 ---
 
 ## 4. Hardware Security & Cryptographic Verification
 
 In production municipal deployments:
-1. **Shared Secret / HMAC-SHA256**:
+1. **Shared secret / HMAC-SHA256 — not implemented.** This is the shape an authentication check would take; `functions/src/ingestEvent.ts` does not verify a signature today. Treat any gateway as unauthenticated:
    Each gateway is provisioned with a secure symmetric key (`GATEWAY_SECRET_KEY`). Payloads are signed:
    $$\text{signature} = \text{HMAC-SHA256}(\text{rawBody}, \text{secret})$$
 2. **Replay Protection**:

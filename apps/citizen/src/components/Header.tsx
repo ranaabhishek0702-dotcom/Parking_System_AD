@@ -34,7 +34,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 bg-[#0B111E]/95 backdrop-blur-md border-b border-surface-border px-3 py-2.5 transition-all">
       <div className="max-w-md mx-auto flex items-center justify-between gap-2">
-        {/* Brand & MoHUA Emblem */}
+        {/* Brand */}
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-saffron via-amber-500 to-emerald-400 p-0.5 shadow-glow-saffron flex items-center justify-center">
             <div className="w-full h-full bg-[#0B111E] rounded-[10px] flex items-center justify-center font-black text-brand-saffron text-base tracking-tighter">
@@ -47,7 +47,7 @@ export function Header({
                 {t.appName}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-brand-saffron/20 text-brand-saffron border border-brand-saffron/30">
-                MoHUA
+                DEMO
               </span>
             </div>
             <div className="text-[10px] text-slate-400 font-medium truncate max-w-[150px]">

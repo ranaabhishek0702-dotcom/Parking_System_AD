@@ -48,7 +48,7 @@ function openUrl(url) {
 async function main() {
   console.log('╔═════════════════════════════════════════════════════════════════════════════╗');
   console.log('║        🚀 PARKSENSE DEMO ORCHESTRATOR — SMART STREET PARKING PLATFORM      ║');
-  console.log('║       Ministry of Housing and Urban Affairs (MoHUA) Smart Cities Mission     ║');
+  console.log('║            Street Parking Automation — Local Demo (no city affiliation)     ║');
   console.log('╚═════════════════════════════════════════════════════════════════════════════╝\n');
 
   const children = [];

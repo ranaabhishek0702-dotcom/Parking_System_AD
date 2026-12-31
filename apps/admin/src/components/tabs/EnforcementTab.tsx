@@ -102,7 +102,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
       detectedAt: '38 mins ago',
       status: 'challan_issued',
       fineAmount: 500,
-      challanId: 'DL-MOHUA-2026-CH-992104',
+      challanId: 'PS-DEMO-CH-992104',
       notes: 'Citizen geotagged photo: vehicle blocking pedestrian ramp and wheelchair tactile path.'
     }
   ]);
@@ -147,7 +147,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
         })
       });
 
-      const challanId = `DL-MOHUA-2026-CH-${Math.floor(100000 + Math.random() * 900000)}`;
+      const challanId = `PS-DEMO-CH-${Math.floor(100000 + Math.random() * 900000)}`;
       const legalNotice = {
         challanId,
         vehicleNumber: v.vehicleNumber,
@@ -158,8 +158,8 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
             : v.type === 'no_parking_zone'
             ? 'Delhi Municipal Corporation Act — Sec 322 (No-Parking Geo-Enclosure)'
             : 'Motor Vehicles Act 1988 — Sec 177 / 179 (Unauthorized Street Parking)',
-        jurisdiction: 'Delhi Metropolitan Traffic Court & Municipal Enforcement Command',
-        digitalSignature: `SHA256-${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`,
+        jurisdiction: 'Demo record — no authority has jurisdiction over this entry',
+        recordHash: `DEMO-REF-${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`,
         issuedAt: new Date().toLocaleTimeString()
       };
 
@@ -501,7 +501,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center space-x-2">
                 <ShieldAlert className="h-5 w-5 text-rose-500" />
-                <span className="text-base font-bold text-white">Official e-Challan Issued</span>
+                <span className="text-base font-bold text-white">Demo e-Challan Record</span>
               </div>
               <button
                 onClick={() => setActiveModalChallan(null)}
@@ -525,7 +525,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                 <strong className="text-rose-400 font-bold">₹{activeModalChallan.fineAmount}</strong>
               </div>
               <div>
-                <span className="text-slate-500">Legal Authority:</span>{' '}
+                <span className="text-slate-500">Section cited:</span>{' '}
                 <span className="text-slate-300 font-sans">{activeModalChallan.legalSection}</span>
               </div>
               <div>
@@ -533,14 +533,14 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                 <span className="text-slate-300 font-sans">{activeModalChallan.jurisdiction}</span>
               </div>
               <div>
-                <span className="text-slate-500">SHA-256 Digital Seal:</span>
-                <p className="text-[10px] text-emerald-400 break-all">{activeModalChallan.digitalSignature}</p>
+                <span className="text-slate-500">Demo reference:</span>
+                <p className="text-[10px] text-emerald-400 break-all">{activeModalChallan.recordHash}</p>
               </div>
             </div>
 
             <div className="text-[11px] text-slate-400 leading-relaxed">
-              Dispatched directly to the registered owner's mobile via Parivahan SMS gateway and
-              entered into the National Vahan Enforcement Register.
+              This is a demo record inside this dashboard. Nothing was sent to the vehicle owner,
+              and nothing was filed with Vahan, Parivahan or any court.
             </div>
 
             <button

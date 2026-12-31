@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { getDatabase, connectDatabaseEmulator } from 'firebase/database';
 import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth';
+import { DEMO_MODE } from './demoMode';
 
 const firebaseConfig = {
   apiKey: 'demo-api-key',
@@ -36,10 +37,13 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  // Ensure citizen has an anonymous token for RTDB and Firestore rules compliance
-  signInAnonymously(auth).catch((err) => {
-    console.warn('Anonymous auth initialization warning:', err.message);
-  });
+  // Ensure citizen has an anonymous token for RTDB and Firestore rules compliance.
+  // The demo build has no backend, so there is nobody to sign in to.
+  if (!DEMO_MODE) {
+    signInAnonymously(auth).catch((err) => {
+      console.warn('Anonymous auth initialization warning:', err.message);
+    });
+  }
 }
 
 export const FUNCTIONS_BASE_URL =

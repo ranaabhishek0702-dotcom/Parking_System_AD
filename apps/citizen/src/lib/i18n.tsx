@@ -64,7 +64,7 @@ export interface Translations {
 const translations: Record<Language, Translations> = {
   en: {
     appName: 'ParkSense',
-    smartCityBadge: 'MoHUA Smart Cities | Delhi NCR',
+    smartCityBadge: 'Street parking • Delhi NCR demo',
     explore: 'Find Parking',
     reservations: 'My Spot',
     wallet: 'Wallet',

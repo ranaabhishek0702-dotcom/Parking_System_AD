@@ -4,7 +4,7 @@ A street-parking system for Indian cities, built as a working local demo. Simula
 
 It runs against the Firebase emulator suite on your machine, with a simulator standing in for sensor hardware.
 
-There is a hosted copy of the two web apps at [parkingsystemad.vercel.app](https://parkingsystemad.vercel.app) (dashboard) and [/citizen](https://parkingsystemad.vercel.app/citizen) (citizen app). It has no backend: the apps connect to the emulator on `127.0.0.1`, so the hosted dashboard shows the initial zone values baked into the page and the hosted citizen app lists no zones. Run it locally to see it working.
+There is a hosted copy of the two web apps at [parkingsystemad.vercel.app](https://parkingsystemad.vercel.app) (dashboard) and [/citizen](https://parkingsystemad.vercel.app/citizen) (citizen app). It has no backend, so both apps run the simulation in the browser instead of reading the emulator: occupancy follows a diurnal demand curve, the tariff comes from the same `calculateDynamicPrice` engine the pricing function uses, and the citizen app lists the nine zones, lets you hold a bay and check in. Both pages say on screen that the numbers are simulated. See [Demo mode](#demo-mode) for how the switch works.
 
 ## What it does
 
@@ -63,11 +63,24 @@ Being clear about this matters more than the feature list.
 | `ingestEvent` authentication | **Not implemented.** The payload is validated with Zod and de-duplicated by `idempotencyKey`, but there is no HMAC or API-key check. The schema accepts an optional `signature` field that the function ignores. |
 | Payments | Simulated. The "Razorpay UPI (test mode)" provider mints a local payment id and calls `confirmBooking`; there is no Razorpay SDK, no keys and no money. The QR in the payment sheet is a placeholder box, not a UPI deep link. Wallet balance is client-side state. |
 | e-Challan | A Firestore record plus a SHA-256 hash of its own fields. That hash is not a legal digital signature and nothing is filed with Parivahan or Vahan. |
-| AI copilot | Works without a key: keyword routing picks five local data tools (zone stats, forecast, revenue, violations, what-if) and a deterministic template writes the answer. With `GEMINI_API_KEY` set, Gemini 1.5 Flash rewrites the same tool output. The revenue tool mixes measured occupancy with fixed illustrative constants (a ₹4,520 base and a fixed payment-channel split). |
+| AI copilot | Local only: it queries the emulator, so the hosted copy shows a note instead of a chat box. Works without a key: keyword routing picks five local data tools (zone stats, forecast, revenue, violations, what-if) and a deterministic template writes the answer. With `GEMINI_API_KEY` set, Gemini 1.5 Flash rewrites the same tool output. The revenue tool mixes measured occupancy with fixed illustrative constants (a ₹4,520 base and a fixed payment-channel split). |
 | Map | A schematic SVG with a fixed lat/lng → viewport projection, not a real basemap. No MapLibre or tile server. |
 | Auth | Roles (`super_admin`, `zone_manager`, `enforcement_officer`, `finance_auditor`, `citizen`) are Firebase custom claims, enforced in `firestore.rules` and `database.rules.json`. The citizen app falls back to a `citizen-demo` user id when nobody is signed in. |
-| Hosted copy | The Vercel deployment serves the two apps but no backend, so it renders placeholder state. Nothing is deployed for the Cloud Functions, so reservations, payments and the copilot only work locally. |
+| Hosted copy | The Vercel deployment serves the two apps and no backend. Both fall back to a browser-side simulation (see below); reservations, payments and the copilot only work locally. |
 | CI | None. The tests below are run by hand. |
+
+## Demo mode
+
+`apps/*/src/lib/demoMode.ts` decides: on `localhost` or `127.0.0.1` the apps subscribe to the emulator; anywhere else they simulate in the browser. `NEXT_PUBLIC_DEMO_MODE=1` or `=0` forces either path.
+
+What the simulation does (`apps/*/src/lib/demoSim.ts`):
+
+- **Occupancy** per zone follows a diurnal demand curve with a random walk, so bays fill and empty on screen.
+- **Tariffs** come from `calculateDynamicPrice` in `packages/shared`, the same engine `pricingTick` calls, fed the simulated occupancy and a forecast. The guardrails apply as they do in the real path.
+- **Citizen holds, check-ins, extensions and the wallet** are handled in the tab: a hold pins its bay for the 10-minute window, check-in marks it occupied, and payment mints a local receipt with no gateway involved.
+- **Simulation tab** drives the browser simulation directly: speed changes the tick rate, scenarios re-weight demand.
+
+It is labelled as a simulation in both apps, and it is not seeded: every reload is a fresh run.
 
 ## Run it
 

@@ -4,6 +4,16 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { rtdb, FUNCTIONS_BASE_URL, auth } from '../lib/firebase';
 import { ref, onValue, off } from 'firebase/database';
 import { RazorpayUPIProvider, CitizenWalletProvider, PaymentResponse } from '../lib/payment';
+import {
+  DEMO_MODE,
+  DEMO_ZONE_CONFIG,
+  baysForZone,
+  initialDemoZones,
+  pinBay,
+  quoteAmount,
+  stepDemoZones,
+  type DemoZoneState
+} from '../lib/demoSim';
 
 export type VehicleFilter = 'two_wheeler' | 'car' | 'ev' | 'handicapped';
 
@@ -216,8 +226,55 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Demo build: the zone list comes from the in-browser simulation
+  const [demoTick, setDemoTick] = useState(0);
+
+  useEffect(() => {
+    if (!DEMO_MODE) return;
+
+    const apply = (states: Record<string, DemoZoneState>) => {
+      const list: ZoneData[] = DEMO_ZONE_CONFIG.map((config) => {
+        const state = states[config.id];
+        return {
+          id: config.id,
+          name: config.name,
+          hindiName: config.hindiName,
+          type: config.type,
+          totalBays: state.totalBays,
+          availableBays: state.availableBays,
+          occupiedBays: state.occupiedBays,
+          reservedBays: state.reservedBays,
+          occupancyRate: state.occupancyRate,
+          currentRatePerHour: state.currentRatePerHour,
+          location: { lat: config.lat, lng: config.lng },
+          amenities: {
+            hasEV: true,
+            hasDisabled: true,
+            covered: config.type === 'hospital' || config.type === 'transit'
+          }
+        };
+      });
+
+      setZones(list);
+      setSelectedZone((previous) => (previous ? list.find((z) => z.id === previous.id) ?? list[0] : list[0]));
+      setDemoTick((tick) => tick + 1);
+    };
+
+    let states = initialDemoZones();
+    apply(states);
+
+    const interval = setInterval(() => {
+      states = stepDemoZones(states);
+      apply(states);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   // Listen to RTDB live_zones
   useEffect(() => {
+    if (DEMO_MODE) return;
+
     const liveZonesRef = ref(rtdb, 'live_zones');
     const unsubscribe = onValue(liveZonesRef, (snapshot) => {
       if (snapshot.exists()) {
@@ -261,9 +318,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => off(liveZonesRef);
   }, [selectedZone]);
 
+  // Demo build: bays for the selected zone, refreshed as occupancy moves
+  useEffect(() => {
+    if (!DEMO_MODE || !selectedZone) return;
+
+    const state: DemoZoneState = {
+      id: selectedZone.id,
+      totalBays: selectedZone.totalBays,
+      occupiedBays: selectedZone.occupiedBays,
+      reservedBays: selectedZone.reservedBays,
+      availableBays: selectedZone.availableBays,
+      occupancyRate: selectedZone.occupancyRate,
+      currentRatePerHour: selectedZone.currentRatePerHour
+    };
+
+    setBays(baysForZone(state));
+  }, [selectedZone, demoTick]);
+
   // Listen to RTDB live_bays for selectedZone
   useEffect(() => {
-    if (!selectedZone) return;
+    if (!selectedZone || DEMO_MODE) return;
     const baysRef = ref(rtdb, `live_bays/${selectedZone.id}`);
     const unsubscribe = onValue(baysRef, (snapshot) => {
       if (snapshot.exists()) {
@@ -326,22 +400,44 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     vehicleNumber: string,
     durationMinutes: number
   ) => {
-    const res = await fetch(`${FUNCTIONS_BASE_URL}/createHold`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        zoneId,
-        bayId,
-        vehicleNumber,
-        vehicleType: selectedVehicle,
-        durationMinutes,
-        userId: auth.currentUser?.uid || 'citizen-demo'
-      })
-    });
+    let data: {
+      reservationId: string;
+      holdExpiresAt: number;
+      lockedHourlyRate: number;
+      estimatedAmount: number;
+      qrToken?: string;
+    };
 
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.message || 'Failed to lock spot');
+    if (DEMO_MODE) {
+      // Simulation: the hold lives in this tab, with the same 10-minute window
+      const zone = zones.find((z) => z.id === zoneId);
+      const lockedHourlyRate = zone ? zone.currentRatePerHour : 20;
+      pinBay(bayId, 'reserved');
+      data = {
+        reservationId: `demo-hold-${Date.now()}`,
+        holdExpiresAt: Date.now() + 10 * 60 * 1000,
+        lockedHourlyRate,
+        estimatedAmount: quoteAmount(lockedHourlyRate, durationMinutes),
+        qrToken: `demo-qr-${bayId}`
+      };
+    } else {
+      const res = await fetch(`${FUNCTIONS_BASE_URL}/createHold`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          zoneId,
+          bayId,
+          vehicleNumber,
+          vehicleType: selectedVehicle,
+          durationMinutes,
+          userId: auth.currentUser?.uid || 'citizen-demo'
+        })
+      });
+
+      data = await res.json();
+      if (!res.ok) {
+        throw new Error((data as any).message || 'Failed to lock spot');
+      }
     }
 
     const zone = zones.find((z) => z.id === zoneId);
@@ -392,17 +488,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   ): Promise<PaymentResponse> => {
     if (!activeReservation) throw new Error('No active reservation to pay for');
 
-    const provider = new RazorpayUPIProvider();
-    const result = await provider.processPayment(
-      {
-        reservationId: activeReservation.reservationId,
+    let result: PaymentResponse;
+
+    if (DEMO_MODE) {
+      // Simulation: mint a local receipt, no gateway, no money
+      result = {
+        success: true,
+        paymentId: `pay_demo_${Date.now()}`,
+        gateway: 'razorpay',
+        method: subMethod,
         amount: activeReservation.estimatedAmount,
-        userId: auth.currentUser?.uid || 'citizen-demo',
-        vehicleNumber: activeReservation.vehicleNumber,
-        zoneName: activeReservation.zoneName
-      },
-      subMethod
-    );
+        timestamp: Date.now(),
+        transactionRef: `UPI/DEMO/${Math.floor(100000000000 + Math.random() * 899999999999)}`,
+        message: 'Simulated UPI payment — no money moved'
+      };
+    } else {
+      const provider = new RazorpayUPIProvider();
+      result = await provider.processPayment(
+        {
+          reservationId: activeReservation.reservationId,
+          amount: activeReservation.estimatedAmount,
+          userId: auth.currentUser?.uid || 'citizen-demo',
+          vehicleNumber: activeReservation.vehicleNumber,
+          zoneName: activeReservation.zoneName
+        },
+        subMethod
+      );
+    }
 
     const confirmedState: ReservationState = {
       ...activeReservation,
@@ -425,19 +537,42 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const confirmWithWallet = async (): Promise<PaymentResponse> => {
     if (!activeReservation) throw new Error('No active reservation');
 
-    const provider = new CitizenWalletProvider(walletBalance, (amount) => {
-      const newBal = walletBalance - amount;
+    let result: PaymentResponse;
+
+    if (DEMO_MODE) {
+      if (walletBalance < activeReservation.estimatedAmount) {
+        throw new Error(
+          `Insufficient wallet balance (₹${walletBalance}). Please top up.`
+        );
+      }
+      const newBal = walletBalance - activeReservation.estimatedAmount;
       setWalletBalance(newBal);
       localStorage.setItem('parksense_wallet', String(newBal));
-    });
+      result = {
+        success: true,
+        paymentId: `pay_wal_demo_${Date.now()}`,
+        gateway: 'wallet',
+        method: 'wallet',
+        amount: activeReservation.estimatedAmount,
+        timestamp: Date.now(),
+        transactionRef: `WAL/DEMO/${Math.floor(1000000000 + Math.random() * 8999999999)}`,
+        message: 'Paid from the simulated wallet balance'
+      };
+    } else {
+      const provider = new CitizenWalletProvider(walletBalance, (amount) => {
+        const newBal = walletBalance - amount;
+        setWalletBalance(newBal);
+        localStorage.setItem('parksense_wallet', String(newBal));
+      });
 
-    const result = await provider.processPayment({
-      reservationId: activeReservation.reservationId,
-      amount: activeReservation.estimatedAmount,
-      userId: auth.currentUser?.uid || 'citizen-demo',
-      vehicleNumber: activeReservation.vehicleNumber,
-      zoneName: activeReservation.zoneName
-    });
+      result = await provider.processPayment({
+        reservationId: activeReservation.reservationId,
+        amount: activeReservation.estimatedAmount,
+        userId: auth.currentUser?.uid || 'citizen-demo',
+        vehicleNumber: activeReservation.vehicleNumber,
+        zoneName: activeReservation.zoneName
+      });
+    }
 
     const confirmedState: ReservationState = {
       ...activeReservation,
@@ -460,19 +595,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const checkInSpot = async () => {
     if (!activeReservation) return;
 
-    const res = await fetch(`${FUNCTIONS_BASE_URL}/checkIn`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        reservationId: activeReservation.reservationId,
-        qrToken: activeReservation.qrToken,
-        vehicleNumber: activeReservation.vehicleNumber
-      })
-    });
+    if (DEMO_MODE) {
+      pinBay(activeReservation.bayId, 'occupied');
+    } else {
+      const res = await fetch(`${FUNCTIONS_BASE_URL}/checkIn`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reservationId: activeReservation.reservationId,
+          qrToken: activeReservation.qrToken,
+          vehicleNumber: activeReservation.vehicleNumber
+        })
+      });
 
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || 'Check-in failed');
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || 'Check-in failed');
+      }
     }
 
     const updated: ReservationState = {
@@ -503,25 +642,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const extendSpotTime = async (minutes: number = 30) => {
     if (!activeReservation) return;
 
-    const res = await fetch(`${FUNCTIONS_BASE_URL}/extendReservation`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        reservationId: activeReservation.reservationId,
-        additionalMinutes: minutes
-      })
-    });
+    let newEndTime: number;
+    let totalAmount: number;
 
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || 'Extend failed');
+    if (DEMO_MODE) {
+      newEndTime = activeReservation.endTime + minutes * 60 * 1000;
+      totalAmount =
+        activeReservation.estimatedAmount +
+        quoteAmount(activeReservation.lockedHourlyRate, minutes);
+    } else {
+      const res = await fetch(`${FUNCTIONS_BASE_URL}/extendReservation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reservationId: activeReservation.reservationId,
+          additionalMinutes: minutes
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || 'Extend failed');
+      }
+
+      const data = await res.json();
+      newEndTime = data.newEndTime;
+      totalAmount = data.totalAmount;
     }
 
-    const data = await res.json();
     const updated: ReservationState = {
       ...activeReservation,
-      endTime: data.newEndTime,
-      estimatedAmount: data.totalAmount
+      endTime: newEndTime,
+      estimatedAmount: totalAmount
     };
 
     setActiveReservation(updated);
@@ -531,14 +683,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const cancelSpot = async () => {
     if (!activeReservation) return;
 
-    const res = await fetch(`${FUNCTIONS_BASE_URL}/cancelReservation`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        reservationId: activeReservation.reservationId,
-        reason: 'citizen_cancelled'
-      })
-    });
+    if (DEMO_MODE) {
+      pinBay(activeReservation.bayId, null);
+    } else {
+      await fetch(`${FUNCTIONS_BASE_URL}/cancelReservation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reservationId: activeReservation.reservationId,
+          reason: 'citizen_cancelled'
+        })
+      });
+    }
 
     const updated: ReservationState = {
       ...activeReservation,

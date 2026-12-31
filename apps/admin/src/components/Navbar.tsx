@@ -28,33 +28,33 @@ export const USER_PERSONAS: Record<AdminRole, UserPersona> = {
   super_admin: {
     role: 'super_admin',
     name: 'Dr. Rajesh Sen',
-    title: 'Mission Director',
-    department: 'Ministry of Housing & Urban Affairs (MoHUA)',
-    badge: 'MOHUA-DIR-01',
+    title: 'Chief Parking Officer',
+    department: 'Municipal Parking Cell, Delhi NCR',
+    badge: 'MPC-DIR-01',
     avatarBg: 'bg-emerald-600'
   },
   zone_manager: {
     role: 'zone_manager',
     name: 'Amit Verma',
     title: 'Chief Zone Officer',
-    department: 'NDMC Connaught Place Commercial Ring',
-    badge: 'NDMC-ZM-04',
+    department: 'Connaught Place Commercial Ring',
+    badge: 'ZONE-CP-04',
     avatarBg: 'bg-blue-600'
   },
   enforcement_officer: {
     role: 'enforcement_officer',
     name: 'Insp. Meena Sharma',
-    title: 'Traffic Squad Commander',
-    department: 'Delhi Traffic Police & Municipal Enforcement',
-    badge: 'DTP-7219',
+    title: 'Enforcement Squad Commander',
+    department: 'Municipal Enforcement Wing',
+    badge: 'ENF-7219',
     avatarBg: 'bg-rose-600'
   },
   finance_auditor: {
     role: 'finance_auditor',
     name: 'Sunita Rao',
     title: 'Senior Municipal Auditor',
-    department: 'Comptroller & Auditor General (CAG) Division',
-    badge: 'CAG-AUD-19',
+    department: 'Municipal Finance & Audit Cell',
+    badge: 'AUD-4019',
     avatarBg: 'bg-amber-600'
   }
 };
@@ -63,6 +63,7 @@ interface NavbarProps {
   currentRole: AdminRole;
   onRoleChange: (role: AdminRole) => void;
   isLive: boolean;
+  isDemo?: boolean;
   activeViolationsCount: number;
 }
 
@@ -70,6 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentRole,
   onRoleChange,
   isLive,
+  isDemo = false,
   activeViolationsCount
 }) => {
   const persona = USER_PERSONAS[currentRole];
@@ -95,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md select-none">
       <div className={`flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8 ${isDesktop ? 'pl-20 sm:pl-20' : ''}`}>
-        {/* Left: Brand & MoHUA Emblem */}
+        {/* Left: Brand */}
         <div className="flex items-center space-x-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-lg shadow-blue-500/20">
             <Car className="h-5 w-5 text-white" />
@@ -104,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center space-x-2">
               <span className="text-lg font-bold tracking-tight text-white">ParkSense</span>
               <span className="rounded-md bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-400 border border-blue-500/20">
-                MoHUA Command
+                Municipal Command
               </span>
               {isDesktop && (
                 <span className="inline-flex items-center space-x-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-500/20">
@@ -122,11 +124,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden md:flex items-center space-x-4">
           <div className="flex items-center space-x-2 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs">
             <span className="relative flex h-2 w-2">
-              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`} />
-              <span className={`relative inline-flex h-2 w-2 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+              <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${isLive && !isDemo ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`} />
+              <span className={`relative inline-flex h-2 w-2 rounded-full ${isLive && !isDemo ? 'bg-emerald-500' : 'bg-amber-500'}`} />
             </span>
             <span className="text-slate-300 font-medium">
-              {isLive ? 'RTDB Stream: 358 Bays Active' : 'Connecting to Telemetry...'}
+              {isDemo
+                ? 'Simulation: 358 Bays'
+                : isLive
+                ? 'RTDB Stream: 358 Bays Active'
+                : 'Connecting to Telemetry...'}
             </span>
           </div>
 
@@ -165,10 +171,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onChange={(e) => onRoleChange(e.target.value as AdminRole)}
                 className="bg-slate-800 text-xs font-medium text-slate-200 border border-slate-700 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
               >
-                <option value="super_admin">Super Admin (MoHUA)</option>
-                <option value="zone_manager">Zone Manager (NDMC)</option>
-                <option value="enforcement_officer">Enforcement (Delhi Police)</option>
-                <option value="finance_auditor">Finance Auditor (CAG)</option>
+                <option value="super_admin">Super Admin (City)</option>
+                <option value="zone_manager">Zone Manager</option>
+                <option value="enforcement_officer">Enforcement Officer</option>
+                <option value="finance_auditor">Finance Auditor</option>
               </select>
             </div>
           </div>

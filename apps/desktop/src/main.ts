@@ -69,7 +69,7 @@ function createMainWindow() {
     minWidth: 1080,
     minHeight: 700,
     backgroundColor: '#090d16',
-    title: 'ParkSense — MoHUA Smart City Command Centre',
+    title: 'ParkSense — Street Parking Command Centre',
     icon: fs.existsSync(iconPath) ? nativeImage.createFromPath(iconPath) : undefined,
     show: false,
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
@@ -357,7 +357,7 @@ function setupApplicationMenu() {
           click: () => sendToRenderer('menu:navigate-tab', 'simulation')
         },
         {
-          label: '🤖 8. MoHUA AI Copilot',
+          label: '🤖 8. AI Copilot',
           accelerator: 'CmdOrCtrl+8',
           click: () => sendToRenderer('menu:navigate-tab', 'copilot')
         }
@@ -367,7 +367,7 @@ function setupApplicationMenu() {
       label: 'Role Persona',
       submenu: [
         {
-          label: '👑 Super Admin (MoHUA Director)',
+          label: '👑 Super Admin (City)',
           accelerator: 'CmdOrCtrl+Alt+1',
           click: () => sendToRenderer('menu:switch-role', 'super_admin')
         },
@@ -455,7 +455,7 @@ function setupApplicationMenu() {
           }
         },
         {
-          label: 'MoHUA Smart Cities Mission Portal',
+          label: 'Municipal Parking Portal',
           click: async () => {
             await shell.openExternal('https://smartcities.gov.in');
           }
@@ -493,7 +493,7 @@ function setupTray() {
   const trayImage = nativeImage.createFromPath(trayIconPath);
   tray = new Tray(trayImage);
 
-  tray.setToolTip('ParkSense ICCC — MoHUA Smart Cities Mission');
+  tray.setToolTip('ParkSense ICCC — Street Parking Operations');
 
   const contextMenu = Menu.buildFromTemplate([
     {

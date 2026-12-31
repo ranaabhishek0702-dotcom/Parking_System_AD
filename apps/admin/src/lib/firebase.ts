@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { getDatabase, connectDatabaseEmulator } from 'firebase/database';
 import { getAuth, connectAuthEmulator, signInWithCustomToken, signInAnonymously } from 'firebase/auth';
+import { DEMO_MODE } from './demoMode';
 
 const firebaseConfig = {
   apiKey: 'demo-api-key',
@@ -36,14 +37,17 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  // Ensure default anonymous auth if no user is signed in
-  auth.onAuthStateChanged((user) => {
-    if (!user) {
-      signInAnonymously(auth).catch((err) => {
-        console.warn('Admin auth init warning:', err.message);
-      });
-    }
-  });
+  // Ensure default anonymous auth if no user is signed in. The demo build has
+  // no backend, so there is nobody to sign in to.
+  if (!DEMO_MODE) {
+    auth.onAuthStateChanged((user) => {
+      if (!user) {
+        signInAnonymously(auth).catch((err) => {
+          console.warn('Admin auth init warning:', err.message);
+        });
+      }
+    });
+  }
 }
 
 export const FUNCTIONS_BASE_URL =
