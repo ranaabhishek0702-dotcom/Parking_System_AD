@@ -260,12 +260,6 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                     ? 'border-amber-500 bg-amber-500/20 text-amber-400'
                     : 'border-emerald-500 bg-emerald-500/20 text-emerald-400';
 
-                const glowClass =
-                  occ > 80
-                    ? 'shadow-[0_0_20px_rgba(244,63,94,0.5)]'
-                    : occ > 60
-                    ? 'shadow-[0_0_20px_rgba(245,158,11,0.5)]'
-                    : 'shadow-[0_0_20px_rgba(16,185,129,0.5)]';
 
                 // Map coordinates percentage (relative to container)
                 const left = `${z.coordinates.x}%`;
@@ -279,17 +273,21 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
                     className={`absolute z-10 flex flex-col items-center group transition-transform duration-200 hover:scale-110 focus:outline-none`}
                   >
                     <div
-                      className={`h-11 w-11 rounded-lg border-2 flex items-center justify-center font-bold text-xs transition-all ${colorClass} ${glowClass} ${
-                        isSelected ? 'ring-4 ring-blue-500 scale-110' : ''
+                      className={`h-11 w-11 rounded-lg border-2 flex items-center justify-center font-bold text-xs transition-all ${colorClass} ${
+                        isSelected ? 'ring-2 ring-brand ring-offset-2 ring-offset-canvas scale-105' : ''
                       }`}
                     >
                       <span>{occ}%</span>
                     </div>
 
                     {/* Zone Mini-Tag */}
-                    <div className="mt-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700 text-[10px] font-semibold text-slate-200 whitespace-nowrap shadow-none group-hover:border-blue-400 transition-colors">
+                    <div
+                      className={`mt-1.5 px-2 py-0.5 rounded-md bg-surface border border-hair text-[10px] font-semibold text-ink-soft whitespace-nowrap transition-opacity ${
+                        isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                      }`}
+                    >
                       {z.name.split(' (')[0]}
-                      <span className="ml-1 text-blue-400">₹{z.currentRatePerHour}/h</span>
+                      <span className="ml-1 text-brand">₹{z.currentRatePerHour}/h</span>
                     </div>
                   </button>
                 );
