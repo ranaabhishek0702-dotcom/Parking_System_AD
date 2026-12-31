@@ -195,10 +195,10 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Interactive Vector Heatmap (7 cols) */}
         <div className="lg:col-span-7 glass-panel rounded-lg p-5 border border-slate-800 flex flex-col">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-base font-bold text-ink flex items-center space-x-2">
-                <MapPin className="h-4 w-4 text-blue-400" />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-4">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-ink flex items-center space-x-2">
+                <MapPin className="h-4 w-4 text-brand" />
                 <span>Delhi NCR Municipal Sensor Heatmap</span>
               </h2>
               <p className="text-xs text-slate-400">
@@ -206,7 +206,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
               </p>
             </div>
             {/* Map Legend */}
-            <div className="flex items-center space-x-3 text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] shrink-0">
               <div className="flex items-center space-x-1">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 <span className="text-slate-400">&lt;60% Available</span>
