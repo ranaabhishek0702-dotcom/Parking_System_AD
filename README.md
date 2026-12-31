@@ -1,231 +1,138 @@
-# 🅿️ ParkSense — Real-Time Smart Street-Parking Platform for Indian Cities
+# ParkSense
 
-> **Ministry of Housing and Urban Affairs (MoHUA) — Smart Automation & Software Submission**  
-> *Production-Grade Urban IoT, Dynamic Congestion Pricing, Mobile PWA & Municipal Command Center*  
-> **Repository:** [https://github.com/ranaabhishek0702-dotcom/Parking_System_AD](https://github.com/ranaabhishek0702-dotcom/Parking_System_AD)
+A street-parking system for Indian cities, built as a working local demo. Simulated bay sensors feed live occupancy into a Firebase backend, a pricing engine moves the hourly tariff with demand, citizens hold and pay for a bay from a mobile web app, and a municipal dashboard shows occupancy, revenue and violations.
 
----
+It runs entirely on the Firebase emulator suite on your machine. There is no hosted deployment and no real sensor hardware behind it.
 
-## 🌟 Executive Summary
+## What it does
 
-**ParkSense** is a comprehensive, production-grade street parking automation ecosystem designed for the high-density reality of Indian tier-1 and tier-2 cities (Delhi NCR, Mumbai, Bengaluru, Pune). 
+- **Live occupancy.** A simulator drives 358 bays across 9 zones in Delhi and Gurugram (Connaught Place, Khan Market, Karol Bagh, Lajpat Nagar, Chandni Chowk, Nehru Place, AIIMS, DLF Cyber City, HUDA City Centre) at 1x, 10x or 60x speed. Entry and exit events update bay state and zone counters, and the dashboards follow over Realtime Database.
+- **Dynamic pricing.** A tariff engine re-prices each zone every 15 minutes from current occupancy, a 45-minute forecast, time of day, zone type and event uplifts, inside guardrails.
+- **Demand forecasting.** Holt-Winters triple exponential smoothing per zone, with a held-out backtest that reports MAPE against a naive same-hour baseline.
+- **Citizen PWA.** Bilingual English/Hindi mobile app: zone and bay browsing with vehicle filters, a 10-minute hold countdown, a "why this price" breakdown, a wallet and a simulated UPI payment sheet, history and violation reporting.
+- **Municipal dashboard.** Eight tabs: live overview, predictions, bay and pricing management, finance ledger, enforcement, impact, simulator control and an AI copilot.
+- **Desktop shell.** An Electron app that wraps the dashboard for a control-room screen, with a native menu, tray status, a second window for the citizen app, and PDF export.
+- **Reservations.** Hold → confirm → QR check-in → extend → cancel, as Cloud Functions, with Firestore transactions so two people cannot hold the same bay.
 
-In unmanaged Indian urban centers, drivers spend an average of **12.4 minutes cruising for curbside parking**, causing up to **30% of peak-hour traffic bottlenecks**, burning idling fuel, and suffering from manual parking contractor extortion. Municipal corporations simultaneously lose over **35% of parking revenue to cash leakage**.
-
-ParkSense solves this systemic urban friction end-to-end:
-1. **Ultra-Low Latency Telemetry Sync (<300ms)**: Dual-database architecture pairing Firebase Realtime Database (WebSocket hot state) with Google Cloud Firestore (ACID audit ledger).
-2. **Dynamic Pricing & Predictive Forecasting Engine**: Holt-Winters triple exponential smoothing with Indian event calendar uplifts (IPL, Diwali, monsoon) and price elasticity optimization maintaining the 70–85% target occupancy sweet spot.
-3. **Bilingual Citizen PWA (English + Hindi)**: Mobile-first responsive Progressive Web App with 10-minute hold countdowns, UPI QR payment, and strict ACID transaction reservation locks (50-contender concurrency test passed with 0 double bookings).
-4. **Municipal Mission Control Command Center**: 8-tab operational dashboard with glowing vector heatmaps, real-time KPI tickers, 1-click legal e-Challan generation, geofenced no-parking zone editor, and financial settlement ledger.
-5. **Server-Side AI Mission Copilot**: Grounded Gemini 1.5 Flash assistant executing real structured database query tools with strict zero-hallucination guarantees and explicit data citations.
-
----
-
-## 🏛️ System Architecture
+## How it works
 
 ```mermaid
-flowchart TB
-    subgraph IoT_Sensors["1. Physical & Telemetry Ingestion Layer"]
-        LoRaWAN["LoRaWAN 865 MHz<br/>Geomagnetic Pucks"]
-        Camera["ANPR Vision Cameras<br/>Optical Bay Monitoring"]
-        Simulator["Urban Telemetry Simulator<br/>358 Bays • 1x/10x/60x Speed"]
-    end
-
-    subgraph Ingestion_Functions["2. Cloud Ingestion & Processing Layer"]
-        Ingest["ingestEvent (Cloud Function)<br/>HMAC SHA-256 Auth • Idempotency"]
-        PricingTick["pricingTick (Scheduled/HTTP)<br/>Dynamic Tariff & Guardrails"]
-        ForecastEngine["refreshForecasts<br/>Holt-Winters 24h/7d Seasonality"]
-        ViolationDet["detectViolations & issueChallan<br/>e-Challan MV Act Digital Sign"]
-    end
-
-    subgraph Data_Layer["3. Dual-Database Storage Architecture"]
-        RTDB[("Firebase Realtime DB<br/>Hot State: live_zones, live_bays,<br/>live_violations, simulation_control")]
-        Firestore[("Cloud Firestore (ACID)<br/>bays, reservations, payments,<br/>forecasts, violations, audit_logs")]
-    end
-
-    subgraph Client_Surfaces["4. Client Applications & Command Centers"]
-        CitizenPWA["Citizen Mobile PWA (:3000)<br/>Bilingual EN/HI • MapLibre OSM<br/>10m Hold • UPI QR Check-In"]
-        AdminDashboard["Municipal Admin Command (:3001)<br/>Live Overview • Predict • Manage<br/>Finance • Enforcement • Impact • Simulator"]
-        DesktopICCC["ParkSense Desktop App (Electron 33)<br/>ICCC Operations Room • Multi-Window<br/>Native Menu • System Tray • PDF/CSV Export"]
-        AICopilot["Server-Side AI Copilot (/api/copilot)<br/>Gemini 1.5 Flash • Tool Calling<br/>Real DB Grounding & Citations"]
-    end
-
-    IoT_Sensors --> Ingest
-    Ingest --> RTDB
-    Ingest --> Firestore
-    PricingTick --> RTDB
-    PricingTick --> Firestore
-    ForecastEngine --> Firestore
-    ViolationDet --> Firestore
-    ViolationDet --> RTDB
-
-    RTDB <--> CitizenPWA
-    RTDB <--> AdminDashboard
-    RTDB <--> DesktopICCC
-    Firestore <--> CitizenPWA
-    Firestore <--> AdminDashboard
-    Firestore <--> DesktopICCC
-    AdminDashboard <--> AICopilot
-    DesktopICCC <--> AICopilot
-    AICopilot --> RTDB
-    AICopilot --> Firestore
+flowchart LR
+    S["simulator<br/>358 bays, 1x/10x/60x"] --> I["ingestEvent<br/>Cloud Function"]
+    I --> F[("Firestore<br/>bays, events, reservations,<br/>payments, violations, forecasts")]
+    I --> R[("Realtime Database<br/>live_zones, live_bays,<br/>live_stats")]
+    P["pricingTick<br/>every 15 min"] --> F
+    P --> R
+    W["refreshForecasts<br/>Holt-Winters"] --> F
+    V["detectViolations / issueChallan"] --> F
+    R --> C["Citizen PWA :3000"]
+    F --> C
+    R --> A["Admin dashboard :3001"]
+    F --> A
+    A --> G["Copilot API<br/>reads RTDB + Firestore REST"]
+    R --> D["Electron desktop app"]
 ```
 
----
+Firestore is the record of what happened: events, bays, reservations, payments, violations, forecasts. Realtime Database holds only the hot state the screens subscribe to: per-zone counters and per-bay status. Every ingestion writes both in one call.
 
-## 🚀 One-Command Launch: `npm run demo`
+## The pricing model
 
-ParkSense is engineered to boot completely from a clean clone with a single command:
+`packages/shared/src/pricing/engine.ts` builds a multiplier and then clamps it.
+
+1. **Demand.** Occupancy is measured against a 70–85% target band. The multiplier is `1 + 0.6·g(current − target) + 0.4·g(forecast45min − target)`, where `g` is steeper above the target (2.2) than below it (1.2), so prices rise faster than they fall.
+2. **Time and place.** Morning peak (8:30–11:00) ×1.15, evening peak (17:30–21:00) ×1.20, night (23:00–06:00) ×0.75; office zones cheaper outside 9–18, market zones dearer 12–22, hospital and school zones slightly below base.
+3. **Events.** An event uplift (IPL +35%, Diwali +45%, monsoon −25%) multiplies in, capped at ×2.
+4. **Smoothing.** Exponential smoothing at α = 0.35 against the previous rate, so a single noisy interval does not move the board.
+5. **Guardrails.** At most a ±25% step per interval, a hard cap at 3× base and a floor at 0.5× base. Hospital and school zones never go above base rate. Handicapped bays are ₹0, EV gets 25% off, and stays of 15 minutes or less are free.
+
+## The forecasting model
+
+`packages/shared/src/forecast/holtWinters.ts` fits additive Holt-Winters on the hourly occupancy series. With two or more weeks of history it uses a 168-hour weekly season, otherwise a 24-hour daily season. The last 12–48 points are held out for a backtest, and the result stores both the model's MAPE and a naive same-hour baseline MAPE, so a zone can be checked against "assume last week was the same". Forecasts carry lower and upper bands and an event uplift.
+
+`npm run backfill` generates 8 weeks of hourly history per zone so the model has something to fit.
+
+## What is simulated, and what is not
+
+Being clear about this matters more than the feature list.
+
+| Piece | Status |
+| --- | --- |
+| Sensor telemetry | Simulated only. No LoRaWAN, camera or edge-gateway driver exists. |
+| `ingestEvent` authentication | **Not implemented.** The payload is validated with Zod and de-duplicated by `idempotencyKey`, but there is no HMAC or API-key check. The schema accepts an optional `signature` field that the function ignores. |
+| Payments | Simulated. The "Razorpay UPI (test mode)" provider mints a local payment id and calls `confirmBooking`; there is no Razorpay SDK, no keys and no money. The QR in the payment sheet is a placeholder box, not a UPI deep link. Wallet balance is client-side state. |
+| e-Challan | A Firestore record plus a SHA-256 hash of its own fields. That hash is not a legal digital signature and nothing is filed with Parivahan or Vahan. |
+| AI copilot | Works without a key: keyword routing picks five local data tools (zone stats, forecast, revenue, violations, what-if) and a deterministic template writes the answer. With `GEMINI_API_KEY` set, Gemini 1.5 Flash rewrites the same tool output. The revenue tool mixes measured occupancy with fixed illustrative constants (a ₹4,520 base and a fixed payment-channel split). |
+| Map | A schematic SVG with a fixed lat/lng → viewport projection, not a real basemap. No MapLibre or tile server. |
+| Auth | Roles (`super_admin`, `zone_manager`, `enforcement_officer`, `finance_auditor`, `citizen`) are Firebase custom claims, enforced in `firestore.rules` and `database.rules.json`. The citizen app falls back to a `citizen-demo` user id when nobody is signed in. |
+| CI | None. The tests below are run by hand. |
+
+## Run it
+
+Requires Node 20+, and Java 11+ for the Firestore emulator.
 
 ```bash
-git clone https://github.com/ranaabhishek0702-dotcom/Parking_System_AD.git
-cd Parking_System_AD
 npm install
-npm run demo
+npm run demo          # builds, starts emulators, seeds, backfills, starts simulator and both apps
 ```
 
-### 🖥️ Native Desktop Application (Electron)
+`npm run demo` brings up:
 
-For municipal smart city control rooms (Integrated Command & Control Centre - ICCC) and traffic squad monitoring desks, ParkSense runs as a dedicated high-performance desktop application:
+| Service | URL |
+| --- | --- |
+| Citizen PWA | http://localhost:3000 |
+| Admin dashboard | http://localhost:3001 |
+| Emulator UI | http://127.0.0.1:4000 |
+
+To run the desktop shell instead of browser tabs:
 
 ```bash
-# Launch ParkSense Electron Desktop Command Center
-npm run desktop
-
-# Or boot all emulators + simulator + Electron desktop in one command
 node scripts/demo.mjs --desktop
 ```
 
-**Desktop Highlights:**
-- **Custom Mac/Windows Dark Frame**: Sleek `hiddenInset` dark titlebar with MoHUA emblems.
-- **Multi-Window Companion Simulator**: Launch the mobile Citizen PWA window (`Cmd+Shift+M`) directly alongside the Command Center.
-- **Native OS Menu Shortcuts**: `Cmd+1` through `Cmd+8` for instant tab switching, `Cmd+Alt+1..4` for Role Personas, and instant simulation triggers.
-- **System Tray Telemetry**: Persistent status bar tray with live occupancy metrics and quick scenario switcher.
-- **Direct PDF/CSV File Dialogs**: Native OS file save dialogs for settlement ledgers and e-Challan summons.
-- **Animated Splash Screen**: Radar beacon loading screen while backend telemetry establishes link.
+Or drive the pieces yourself:
 
-### What `npm run demo` Executes Automatically:
-1. **Compiles TypeScript Monorepo**: Builds `@parksense/shared`, `functions`, and `simulator`.
-2. **Starts Firebase Emulator Suite**: Runs Auth (`:9099`), Firestore (`:8080`), RTDB (`:9000`), Functions (`:5001`), and Emulator UI (`:4000`).
-3. **Seeds Network Topology**: Seeds 9 Delhi NCR zones and 358 individual bays with geo-coordinates.
-4. **Initializes Historical Backfill & Forecasts**: Generates 8 weeks of time-series history and computes backtested forecasts.
-5. **Launches Telemetry Simulator**: Emits real-time vehicle entry/exit events at 10x speed with dynamic RTDB control listener.
-6. **Starts Citizen PWA**: Next.js App Router on `http://localhost:3000`.
-7. **Starts Admin Mission Control**: Next.js App Router on `http://localhost:3001`.
-8. **Opens Both Applications**: Automatically launches both applications in your default browser!
-
----
-
-## 🧮 Mathematical Foundations & Pricing Models
-
-### 1. Dynamic Tariff Formula
-
-ParkSense uses a continuous non-linear pricing response curve designed to keep street parking occupancy within the **70%–85% sweet spot**, ensuring 1–2 spots are always available per street block:
-
-$$\text{Tariff}(z, t) = \text{clamp}\left( \text{BaseRate}_z \cdot f(O_{z,t}) \cdot \omega_{\text{event}} \cdot \omega_{\text{type}}, \, \text{Floor}_z, \, \text{Cap}_z \right)$$
-
-Where:
-- $O_{z,t}$ is the current occupancy rate in zone $z$ at time $t$.
-- $f(O)$ is the demand multiplier function:
-  $$f(O) = \begin{cases} 
-  0.50 & \text{if } O < 0.50 \text{ (Aggressive off-peak discount)} \\
-  1.00 + (O - 0.70) \cdot 1.5 & \text{if } 0.70 \le O \le 0.85 \text{ (Linear equilibrium band)} \\
-  1.225 + (O - 0.85)^2 \cdot 12 & \text{if } O > 0.85 \text{ (Quadratic surge protection)}
-  \end{cases}$$
-- $\text{Rate Smoothing}$: To prevent erratic price whiplash, prices are exponentially smoothed:
-  $$\text{EffectiveRate}_t = \alpha \cdot \text{CalculatedRate}_t + (1 - \alpha) \cdot \text{EffectiveRate}_{t-1} \quad (\alpha = 0.35)$$
-- **Guardrails & Equity Exemption**:
-  * Prime Commercial Cap: Max ₹100/hr (Connaught Place).
-  * **Hospital Equity Guarantee**: AIIMS Emergency & OPD zones are legally capped at ₹30/hr regardless of surge, ensuring critical patient access.
-
-### 2. Holt-Winters Triple Exponential Smoothing Forecast
-
-To predict occupancy 24 hours and 7 days ahead, ParkSense decomposes the historical 8-week sensor stream into Level ($L$), Trend ($T$), and 168-Hour Weekly Seasonality ($S$):
-
-$$L_t = \alpha \frac{Y_t}{S_{t-p}} + (1 - \alpha)(L_{t-1} + T_{t-1})$$
-$$T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$$
-$$S_t = \gamma \frac{Y_t}{L_t} + (1 - \gamma) S_{t-p} \quad (p = 168 \text{ hours})$$
-
-$$\hat{Y}_{t+m} = (L_t + m T_t) \cdot S_{t-p+m} \cdot (1 + \text{Uplift}_{\text{event}})$$
-
-**Honest Backtested Verification:**
-- AIIMS Hospital Perimeter: **4.6% MAPE**
-- Connaught Place Inner Ring: **20.4% MAPE** (Beats naive persistence baseline of 21.7%)
-- Lajpat Nagar Central Market: **18.2% MAPE**
-
----
-
-## 📡 How Real Sensors Plug In (IoT Hardware Integration)
-
-ParkSense is hardware-agnostic and designed for standard Indian municipal field deployments:
-
-```
-[ In-Pavement Magnetometer ] (LoRaWAN 865 MHz) ──┐
-[ Pole-Mounted Ultrasonic  ] (RS-485 / Modbus) ───┼──> [ Local Edge Gateway ] ──HTTPS/HMAC──> Cloud Function (/ingestEvent)
-[ Overhead ANPR Camera     ] (RTSP / ONVIF)   ──┘
+```bash
+npm run build         # compile shared packages, functions, simulator
+npm run emulators     # auth, firestore, database, functions
+npm run seed          # 9 zones, 358 bays
+npm run backfill      # 8 weeks of hourly history
+npm run simulate      # live telemetry, -s 10x by default
+npm run dev --workspace=parksense-citizen
+npm run dev --workspace=parksense-admin
 ```
 
-### 1. Ingestion Payload Schema
-Hardware sensors or municipal edge gateways dispatch standard JSON payloads via HTTP POST to `https://<region>-<project>.cloudfunctions.net/ingestEvent`:
+Copy `.env.example` to `.env.local` if you want to point the apps at a real Firebase project. The defaults target the emulators.
 
-```json
-{
-  "gatewayId": "GW-NDMC-CP-01",
-  "sensorId": "SENS-CP-C-14",
-  "bayId": "bay_cp_c_14",
-  "zoneId": "delhi-cp-inner",
-  "eventType": "ENTRY",
-  "timestamp": 1792769200000,
-  "idempotencyKey": "SENS-CP-C-14_1792769200000_ENTRY",
-  "vehicleMetadata": {
-    "detectedClass": "car",
-    "licensePlate": "DL01TW5380",
-    "confidenceScore": 0.96
-  },
-  "telemetry": {
-    "batteryVoltage": 3.65,
-    "signalRssi": -78,
-    "temperatureC": 34
-  }
-}
+## Tests
+
+```bash
+npm run test:engine       # no emulator needed
+npm test                  # engine + rules + concurrency; needs the emulators running
 ```
 
-### 2. Cryptographic Security Header
-Every edge gateway request includes an HMAC SHA-256 signature calculated with the municipal gateway secret:
-```http
-X-ParkSense-Signature: sha256=d7f8a9e2b1c4...
-X-Gateway-ID: GW-NDMC-CP-01
+- **Engine** (`tests/engine`): pricing guardrails and equity caps, elasticity what-ifs, forecast bands and the backtest-beats-naive assertion, IPL surge anticipation, and a 1,000-input fuzz run over the pricing invariants.
+- **Rules** (`tests/rules`): Firestore and Realtime Database rules under the emulator — payments isolation between citizens, unauthenticated reads, and each role's write permissions.
+- **Concurrency** (`tests/concurrency`): 50 simultaneous Firestore transactions against one bay, asserting exactly 1 winner and 49 conflicts, plus an HTTP lifecycle test (hold → conflict → confirm → check-in → extend → cancel) through the functions emulator.
+
+## Repo layout
+
+```
+apps/citizen      Next.js 15 PWA, English + Hindi
+apps/admin        Next.js 15 dashboard, 8 tabs
+apps/desktop      Electron 33 wrapper with tray, menu, PDF export
+functions         Cloud Functions: ingest, pricing tick, forecasts, reservations, violations
+packages/shared   Pricing engine, Holt-Winters forecaster, Zod schemas, shared types
+simulator         Seeder, backfill and live telemetry engine, zone config
+tests             engine, rules, concurrency
+docs              Architecture, schema, pricing notes, sensor payloads
 ```
 
----
+## Docs
 
-## 🔐 Security & Role-Based Access Control (RBAC)
-
-ParkSense implements custom claims enforced identically at both UI and Firebase Security Rules levels:
-
-| Role | UI Tab Access | Firestore & RTDB Permissions |
-| :--- | :--- | :--- |
-| **`super_admin`** | All 8 Tabs | Full read/write across all collections, pricing rules, and audit ledgers. |
-| **`zone_manager`** | Overview, Predict, Manage, Impact, Simulator, Copilot | Edit bay statuses, adjust pricing guardrails, approve tariff suggestions. |
-| **`enforcement_officer`** | Overview, Enforcement, Impact, Copilot | Issue cryptographically signed e-Challans, dispatch squads, edit geofences. |
-| **`finance_auditor`** | Overview, Finance, Impact, Copilot | Read transaction ledgers, generate settlement reports, export CSV/PDF. |
-| **`citizen`** | Citizen PWA | Read public zones/bays; **strictly read/write own reservations and payments only**. |
-
----
-
-## 🌿 Civic & ESG Impact Metrics
-
-Based on the MoHUA National Urban Transport Policy and TERI emission benchmarks:
-- **Cruising Minutes Saved**: 32,450 driver minutes/month (reduced from 12.4m unguided to 2.1m direct guidance).
-- **CO2 Emissions Eliminated**: 7,240 kg CO2/month (3,134 L of idling petrol/diesel avoided).
-- **Traffic Congestion Reduction**: -24.6% reduction in peak commercial cruising bottleneck volume.
-- **Local Merchant Turnover**: +16.4% customer footfall increase from active bay turnover replacing employee vehicle hoarding.
-
----
-
-## 📚 Complete Project Documentation
-- [MoHUA Executive Pitch & Business Case](docs/PITCH.md)
-- [3-Minute Live Demonstration Script](docs/DEMO_SCRIPT.md)
-- [Architecture & Sequence Flows](docs/ARCHITECTURE.md)
-- [Database Schema Dictionary](docs/SCHEMA.md)
-- [Hardware Sensor Protocol](docs/SENSORS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database schema](docs/SCHEMA.md)
+- [Pricing notes](docs/PRICING.md)
+- [Sensor payload and ingestion](docs/SENSORS.md)
+- [Demo script](docs/DEMO_SCRIPT.md)
+- [Viva / walkthrough notes](docs/VIVA_GUIDE.md)
+- [Pitch deck notes](docs/PITCH.md) — written as a municipal proposal, so it argues a case rather than describing what is built.
