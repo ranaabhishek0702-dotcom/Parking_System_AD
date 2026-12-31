@@ -150,7 +150,7 @@ export function PaymentModal({ isOpen, onClose, onSuccess }: PaymentModalProps) 
             {/* QR Simulation if selected */}
             {selectedUpiApp === 'upi_qr' && (
               <div className="p-3 rounded-lg bg-white text-ink flex flex-col items-center justify-center text-center space-y-1">
-                <div className="w-32 h-32 bg-slate-100 rounded-xl border border-slate-300 flex items-center justify-center p-2">
+                <div className="w-32 h-32 bg-surface-muted rounded-xl border border-hair flex items-center justify-center p-2">
                   <div className="w-full h-full border-4 border-dashed border-slate-400 rounded-lg flex flex-col items-center justify-center">
                     <QrCode className="w-16 h-16 text-slate-800" />
                     <span className="text-[9px] font-bold text-slate-600 mt-1">UPI://PARKSENSE</span>

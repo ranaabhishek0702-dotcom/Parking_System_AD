@@ -156,11 +156,11 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
               </div>
 
               {/* High Contrast Rendered QR Code Pattern */}
-              <div className="w-36 h-36 bg-slate-100 rounded-xl border-2 border-slate-900 p-2 flex flex-col items-center justify-center shadow-none">
-                <QrCode className="w-28 h-28 text-slate-950" />
+              <div className="w-36 h-36 bg-surface-muted rounded-xl border-2 border-slate-900 p-2 flex flex-col items-center justify-center shadow-none">
+                <QrCode className="w-28 h-28 text-ink" />
               </div>
 
-              <div className="font-mono text-xs font-black tracking-widest text-ink bg-slate-200 px-3 py-1 rounded-md">
+              <div className="font-mono text-xs font-black tracking-widest text-ink bg-surface-sunken px-3 py-1 rounded-md">
                 {activeReservation.qrToken || 'PS-DELHI-QR'}
               </div>
 
