@@ -2,7 +2,9 @@
 
 A street-parking system for Indian cities, built as a working local demo. Simulated bay sensors feed live occupancy into a Firebase backend, a pricing engine moves the hourly tariff with demand, citizens hold and pay for a bay from a mobile web app, and a municipal dashboard shows occupancy, revenue and violations.
 
-It runs entirely on the Firebase emulator suite on your machine. There is no hosted deployment and no real sensor hardware behind it.
+It runs against the Firebase emulator suite on your machine, with a simulator standing in for sensor hardware.
+
+There is a hosted copy of the two web apps at [parkingsystemad.vercel.app](https://parkingsystemad.vercel.app) (dashboard) and [/citizen](https://parkingsystemad.vercel.app/citizen) (citizen app). It has no backend: the apps connect to the emulator on `127.0.0.1`, so the hosted dashboard shows the initial zone values baked into the page and the hosted citizen app lists no zones. Run it locally to see it working.
 
 ## What it does
 
@@ -11,7 +13,7 @@ It runs entirely on the Firebase emulator suite on your machine. There is no hos
 - **Demand forecasting.** Holt-Winters triple exponential smoothing per zone, with a held-out backtest that reports MAPE against a naive same-hour baseline.
 - **Citizen PWA.** Bilingual English/Hindi mobile app: zone and bay browsing with vehicle filters, a 10-minute hold countdown, a "why this price" breakdown, a wallet and a simulated UPI payment sheet, history and violation reporting.
 - **Municipal dashboard.** Eight tabs: live overview, predictions, bay and pricing management, finance ledger, enforcement, impact, simulator control and an AI copilot.
-- **Desktop shell.** An Electron app that wraps the dashboard for a control-room screen, with a native menu, tray status, a second window for the citizen app, and PDF export.
+- **Desktop shell.** An Electron app that wraps the dashboard for a control-room screen, with a native menu, tray status, a second window for the citizen app, PDF export and an offline page if the dashboard does not load. It points at the hosted URL by default; set `PARKSENSE_ADMIN_URL` and `PARKSENSE_CITIZEN_URL` to use a local one.
 - **Reservations.** Hold → confirm → QR check-in → extend → cancel, as Cloud Functions, with Firestore transactions so two people cannot hold the same bay.
 
 ## How it works
@@ -64,6 +66,7 @@ Being clear about this matters more than the feature list.
 | AI copilot | Works without a key: keyword routing picks five local data tools (zone stats, forecast, revenue, violations, what-if) and a deterministic template writes the answer. With `GEMINI_API_KEY` set, Gemini 1.5 Flash rewrites the same tool output. The revenue tool mixes measured occupancy with fixed illustrative constants (a ₹4,520 base and a fixed payment-channel split). |
 | Map | A schematic SVG with a fixed lat/lng → viewport projection, not a real basemap. No MapLibre or tile server. |
 | Auth | Roles (`super_admin`, `zone_manager`, `enforcement_officer`, `finance_auditor`, `citizen`) are Firebase custom claims, enforced in `firestore.rules` and `database.rules.json`. The citizen app falls back to a `citizen-demo` user id when nobody is signed in. |
+| Hosted copy | The Vercel deployment serves the two apps but no backend, so it renders placeholder state. Nothing is deployed for the Cloud Functions, so reservations, payments and the copilot only work locally. |
 | CI | None. The tests below are run by hand. |
 
 ## Run it
