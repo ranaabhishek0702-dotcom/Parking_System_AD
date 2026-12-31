@@ -445,7 +445,7 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="text-base font-bold text-ink">All Municipal Parking Zones (Delhi NCR)</h3>
-            <p className="text-xs text-slate-400">Live operational status across all 9 monitored rings</p>
+            <p className="text-xs text-slate-400">Occupancy, tariff and revenue for each of the 9 zones</p>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
