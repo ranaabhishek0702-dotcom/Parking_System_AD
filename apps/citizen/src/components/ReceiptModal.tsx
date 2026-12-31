@@ -40,7 +40,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
         <div className="flex items-center justify-between border-b pb-3 print:hidden">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
             <Building2 className="w-4 h-4 text-brand-saffron" />
-            <span>Official Tax Invoice</span>
+            <span>Demo receipt</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
             MUNICIPAL CORPORATION SMART PARKING RECEIPT
           </h2>
           <div className="text-[10px] text-slate-500 font-mono">
-            GSTIN: 07AAACM1234F1Z8 • Receipt #{activeReservation.reservationId.slice(-8)}
+            No GSTIN — simulated demo • Receipt #{activeReservation.reservationId.slice(-8)}
           </div>
         </div>
 
@@ -127,11 +127,11 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
             <span>{formatCurrency(baseCharge)}</span>
           </div>
           <div className="flex justify-between text-slate-600">
-            <span>CGST @ 2.5%</span>
+            <span>CGST @ 2.5% (simulated)</span>
             <span>₹{cgst.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-slate-600">
-            <span>SGST @ 2.5%</span>
+            <span>SGST @ 2.5% (simulated)</span>
             <span>₹{sgst.toFixed(2)}</span>
           </div>
           <div className="pt-2 border-t border-slate-300 flex justify-between text-sm font-black text-slate-950">

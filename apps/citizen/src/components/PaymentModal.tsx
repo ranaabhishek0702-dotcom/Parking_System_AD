@@ -195,7 +195,7 @@ export function PaymentModal({ isOpen, onClose, onSuccess }: PaymentModalProps) 
             <span>{formatCurrency(baseAmount)}</span>
           </div>
           <div className="flex justify-between text-slate-400">
-            <span>Municipal Service Tax (5% GST)</span>
+            <span>Municipal Service Tax (5%, simulated)</span>
             <span>{formatCurrency(gstTax)}</span>
           </div>
           <div className="pt-1.5 border-t border-slate-700 flex justify-between font-black text-white text-sm">
