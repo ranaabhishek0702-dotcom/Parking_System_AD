@@ -199,10 +199,10 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
             <div className="min-w-0">
               <h2 className="text-base font-semibold text-ink flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-brand" />
-                <span>Delhi NCR Municipal Sensor Heatmap</span>
+                <span>Delhi NCR Zone Occupancy Heatmap</span>
               </h2>
               <p className="text-xs text-slate-400">
-                Click any zone hub to inspect real-time bay telemetry & tariffs
+                Click a zone to inspect its bays and tariffs
               </p>
             </div>
             {/* Map Legend */}
@@ -298,9 +298,9 @@ export const LiveOverviewTab: React.FC<LiveOverviewTabProps> = ({
           <div className="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
             <span className="flex items-center space-x-1.5">
               <Zap className="h-3.5 w-3.5 text-blue-400" />
-              <span>Real-time magnetic magnetometers & LoRaWAN gateway ingestion active</span>
+              <span>Every number on this page comes from the in-browser simulation</span>
             </span>
-            <span className="text-[11px] text-slate-500">Latency: 280ms • ISO-15118 ready</span>
+            <span className="text-[11px] text-slate-500">No physical sensors or gateways are connected</span>
           </div>
         </div>
 

@@ -77,7 +77,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       zone: 'Cyber City DLF',
       plate: 'HR26DK9002',
       type: 'car',
-      method: 'FASTag RFID',
+      method: 'FASTag',
       amount: 120,
       muniShare: 102,
       techShare: 18,
@@ -113,7 +113,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
       zone: 'HUDA City Centre',
       plate: 'HR10AS5519',
       type: 'car',
-      method: 'FASTag RFID',
+      method: 'FASTag',
       amount: 60,
       muniShare: 51,
       techShare: 9,
@@ -193,7 +193,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
             Revenue Analytics, Settlement Ledger & Leakage Control
           </h2>
           <p className="text-xs text-slate-400">
-            Real-time digital payment reconciliation across UPI, FASTag RFID, and e-Challan recoveries
+            Simulated collections across UPI, FASTag and card, with e-Challan recoveries
           </p>
         </div>
 
@@ -402,7 +402,7 @@ export const FinanceTab: React.FC<FinanceTabProps> = ({ zones }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3.5">
-            <span className="text-slate-400">Unpaid Sensor Telemetry Occupancies:</span>
+            <span className="text-slate-400">Unpaid bay occupancies:</span>
             <div className="text-lg font-bold text-rose-400 mt-1">₹1,850 lost today</div>
             <p className="text-[11px] text-slate-500 mt-1">
               Vehicles parked over 5 mins without valid digital permit. Automatically routed to

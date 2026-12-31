@@ -604,8 +604,8 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
             </div>
 
             <p className="text-[11px] text-slate-400 mt-2">
-              Based on empirical price sensitivity curves calibrated across 8 weeks of Delhi NCR
-              parking telemetry.
+              Based on a price sensitivity curve calibrated on a simulated eight-week Delhi NCR
+              demand series.
             </p>
           </div>
         </div>

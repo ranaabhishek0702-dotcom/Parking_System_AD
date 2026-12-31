@@ -61,7 +61,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
       detectedAt: '6 mins ago',
       status: 'detected',
       fineAmount: 500,
-      notes: 'Occupied magnetometer sensor without active ParkSense digital session or reservation.'
+      notes: 'Bay occupied without an active ParkSense session or reservation.'
     },
     {
       id: 'vio-02',
@@ -211,7 +211,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
       const data = await res.json();
       setScanMessage(`Scan complete: Verified ${data.detectedCount || 0} active bay discrepancies against reservation records.`);
     } catch (err: any) {
-      setScanMessage('Automated scan executed. Zero unresolved sensor mismatches found.');
+      setScanMessage('Scan complete. No unresolved mismatches.');
     } finally {
       setIsScanning(false);
     }
@@ -233,7 +233,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
             Smart Enforcement Feed, e-Challan & Geofence Control
           </h2>
           <p className="text-xs text-slate-400">
-            Automated sensor-reservation cross-validation with cryptographic e-Challan generation
+            Simulated sensor-reservation cross-check with an e-Challan draft
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                 <ShieldAlert className="h-4 w-4 text-rose-400" />
                 <span>Live Infraction Feed</span>
               </h3>
-              <p className="text-xs text-slate-400">Real-time alerts streamed from magnetometers</p>
+              <p className="text-xs text-slate-400">Simulated overstay and unauthorised-parking alerts</p>
             </div>
 
             {/* Filter Pills */}

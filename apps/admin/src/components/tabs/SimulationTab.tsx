@@ -182,7 +182,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             Simulator Mission Control
           </span>
           <h2 className="text-xl font-bold text-ink mt-0.5">
-            Real-Time Urban Sensor Telemetry Controller
+            Urban Simulation Controller
           </h2>
           <p className="text-xs text-slate-400">
             {isDemo
@@ -235,7 +235,7 @@ export const SimulationTab: React.FC<SimulationTabProps> = () => {
             </div>
             <div className="text-xs text-slate-300 font-medium">Real-Time Reality</div>
             <p className="text-[11px] text-slate-400 mt-1">
-              Exact real-world sensor cadence for physical field demonstrations.
+              Matches a typical sensor cadence, for demonstrations.
             </p>
           </button>
 

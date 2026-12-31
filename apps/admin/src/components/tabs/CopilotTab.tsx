@@ -37,10 +37,10 @@ export const CopilotTab: React.FC<CopilotTabProps> = ({ currentRole }) => {
     {
       id: 'welcome-01',
       sender: 'assistant',
-      text: `### 🤖 Welcome to the ParkSense Operations Copilot\nI am your municipal operational assistant. I execute server-side function calls against real Firestore and Realtime Database telemetry to answer your questions.\n\n**Core Guarantees:**\n- 🔒 **Zero Hallucination:** Every number is derived from live sensors, Holt-Winters forecasts, or elasticity models.\n- 📋 **Audited Execution:** All queries are recorded in the immutable Firestore audit ledger.\n- 📚 **Data Citations:** Exact database sources and timestamps are cited below each answer.\n\nAsk me about underused zones, tariff elasticity simulations, citywide collections, or active enforcement violations.`,
+      text: `### Welcome to the ParkSense Operations Copilot\nI answer questions about this city: underused zones, tariff elasticity, collections and open violations.\n\n**How answers are built:**\n- Every figure comes from a tool call over the app's own data, and the tools used are listed under the answer.\n- When the app runs with its Firebase emulator, that data is the local Realtime Database and Firestore; on the hosted demo the copilot is switched off because there is no backend to query.\n- Without a GEMINI_API_KEY it answers from a fixed template over the same tools, so it never invents a number.\n\nAsk about underused zones, tariff elasticity, citywide collections, or active enforcement violations.`,
       timestamp: 'Just now',
       toolsInvoked: [],
-      model: 'gemini-1.5-flash'
+      model: 'local tools'
     }
   ]);
 

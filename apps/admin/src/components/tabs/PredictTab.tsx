@@ -333,8 +333,8 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               <span className="text-xs text-emerald-400 font-semibold">Honest Verification</span>
             </div>
             <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-              Mean Absolute Percentage Error strictly computed against held-out 8-week telemetry
-              series. Zero fudging or artificial accuracy claims.
+              Mean Absolute Percentage Error computed against a held-out slice of the simulated
+              eight-week series, not against live sensor history.
             </p>
           </div>
           <div className="mt-3 pt-3 border-t border-slate-800 text-[11px] text-slate-500">

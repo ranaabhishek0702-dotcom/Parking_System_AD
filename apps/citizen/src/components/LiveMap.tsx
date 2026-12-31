@@ -164,10 +164,10 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
 
                 {/* Subtitle / Availability Badge */}
                 <div
-                  className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-none text-center truncate max-w-[100px] ${
+                  className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-none text-center truncate max-w-[100px] transition-opacity ${
                     isSelected
-                      ? 'bg-brand-saffron text-white'
-                      : 'bg-surface text-ink-soft border border-hair'
+                      ? 'bg-brand-saffron text-white opacity-100'
+                      : 'bg-surface text-ink-soft border border-hair opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
                   }`}
                 >
                   {lang === 'hi' ? zone.hindiName.split(' ')[0] : zone.name.split(' ')[0]} (
@@ -176,8 +176,10 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
 
                 {/* Pin Tip */}
                 <div
-                  className={`w-1.5 h-1.5 rotate-45 -mt-0.5 ${
-                    isSelected ? 'bg-brand-saffron' : 'bg-surface-card border-r border-b border-slate-700'
+                  className={`w-1.5 h-1.5 rotate-45 -mt-0.5 transition-opacity ${
+                    isSelected
+                      ? 'bg-brand-saffron opacity-100'
+                      : 'bg-surface border-r border-b border-hair opacity-0 group-hover:opacity-100'
                   }`}
                 />
               </button>
@@ -190,7 +192,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
       <div className="absolute top-2 left-2 z-30 flex items-center gap-1.5">
         <div className="px-2 py-1 rounded-md bg-canvas/80 border border-surface-border text-[10px] font-bold text-slate-300 flex items-center gap-1">
           <Navigation className="w-3 h-3 text-brand-saffron animate-none" />
-          <span>Delhi NCR Live Vector Feed</span>
+          <span>Simulated zone map</span>
         </div>
       </div>
 
