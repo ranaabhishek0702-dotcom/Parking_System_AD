@@ -10,6 +10,8 @@
  */
 import { calculateDynamicPrice, type ZoneType } from '@parksense/shared';
 
+export { DEMO_MODE } from './demoMode';
+
 export type DemoSpeed = '1x' | '10x' | '60x';
 
 export type DemoScenario =
