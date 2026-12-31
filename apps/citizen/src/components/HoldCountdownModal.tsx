@@ -174,7 +174,7 @@ export function HoldCountdownModal({
                 onClick={() => setDurationHours(hrs)}
                 className={`min-h-[44px] py-1.5 rounded-xl text-xs font-bold border transition-all ${
                   durationHours === hrs
-                    ? 'bg-brand-saffron text-ink border-brand-saffron font-black shadow-none'
+                    ? 'bg-brand-saffron text-white border-brand-saffron font-black shadow-none'
                     : 'bg-surface-card text-slate-300 border-surface-border hover:border-slate-500'
                 }`}
               >

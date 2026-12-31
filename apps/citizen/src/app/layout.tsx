@@ -41,7 +41,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-canvas text-slate-100 antialiased selection:bg-brand-saffron selection:text-ink min-h-screen">
+      <body className="bg-canvas text-slate-100 antialiased selection:bg-brand-saffron selection:text-white min-h-screen">
         <Providers>{children}</Providers>
       </body>
     </html>

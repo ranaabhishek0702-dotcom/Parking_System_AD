@@ -174,7 +174,7 @@ export default function CitizenAppPage() {
 
         {filteredAndSortedZones.length === 0 ? (
           <div className="p-8 text-center bg-surface-card rounded-lg border border-surface-border text-slate-400 text-xs font-medium space-y-2">
-            <MapPin className="w-8 h-8 text-slate-600 mx-auto" />
+            <MapPin className="w-8 h-8 text-ink-muted mx-auto" />
             <p>No zones found matching "{searchQuery}".</p>
             <p className="text-[11px] text-slate-500">Try searching for Connaught Place, Karol Bagh, or Khan Market.</p>
           </div>
@@ -214,7 +214,7 @@ export default function CitizenAppPage() {
                   setPaymentModalOpen(true);
                 }
               }}
-              className="min-h-[46px] px-4 py-2 rounded-lg bg-brand-saffron hover:bg-orange-600 text-ink font-extrabold text-xs shadow-none flex items-center gap-1.5 transition-all active:scale-95 animate-none"
+              className="min-h-[46px] px-4 py-2 rounded-lg bg-brand-saffron hover:bg-brand-hover text-white font-extrabold text-xs shadow-none flex items-center gap-1.5 transition-all active:scale-95 animate-none"
             >
               <span>{activeReservation.status === 'hold' ? 'Pay Now' : 'Active Session'}</span>
             </button>

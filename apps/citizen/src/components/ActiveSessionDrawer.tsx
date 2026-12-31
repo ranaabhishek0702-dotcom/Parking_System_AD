@@ -151,7 +151,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
           <div className="pt-2 border-t border-surface-border space-y-3 animate-fadeIn">
             {/* QR Code Container for Check-in */}
             <div className="p-4 rounded-lg bg-white text-ink flex flex-col items-center justify-center text-center space-y-2 shadow-inner">
-              <div className="text-xs font-black tracking-wider text-slate-800">
+              <div className="text-xs font-black tracking-wider text-ink-soft">
                 {t.checkInQR}
               </div>
 
@@ -164,7 +164,7 @@ export function ActiveSessionDrawer({ onOpenReceipt }: ActiveSessionDrawerProps)
                 {activeReservation.qrToken || 'PS-DELHI-QR'}
               </div>
 
-              <div className="text-[10px] font-bold text-slate-600">
+              <div className="text-[10px] font-bold text-ink-muted">
                 Vehicle: {activeReservation.vehicleNumber}
               </div>
             </div>

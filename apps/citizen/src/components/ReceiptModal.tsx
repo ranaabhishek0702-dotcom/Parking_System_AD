@@ -38,7 +38,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
       <div className="w-full max-w-sm bg-white text-ink rounded-xl p-5 shadow-none space-y-4 max-h-[90vh] overflow-y-auto">
         {/* Modal Controls (Hidden in Print) */}
         <div className="flex items-center justify-between border-b pb-3 print:hidden">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
             <Building2 className="w-4 h-4 text-brand-saffron" />
             <span>Demo receipt</span>
           </div>
@@ -46,7 +46,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="p-1.5 rounded-lg bg-surface-muted hover:bg-surface-sunken text-slate-700 transition-all flex items-center gap-1 text-xs font-bold"
+              className="p-1.5 rounded-lg bg-surface-muted hover:bg-surface-sunken text-ink-soft transition-all flex items-center gap-1 text-xs font-bold"
               title="Print / Save PDF"
             >
               <Printer className="w-4 h-4" />
@@ -54,7 +54,7 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full bg-surface-muted text-slate-400 hover:text-slate-700"
+              className="p-1.5 rounded-full bg-surface-muted text-slate-400 hover:text-ink-soft"
             >
               <X className="w-4 h-4" />
             </button>
@@ -105,13 +105,13 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Payment ID:</span>
-            <span className="font-mono text-[11px] text-slate-700">
+            <span className="font-mono text-[11px] text-ink-soft">
               {activeReservation.paymentId || 'pay_test_verified'}
             </span>
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Booking Time:</span>
-            <span className="text-slate-800">
+            <span className="text-ink-soft">
               {new Date(activeReservation.startTime).toLocaleTimeString([], {
                 hour: '2-digit',
                 minute: '2-digit'
@@ -122,15 +122,15 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
 
         {/* Itemized Financial Breakdown */}
         <div className="space-y-1.5 text-xs">
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-ink-muted">
             <span>Base Parking Fee</span>
             <span>{formatCurrency(baseCharge)}</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-ink-muted">
             <span>CGST @ 2.5% (simulated)</span>
             <span>₹{cgst.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-ink-muted">
             <span>SGST @ 2.5% (simulated)</span>
             <span>₹{sgst.toFixed(2)}</span>
           </div>
@@ -146,8 +146,8 @@ export function ReceiptModal({ isOpen, onClose }: ReceiptModalProps) {
             <QrCode className="w-14 h-14 text-ink" />
           </div>
 
-          <div className="text-[10px] text-slate-600 leading-tight space-y-1">
-            <div className="font-bold text-slate-800">Simulated receipt — not a payment record</div>
+          <div className="text-[10px] text-ink-muted leading-tight space-y-1">
+            <div className="font-bold text-ink-soft">Simulated receipt — not a payment record</div>
             <div>Scannable by municipal traffic marshals for instant parking validation.</div>
           </div>
         </div>

@@ -95,7 +95,7 @@ export function Header({
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-brand-saffron text-ink font-extrabold text-[10px] rounded-full flex items-center justify-center animate-none">
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-brand-saffron text-white font-extrabold text-[10px] rounded-full flex items-center justify-center animate-none">
                 {unreadCount}
               </span>
             )}

@@ -53,7 +53,7 @@ export function VehicleFilterBar() {
               >
                 <div
                   className={`p-1 rounded-lg ${
-                    isSelected ? 'bg-brand-saffron text-ink' : 'bg-surface-hover text-slate-400'
+                    isSelected ? 'bg-brand-saffron text-white' : 'bg-surface-hover text-slate-400'
                   }`}
                 >
                   {opt.icon}

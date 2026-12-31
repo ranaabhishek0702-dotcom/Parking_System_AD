@@ -638,7 +638,7 @@ export const ManageTab: React.FC<ManageTabProps> = ({ zones, initialZoneId = 'de
                 </span>
                 <div className="flex items-center space-x-1.5 font-mono">
                   <span className="text-slate-400">₹{item.oldRate}</span>
-                  <span className="text-slate-600">➔</span>
+                  <span className="text-ink-muted">➔</span>
                   <span className="text-emerald-400 font-bold">₹{item.newRate}/hr</span>
                 </div>
               </div>

@@ -46,7 +46,7 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
         <div className="overflow-y-auto space-y-2.5 flex-1 pr-1">
           {bookingHistory.length === 0 ? (
             <div className="py-12 text-center text-slate-400 text-xs font-medium space-y-1">
-              <Clock className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+              <Clock className="w-8 h-8 text-ink-muted mx-auto mb-2" />
               <p>No past parking sessions yet.</p>
               <p className="text-[11px] text-slate-500">Your completed parking receipts will appear here.</p>
             </div>
@@ -89,7 +89,7 @@ export function HistoryModal({ isOpen, onClose, onViewReceipt }: HistoryModalPro
                       <span className="font-extrabold text-ink">{formatCurrency(item.estimatedAmount)}</span>
                       <button
                         onClick={() => onViewReceipt(item)}
-                        className="px-2 py-1 rounded-lg bg-surface-hover text-brand-saffron text-[10px] font-bold hover:bg-brand-saffron hover:text-ink transition-all"
+                        className="px-2 py-1 rounded-lg bg-surface-hover text-brand-saffron text-[10px] font-bold hover:bg-brand-saffron hover:text-white transition-all"
                       >
                         Receipt
                       </button>

@@ -152,11 +152,11 @@ export function PaymentModal({ isOpen, onClose, onSuccess }: PaymentModalProps) 
               <div className="p-3 rounded-lg bg-white text-ink flex flex-col items-center justify-center text-center space-y-1">
                 <div className="w-32 h-32 bg-surface-muted rounded-xl border border-hair flex items-center justify-center p-2">
                   <div className="w-full h-full border-4 border-dashed border-slate-400 rounded-lg flex flex-col items-center justify-center">
-                    <QrCode className="w-16 h-16 text-slate-800" />
-                    <span className="text-[9px] font-bold text-slate-600 mt-1">UPI://PARKSENSE</span>
+                    <QrCode className="w-16 h-16 text-ink-soft" />
+                    <span className="text-[9px] font-bold text-ink-muted mt-1">UPI://PARKSENSE</span>
                   </div>
                 </div>
-                <div className="text-[10px] font-bold text-slate-700">
+                <div className="text-[10px] font-bold text-ink-soft">
                   Scan with any UPI app on your phone
                 </div>
               </div>

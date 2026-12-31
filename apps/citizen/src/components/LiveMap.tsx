@@ -166,7 +166,7 @@ export function LiveMap({ onSelectZone, onOpenPriceExplainer }: LiveMapProps) {
                 <div
                   className={`mt-0.5 text-[9px] font-bold px-1.5 py-0.2 rounded shadow-none text-center truncate max-w-[100px] ${
                     isSelected
-                      ? 'bg-brand-saffron text-ink'
+                      ? 'bg-brand-saffron text-white'
                       : 'bg-surface text-ink-soft border border-hair'
                   }`}
                 >
