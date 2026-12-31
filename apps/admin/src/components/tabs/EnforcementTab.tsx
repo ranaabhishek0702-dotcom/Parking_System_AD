@@ -277,7 +277,7 @@ export const EnforcementTab: React.FC<EnforcementTabProps> = ({ zones }) => {
                   onClick={() => setFilterType(f)}
                   className={`px-2.5 py-1 rounded-md font-medium capitalize transition-colors ${
                     filterType === f
-                      ? 'bg-rose-600 text-ink'
+                      ? 'bg-brand text-white'
                       : 'bg-slate-900 text-slate-400 hover:text-ink'
                   }`}
                 >

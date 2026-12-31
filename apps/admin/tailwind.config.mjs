@@ -11,7 +11,7 @@ export default {
         canvas: '#F5F4EF',
         surface: { DEFAULT: '#FFFFFF', muted: '#FBFAF6', sunken: '#F1EFE7' },
         hair: '#E3DFD3',
-        ink: { DEFAULT: '#16211B', soft: '#38463D', muted: '#6B7268', faint: '#8A8F86' },
+        ink: { DEFAULT: '#16211B', soft: '#38463D', muted: '#636A60', faint: '#8A8F86' },
         brand: { DEFAULT: '#1E4D39', hover: '#163A2B', soft: '#EAF0EA', line: '#C9D6CC' },
         accent: { DEFAULT: '#E8A33B', ink: '#8A5A12', soft: '#FBF1DF' },
         positive: { DEFAULT: '#1E4D39', soft: '#EAF0EA' },

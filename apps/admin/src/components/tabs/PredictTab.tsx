@@ -183,7 +183,7 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               onClick={() => setHorizon('24h')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 horizon === '24h'
-                  ? 'bg-purple-600 text-ink shadow-none'
+                  ? 'bg-brand text-white shadow-none'
                   : 'text-slate-400 hover:text-ink'
               }`}
             >
@@ -193,7 +193,7 @@ export const PredictTab: React.FC<PredictTabProps> = ({ zones, initialZoneId = '
               onClick={() => setHorizon('7d')}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                 horizon === '7d'
-                  ? 'bg-purple-600 text-ink shadow-none'
+                  ? 'bg-brand text-white shadow-none'
                   : 'text-slate-400 hover:text-ink'
               }`}
             >
