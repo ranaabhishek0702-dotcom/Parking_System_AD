@@ -16,7 +16,11 @@ export default {
           hover: '#F1EFE7',
           border: '#E3DFD3',
           muted: '#FBFAF6',
+          sunken: '#F1EFE7',
         },
+        critical: { DEFAULT: '#A6402D', soft: '#F8EAE6' },
+        positive: { DEFAULT: '#1E4D39', soft: '#EAF0EA' },
+        caution: { DEFAULT: '#B4791F', soft: '#FBF1DF' },
         hair: '#E3DFD3',
         ink: { DEFAULT: '#16211B', soft: '#38463D', muted: '#6B7268', faint: '#8A8F86' },
         brand: {
